@@ -422,7 +422,7 @@ function renderKey(g, s, gx) {
     const first = gx.agentTotal.findIndex((v, i) => v / g.all_prs[i] > 0.001);
     add(() => `<b>${pct(share, 1)}</b> of pull requests opened on GitHub in ${M} carried a coding agent’s fingerprint (${big(gx.agentTotal[last])} of ${big(g.all_prs[last])})${first >= 0 ? `, up from ${pct(gx.agentTotal[first] / g.all_prs[first], 1)} in ${monthLong(g.months[first])}` : ''}.`);
     const lead = agents.map((a) => [a, g.agent_prs[a][last] || 0]).sort((a, b) => b[1] - a[1]);
-    add(() => `<b>${g.agents[lead[0][0]].name}</b> opened ${pct(lead[0][1] / gx.agentTotal[last])} of them, then ${g.agents[lead[1][0]].name} (${pct(lead[1][1] / gx.agentTotal[last])}) and ${g.agents[lead[2][0]].name} (${pct(lead[2][1] / gx.agentTotal[last])}).`);
+    add(() => `<b>${g.agents[lead[0][0]].name}</b> opened ${pct1(lead[0][1] / gx.agentTotal[last])} of them, then ${g.agents[lead[1][0]].name} (${pct1(lead[1][1] / gx.agentTotal[last])}) and ${g.agents[lead[2][0]].name} (${pct1(lead[2][1] / gx.agentTotal[last])}).`);
     const rp = gx.pen('Rust');
     add(() => `<b>Rust:</b> ${pct1(rp[gx.iL])} of PRs in Rust repos said they were generated with Claude Code in ${monthLong(gx.lms[gx.iL])}, against ${pct1(rp[0])} in ${monthLong(gx.lms[0])}. Rust is ${pct1(gx.mixNow.Rust)} of Claude Code PRs and ${pct1(gx.mixAll.Rust)} of all PRs (${(gx.mixNow.Rust / gx.mixAll.Rust).toFixed(1)}×).`);
     const over = g.langs.map((l) => [l, gx.mixNow[l] / gx.mixAll[l]]).filter(([l, v]) => gx.mixAll[l] > 0.005 && isFinite(v)).sort((a, b) => b[1] - a[1]);
