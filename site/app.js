@@ -213,6 +213,7 @@ function viewBlock(title, meta, views, sub) {
 function renderGithub(g) {
   const root = $('#github-body');
   const ms = g.months, last = ms.length - 1;
+  root.append(el('p', { class: 'sub', html: `<b>Snapshot:</b> these numbers run through ${monthLong(ms[last])} (collected ${g.collected}) and will not be updated.` }));
   const agents = Object.keys(g.agents);
   // After a fingerprint break the counts measure a template change, not usage: drop them.
   for (const a of agents) {
