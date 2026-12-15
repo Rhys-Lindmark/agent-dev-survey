@@ -424,7 +424,10 @@ function renderKey(g, s, gx) {
     const lead = agents.map((a) => [a, g.agent_prs[a][last] || 0]).sort((a, b) => b[1] - a[1]);
     add(() => `<b>${g.agents[lead[0][0]].name}</b> opened ${pct1(lead[0][1] / gx.agentTotal[last])} of them, then ${g.agents[lead[1][0]].name} (${pct1(lead[1][1] / gx.agentTotal[last])}) and ${g.agents[lead[2][0]].name} (${pct1(lead[2][1] / gx.agentTotal[last])}).`);
     const rp = gx.pen('Rust');
-    add(() => `<b>Rust:</b> ${pct1(rp[gx.iL])} of PRs in Rust repos said they were generated with Claude Code in ${monthLong(gx.lms[gx.iL])}, against ${pct1(rp[0])} in ${monthLong(gx.lms[0])}. Rust is ${pct1(gx.mixNow.Rust)} of Claude Code PRs and ${pct1(gx.mixAll.Rust)} of all PRs (${(gx.mixNow.Rust / gx.mixAll.Rust).toFixed(1)}×).`);
+    // Compare with the same month a year earlier when the series reaches back that far.
+    const [y, mo] = gx.lms[gx.iL].split('-');
+    const ago = Math.max(0, gx.lms.indexOf(`${+y - 1}-${mo}`));
+    add(() => `<b>Rust:</b> ${pct1(rp[gx.iL])} of PRs in Rust repos said they were generated with Claude Code in ${monthLong(gx.lms[gx.iL])}, against ${pct1(rp[ago])} in ${monthLong(gx.lms[ago])}. Rust is ${pct1(gx.mixNow.Rust)} of Claude Code PRs and ${pct1(gx.mixAll.Rust)} of all PRs (${(gx.mixNow.Rust / gx.mixAll.Rust).toFixed(1)}×).`);
     const over = g.langs.map((l) => [l, gx.mixNow[l] / gx.mixAll[l]]).filter(([l, v]) => gx.mixAll[l] > 0.005 && isFinite(v)).sort((a, b) => b[1] - a[1]);
     if (over.length > 2) add(() => `Agents over-write <b>${over[0][0]}</b> (${over[0][1].toFixed(1)}× its share of all PRs) and ${over[1][0]} (${over[1][1].toFixed(1)}×), and under-write <b>${over.at(-1)[0]}</b> (${over.at(-1)[1].toFixed(1)}×).`);
   }
