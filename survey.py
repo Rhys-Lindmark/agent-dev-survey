@@ -183,7 +183,8 @@ def respond(model, n, prompt):
 def run(args):
     _, qs = load_questions()
     prompt = questionnaire_prompt(qs)
-    models = [m for m in load_models() if not args.model or m["id"] == args.model]
+    # Pilot respondents come from Claude Code subagents, not OpenRouter.
+    models = [m for m in load_models() if m["set"] != "pilot" and (not args.model or m["id"] == args.model)]
     jobs = [(m, n) for m in models for n in range(1, args.samples + 1)]
     print(f"{len(jobs)} respondents ({len(models)} models x {args.samples})")
     with cf.ThreadPoolExecutor(WORKERS) as ex:
@@ -239,6 +240,7 @@ ALIASES = {
         "react native": "TypeScript", "c/c++": "C++", "embedded rust": "Rust", "x86 assembly": "Assembly",
         "asm": "Assembly", "godot": "GDScript", "love2d": "Lua", "pico-8": "Lua", "pygame": "Python",
         "javascript (node.js)": "JavaScript", "perl 5": "Perl", "plain c": "C", "ansi c": "C", "c99": "C",
+        "unity": "C#", "unity (c#)": "C#", "coffeescript": "CoffeeScript",
     },
     "tool": {
         "postgres": "PostgreSQL", "postgresql": "PostgreSQL", "postgre": "PostgreSQL", "pg": "PostgreSQL",
@@ -281,6 +283,9 @@ ALIASES = {
         "vs code": "VS Code", "vscode": "VS Code", "visual studio code": "VS Code", "cursor": "Cursor",
         "zed": "Zed", "neovim": "Neovim", "vim": "Vim", "jetbrains": "JetBrains IDEs", "intellij idea": "JetBrains IDEs",
         "windsurf": "Windsurf", "emacs": "Emacs",
+        "styled components": "styled-components", "postgres pgvector": "pgvector", "postgresql pgvector": "pgvector",
+        "faiss": "Faiss", "bull": "Bull", "bull queue": "Bull", "redis": "Redis", "redis-based queues": "Redis",
+        "redis-based queue": "Redis", "apache cassandra": "Cassandra", "cassandra": "Cassandra",
     },
     "model": {
         "anthropic": "Anthropic", "claude": "Anthropic", "openai": "OpenAI", "gpt": "OpenAI", "chatgpt": "OpenAI",

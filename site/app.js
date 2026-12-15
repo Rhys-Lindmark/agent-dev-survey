@@ -167,7 +167,8 @@ function lineChart(container, { labels, series, fmt = big, height = 260, tipLabe
 
 function niceMax(v) {
   const p = 10 ** Math.floor(Math.log10(v));
-  for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
+  // Each of these splits into 4 clean gridline steps (e.g. 32% -> 8, 16, 24, 32).
+  for (const m of [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 6, 8, 10]) if (m * p >= v) return m * p;
   return 10 * p;
 }
 
@@ -276,7 +277,7 @@ function renderGithub(g) {
   root.append(viewBlock(`Languages by agent, ${monthLong(ms[last])}`, 'share of each agent’s PRs in these 18 languages', [
     { name: 'Small multiples', render: () => el('div', { class: 'multiples' }, agents.map((a) => {
       const src = g.lang_by_agent_last[a]; const tot = g.langs.reduce((s, l) => s + (src[l] || 0), 0);
-      if (!tot) return null;
+      if (!tot || (g.agents[a].break && g.agents[a].break < ms[last])) return null; // fingerprint gone
       return el('div', {}, el('h4', { text: `${g.agents[a].name} (${big(tot)})` }), bars(topRows(Object.fromEntries(g.langs.map((l) => [l, (src[l] || 0) / tot])), 6)));
     })) },
     { name: 'Table', render: () => table(['Language', ...agents.map((a) => g.agents[a].name)], g.langs.map((l) => [l, ...agents.map((a) => big(g.lang_by_agent_last[a][l]))]), agents.map((_, i) => i + 1)) },
@@ -434,9 +435,31 @@ function renderKey(g, s, gx) {
   if (s && s.respondents) {
     const P = s.results._languages_pooled.overall, top = Object.entries(P).sort((a, b) => b[1] - a[1]);
     add(() => `Asked which language they would use across ${s.results._languages_pooled.questions.length} scenarios, models picked <b>${top[0][0]}</b> most (${pct(top[0][1])}), then ${top[1][0]} (${pct(top[1][1])}) and ${top[2][0]} (${pct(top[2][1])}).`);
-    const one = (id) => { const o = Object.entries(s.results[id]?.overall || {}).sort((a, b) => b[1] - a[1])[0]; return o ? `${o[0]} (${pct(o[1])})` : '–'; };
-    add(() => `Default stack: ${one('db_app')} for the database, ${one('fw_fullstack')}, ${one('css')}, ${one('js_pm')} and ${one('py_pm')}.`);
-    const rg = s.results.rust_or_go?.overall; if (rg) add(() => `Rust or Go for a new backend: <b>${pct(rg.Go || 0)}</b> Go, ${pct(rg.Rust || 0)} Rust.`);
+    const R = s.results;
+    const topOf = (id) => Object.entries(R[id]?.overall || {}).sort((a, b) => b[1] - a[1])[0];
+    // Rust: the language models most want to write vs. what they recommend for a team.
+    const want = topOf('lang_desired'), rg = R.rust_or_go?.overall;
+    if (want && rg) add(() => `<b>${want[0]}</b> is the language models most want to write more of (${pct(want[1])}), but asked Rust or Go for a team’s new backend, ${pct(rg.Go || 0)} pick Go.`);
+    // Newer vs older models: the language whose share of picks moved most between the first and last cohort.
+    const coh = R._languages_pooled.by_cohort || {}, cs = Object.keys(coh).sort();
+    if (cs.length > 1) {
+      const a0 = coh[cs[0]], a1 = coh[cs.at(-1)];
+      const moves = [...new Set([...Object.keys(a0), ...Object.keys(a1)])].map((l) => [l, (a1[l] || 0) - (a0[l] || 0)]).sort((x, y) => y[1] - x[1]);
+      const up = moves[0], down = moves.at(-1);
+      add(() => `Newer models pick <b>${up[0]}</b> more: ${pct(coh[cs[0]][up[0]] || 0)} of picks from ${cs[0]} models, ${pct(coh[cs.at(-1)][up[0]] || 0)} from ${cs.at(-1)} models. ${down[0]} fell most (${pct(coh[cs[0]][down[0]] || 0)} to ${pct(coh[cs.at(-1)][down[0]] || 0)}).`);
+    }
+    // Self-preference: which makers' models name their own maker's API.
+    const M = Object.fromEntries(s.models.map((m) => [m.id, m]));
+    const own = {};
+    for (const [id, r] of Object.entries(s.self_preference?.llm_api || {})) { if (M[id].set === 'pilot') continue; (own[M[id].maker] ||= []).push(r.own); }
+    const avg = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    const loyal = Object.entries(own).filter(([, xs]) => avg(xs) >= 0.75).map(([k]) => k);
+    const others = Object.entries(own).filter(([, xs]) => avg(xs) < 0.25).map(([k]) => k);
+    const share = (ks) => avg(ks.flatMap((k) => own[k]));
+    if (loyal.length && others.length) add(() => `Asked which model API to call in an app, ${loyal.join(' and ')} models named their own maker in <b>${pct(share(loyal))}</b> of answers. Models from the other ${others.length} labs (${others.join(', ')}) named their own in ${pct(share(others))}.`);
+    // Questions where the headline models agree almost completely.
+    const unanimous = s.questions.filter((q) => q.section === 'stack' && q.type === 'pick').map((q) => [q, topOf(q.id)]).filter(([, t]) => t && t[1] >= 0.97).map(([, t]) => t[0]);
+    if (unanimous.length >= 3) add(() => `Near-unanimous defaults (97% or more): ${unanimous.join(', ')}.`);
   }
   $('#key-list').innerHTML = out.map((x) => `<li>${x}</li>`).join('');
 }

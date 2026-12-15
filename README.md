@@ -16,7 +16,8 @@ Standard library Python 3.11+, plus the `gh` CLI for GitHub.
 ```sh
 python3 survey.py check                      # validate questions and panel
 python3 survey.py estimate                   # cost from OpenRouter's public prices (~$10 for the full panel)
-OPENROUTER_API_KEY=... python3 survey.py run # collect respondents (cached in data/answers/)
+set -a; source ~/.config/keys.env; set +a   # OPENROUTER_API_KEY, read by reference
+python3 survey.py run                        # collect respondents (cached in data/answers/; 2026-12-15 run: $3.66)
 python3 survey.py score                      # -> site/data/survey.json
 
 python3 github_signals.py collect            # ~45 min: GitHub search is rate limited (cached in data/github-cache.json)
