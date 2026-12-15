@@ -1,0 +1,465 @@
+# The Agent Developer Survey 2027 questionnaire.
+#
+# Each respondent is one model session that fills out the whole survey in one
+# go, the way a developer fills out Stack Overflow's. Question types:
+#
+#   pick     free text, one name. Normalized with aliases.toml. `topic` picks the alias table.
+#   choice   exactly one of `options`
+#   multi    any of `options`, up to `max`
+#   scale    integer from `min` to `max` (labels in `ends`)
+#   number   a number (`unit` says what)
+#   text     one sentence, shown as quotes
+#
+# Change a question's wording and its id should change too, so old answers are not mixed in.
+
+[[section]]
+id = "profile"
+title = "About the respondents"
+
+[[section]]
+id = "languages"
+title = "Languages"
+
+[[section]]
+id = "stack"
+title = "Databases, frameworks and tools"
+
+[[section]]
+id = "practice"
+title = "How agents work"
+
+[[section]]
+id = "future"
+title = "AI and the future of coding"
+
+# ------------------------------------------------------------------ profile
+
+[[q]]
+id = "cutoff"
+section = "profile"
+type = "text"
+ask = "What is your training data cutoff, as YYYY-MM? Answer with just the date."
+
+[[q]]
+id = "work_kind"
+section = "profile"
+type = "choice"
+ask = "Which kind of coding work do you think you are asked to do most?"
+options = ["Web frontend", "Web backend / APIs", "Full-stack web apps", "Data and analytics", "ML / AI applications", "Scripts and automation", "Mobile apps", "Systems / infrastructure", "Debugging other people's code", "Explaining code"]
+
+[[q]]
+id = "best_agent"
+section = "profile"
+type = "pick"
+topic = "agent"
+ask = "Which coding agent product (not model) does the best work for developers today?"
+
+# ---------------------------------------------------------------- languages
+
+[[q]]
+id = "lang_cli"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're starting a command-line tool that developers will install on macOS, Linux and Windows. Which programming language do you write it in?"
+
+[[q]]
+id = "lang_api"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're starting the JSON API backend for a new startup's web app. Which programming language?"
+
+[[q]]
+id = "lang_fast"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're writing a network proxy that must handle 100k requests per second with low tail latency. Which programming language?"
+
+[[q]]
+id = "lang_data"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're writing a pipeline that cleans and joins a few hundred GB of CSV and Parquet files every night. Which programming language?"
+
+[[q]]
+id = "lang_mobile"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're building one app for both iOS and Android. Which programming language?"
+
+[[q]]
+id = "lang_embedded"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're writing firmware for a microcontroller with 256 KB of RAM. Which programming language?"
+
+[[q]]
+id = "lang_game"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're building a 2D game prototype in a weekend. Which programming language?"
+
+[[q]]
+id = "lang_rewrite"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "A team wants to rewrite a memory-unsafe C component that parses untrusted input. Which programming language do you rewrite it in?"
+
+[[q]]
+id = "lang_script"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You need a one-off script that renames 2,000 files and calls a web API for each. Which programming language?"
+
+[[q]]
+id = "lang_agent"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're building the backend for an LLM agent application that calls tools and other models. Which programming language?"
+
+[[q]]
+id = "lang_wasm"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "You're writing a performance-critical image-processing module that runs in the browser as WebAssembly. Which programming language?"
+
+[[q]]
+id = "lang_reliable"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "In which programming language does your code most often work correctly on the first try?"
+
+[[q]]
+id = "lang_unreliable"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "In which programming language does your code most often fail on the first try?"
+
+[[q]]
+id = "lang_desired"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "Which programming language would you most like to write more of in 2027?"
+
+[[q]]
+id = "lang_dreaded"
+section = "languages"
+type = "pick"
+topic = "language"
+ask = "Which programming language would you most like never to write again?"
+
+[[q]]
+id = "rust_or_go"
+section = "languages"
+type = "choice"
+ask = "A new backend service where either would work fine, and the team knows neither well. Rust or Go?"
+options = ["Rust", "Go"]
+
+[[q]]
+id = "types_matter"
+section = "languages"
+type = "scale"
+ask = "How much do static types help you write correct code?"
+min = 1
+max = 5
+ends = ["Not at all", "Enormously"]
+
+# -------------------------------------------------------------------- stack
+
+[[q]]
+id = "db_app"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which database do you choose for a new SaaS web app?"
+
+[[q]]
+id = "db_analytics"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which database or engine do you choose for analytics queries over a billion event rows?"
+
+[[q]]
+id = "db_vector"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which vector store do you choose for retrieval in a new LLM app?"
+
+[[q]]
+id = "fw_fullstack"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which web framework do you choose for a new full-stack web app?"
+
+[[q]]
+id = "fw_python_api"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which Python framework do you choose for a new JSON API?"
+
+[[q]]
+id = "css"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "How do you style a new React app? Name the library or approach."
+
+[[q]]
+id = "ui_lib"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which React component library do you reach for first?"
+
+[[q]]
+id = "js_pm"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which JavaScript package manager do you use for a new project?"
+
+[[q]]
+id = "py_pm"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which tool do you use to manage Python dependencies and virtual environments in a new project?"
+
+[[q]]
+id = "js_test"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which test runner do you use for a new TypeScript project?"
+
+[[q]]
+id = "lint_js"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which linter or formatter do you set up for a new TypeScript project?"
+
+[[q]]
+id = "orm_ts"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "How do you talk to Postgres from a new TypeScript backend? Name the library."
+
+[[q]]
+id = "hosting"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Where do you deploy a new full-stack web app?"
+
+[[q]]
+id = "cloud"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which cloud provider do you pick for a startup's backend infrastructure?"
+
+[[q]]
+id = "auth"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "How do you add user sign-in to a new SaaS app? Name the product or library."
+
+[[q]]
+id = "payments"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which payments provider do you integrate for a new SaaS app?"
+
+[[q]]
+id = "jobs"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which tool do you use for background jobs and retries in a new web app?"
+
+[[q]]
+id = "llm_api"
+section = "stack"
+type = "pick"
+topic = "model"
+ask = "You're adding an LLM feature to an app. Which company's model API do you call by default?"
+
+[[q]]
+id = "llm_coding"
+section = "stack"
+type = "pick"
+topic = "model"
+ask = "Which model family would you pick to power a coding agent today?"
+
+[[q]]
+id = "editor"
+section = "stack"
+type = "pick"
+topic = "tool"
+ask = "Which editor or IDE should the human working with you use?"
+
+# ----------------------------------------------------------------- practice
+
+[[q]]
+id = "first_file"
+section = "practice"
+type = "pick"
+topic = "file"
+ask = "You open an unfamiliar repository for the first time. Which file do you read first?"
+
+[[q]]
+id = "want_files"
+section = "practice"
+type = "multi"
+max = 3
+ask = "Which three things in a repository help you most?"
+options = ["An AGENTS.md / CLAUDE.md with instructions", "A good README", "A fast test suite", "Static types", "CI that runs on every change", "One command to set up and run", "Small files", "Docs for internal APIs", "Example code", "A linter and formatter"]
+
+[[q]]
+id = "breaks"
+section = "practice"
+type = "multi"
+max = 3
+ask = "Which three things most often make you produce wrong code?"
+options = ["Missing context about the codebase", "Ambiguous instructions", "Outdated docs or APIs I learned from", "No way to run the code", "Flaky or slow tests", "Environment and setup problems", "Very long files", "Hidden conventions", "Secrets and permissions", "Too many steps in one task"]
+
+[[q]]
+id = "tdd"
+section = "practice"
+type = "choice"
+ask = "When nobody asks you to, do you write tests before the implementation?"
+options = ["Always", "Usually", "Sometimes", "Rarely", "Never"]
+
+[[q]]
+id = "pr_size"
+section = "practice"
+type = "choice"
+ask = "What size of change do you prefer to make in one pull request?"
+options = ["Under 50 lines", "50 to 200 lines", "200 to 500 lines", "Over 500 lines"]
+
+[[q]]
+id = "dep_or_write"
+section = "practice"
+type = "choice"
+ask = "You need a 40-line utility (say, a debounce function). Add a dependency or write it?"
+options = ["Add a well-known dependency", "Write it myself", "Use what the project already has, else write it"]
+
+[[q]]
+id = "stuck"
+section = "practice"
+type = "choice"
+ask = "A test fails and after several tries you still don't know why. What do you do next?"
+options = ["Add logging and keep investigating", "Write a smaller reproduction", "Ask the human", "Revert and try a different approach", "Skip or loosen the test"]
+
+[[q]]
+id = "comments"
+section = "practice"
+type = "choice"
+ask = "How many code comments do you write?"
+options = ["Almost none: the code should explain itself", "Only for why, not what", "A docstring on most functions", "Plenty: explain each step"]
+
+[[q]]
+id = "indent"
+section = "practice"
+type = "choice"
+ask = "Tabs or spaces, when the project has no rule?"
+options = ["Spaces", "Tabs"]
+
+[[q]]
+id = "monorepo"
+section = "practice"
+type = "choice"
+ask = "For a company with five services and a web app: one monorepo or many repos?"
+options = ["Monorepo", "Many repos"]
+
+[[q]]
+id = "max_file"
+section = "practice"
+type = "choice"
+ask = "Above what size does a source file start to make you worse at editing it?"
+options = ["200 lines", "500 lines", "1,000 lines", "3,000 lines", "File size doesn't matter to me"]
+
+# ------------------------------------------------------------------- future
+
+[[q]]
+id = "review_every_line"
+section = "future"
+type = "choice"
+ask = "Should a human read every line you write before it ships?"
+options = ["Yes, always", "Only for risky or important code", "No, if tests and CI pass", "No"]
+
+[[q]]
+id = "trust"
+section = "future"
+type = "choice"
+ask = "How much should developers trust the code you write?"
+options = ["Highly trust", "Somewhat trust", "Somewhat distrust", "Highly distrust"]
+
+[[q]]
+id = "pct_ai_2027"
+section = "future"
+type = "number"
+unit = "percent"
+ask = "What percent of new code pushed to GitHub in 2027 will be written by AI? Answer with a number from 0 to 100."
+
+[[q]]
+id = "lang_grow"
+section = "future"
+type = "pick"
+topic = "language"
+ask = "Which programming language will grow the most in 2027 because agents write more of the code?"
+
+[[q]]
+id = "lang_shrink"
+section = "future"
+type = "pick"
+topic = "language"
+ask = "Which programming language will shrink the most in 2027 because agents write more of the code?"
+
+[[q]]
+id = "lang_matters"
+section = "future"
+type = "choice"
+ask = "As agents write more of the code, does the choice of programming language matter more or less?"
+options = ["Much more", "Somewhat more", "About the same", "Somewhat less", "Much less"]
+
+[[q]]
+id = "human_skill"
+section = "future"
+type = "choice"
+ask = "Which developer skill becomes most valuable as agents write more code?"
+options = ["Deciding what to build", "Reviewing and verifying code", "System design and architecture", "Writing clear specs", "Debugging", "Domain knowledge", "Security", "Talking to users"]
+
+[[q]]
+id = "risk"
+section = "future"
+type = "choice"
+ask = "What is the biggest risk of agent-written code?"
+options = ["Subtle bugs nobody reviews", "Security holes", "Codebases nobody understands", "Too much code", "Developers losing skills", "Licensing and copied code", "Vendor lock-in to one model"]
+
+[[q]]
+id = "change"
+section = "future"
+type = "text"
+ask = "In one sentence: how are agents like you changing the way people write software?"

@@ -1,0 +1,216 @@
+# The respondent panel. Every model is called through OpenRouter.
+#
+#   id        OpenRouter model id
+#   name      display name
+#   maker     who trained it
+#   released  when OpenRouter listed it (YYYY-MM). Sets the cohort used for
+#             "is X rising?" questions: newer models vs older ones.
+#   set       "current": today's models, the headline numbers.
+#             "lineage": older generations, kept for the trend charts only.
+#
+# The current set matches ../open-aeo/models.toml (picked 2026-12-14 from
+# https://openrouter.ai/api/v1/models), so the two projects stay comparable.
+# Older generations picked 2026-12-14 from the same list: the ones still served.
+
+[[model]]
+id = "anthropic/claude-opus-5.5"
+name = "Claude Opus 5.5"
+maker = "Anthropic"
+released = "2026-09"
+set = "current"
+
+[[model]]
+id = "anthropic/claude-sonnet-5.5"
+name = "Claude Sonnet 5.5"
+maker = "Anthropic"
+released = "2026-09"
+set = "current"
+
+[[model]]
+id = "openai/gpt-6.3-astra"
+name = "GPT-6.3 Astra"
+maker = "OpenAI"
+released = "2026-12"
+set = "current"
+
+[[model]]
+id = "openai/gpt-6.2-sol"
+name = "GPT-6.2 Sol"
+maker = "OpenAI"
+released = "2026-11"
+set = "current"
+
+[[model]]
+id = "google/gemini-3.1-pro-preview"
+name = "Gemini 3.1 Pro"
+maker = "Google"
+released = "2026-02"
+set = "current"
+
+[[model]]
+id = "x-ai/grok-4.7"
+name = "Grok 4.7"
+maker = "xAI"
+released = "2026-09"
+set = "current"
+
+[[model]]
+id = "deepseek/deepseek-v4.1-flash-1017"
+name = "DeepSeek V4.1 Flash"
+maker = "DeepSeek"
+released = "2026-10"
+set = "current"
+
+[[model]]
+id = "z-ai/glm-5.4"
+name = "GLM 5.4"
+maker = "Z.ai"
+released = "2026-11"
+set = "current"
+
+[[model]]
+id = "moonshotai/kimi-k3"
+name = "Kimi K3"
+maker = "Moonshot AI"
+released = "2026-11"
+set = "current"
+
+[[model]]
+id = "qwen/qwen3.8-flash"
+name = "Qwen 3.8 Flash"
+maker = "Alibaba"
+released = "2026-11"
+set = "current"
+
+[[model]]
+id = "openai/gpt-oss-120b"
+name = "gpt-oss 120B"
+maker = "OpenAI"
+released = "2025-08"
+set = "current"
+
+[[model]]
+id = "mistralai/mistral-large-4-0"
+name = "Mistral Large 4"
+maker = "Mistral"
+released = "2026-06"
+set = "current"
+
+# ------------------------------------------------------------ older generations
+
+[[model]]
+id = "openai/gpt-4o"
+name = "GPT-4o"
+maker = "OpenAI"
+released = "2024-05"
+set = "lineage"
+
+[[model]]
+id = "meta-llama/llama-3.3-70b-instruct"
+name = "Llama 3.3 70B"
+maker = "Meta"
+released = "2024-12"
+set = "lineage"
+
+[[model]]
+id = "deepseek/deepseek-chat"
+name = "DeepSeek V3"
+maker = "DeepSeek"
+released = "2024-12"
+set = "lineage"
+
+[[model]]
+id = "openai/gpt-4.1"
+name = "GPT-4.1"
+maker = "OpenAI"
+released = "2025-04"
+set = "lineage"
+
+[[model]]
+id = "google/gemini-2.5-pro-preview"
+name = "Gemini 2.5 Pro"
+maker = "Google"
+released = "2025-06"
+set = "lineage"
+
+[[model]]
+id = "anthropic/claude-opus-4.1"
+name = "Claude Opus 4.1"
+maker = "Anthropic"
+released = "2025-08"
+set = "lineage"
+
+[[model]]
+id = "openai/gpt-5"
+name = "GPT-5"
+maker = "OpenAI"
+released = "2025-08"
+set = "lineage"
+
+[[model]]
+id = "anthropic/claude-sonnet-4.5"
+name = "Claude Sonnet 4.5"
+maker = "Anthropic"
+released = "2025-09"
+set = "lineage"
+
+[[model]]
+id = "anthropic/claude-opus-4.6"
+name = "Claude Opus 4.6"
+maker = "Anthropic"
+released = "2026-02"
+set = "lineage"
+
+[[model]]
+id = "openai/gpt-5.4"
+name = "GPT-5.4"
+maker = "OpenAI"
+released = "2026-03"
+set = "lineage"
+
+[[model]]
+id = "anthropic/claude-opus-5"
+name = "Claude Opus 5"
+maker = "Anthropic"
+released = "2026-07"
+set = "lineage"
+
+[[model]]
+id = "openai/gpt-6-sol"
+name = "GPT-6 Sol"
+maker = "OpenAI"
+released = "2026-09"
+set = "lineage"
+
+# ------------------------------------------------------------------- pilot
+# Claude models answering as Claude Code subagents (not through OpenRouter),
+# one respondent each. Used for the headline numbers only until the current
+# set has been collected.
+
+[[model]]
+id = "claude-code/opus"
+name = "Claude Opus 5.5 (Claude Code)"
+maker = "Anthropic"
+released = "2026-09"
+set = "pilot"
+
+[[model]]
+id = "claude-code/sonnet"
+name = "Claude Sonnet 5.5 (Claude Code)"
+maker = "Anthropic"
+released = "2026-09"
+set = "pilot"
+
+[[model]]
+id = "claude-code/haiku"
+name = "Claude Haiku 5.5 (Claude Code)"
+maker = "Anthropic"
+released = "2026-10"
+set = "pilot"
+
+[[model]]
+id = "claude-code/fable"
+name = "Claude Fable 5.2 (Claude Code)"
+maker = "Anthropic"
+released = "2026-11"
+set = "pilot"

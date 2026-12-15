@@ -1,0 +1,8 @@
+{
+  // Static site. Mounted at https://ai.rhyslindmark.com/ai-dev-survey-2027 by
+  // rhyslindmark-website's functions/_middleware.js (AI_SITES).
+  "name": "agent-dev-survey",
+  "account_id": "f53f66cf5f3fa18577e91e87b5100136",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
