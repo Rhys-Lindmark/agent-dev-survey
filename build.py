@@ -32,6 +32,12 @@ def markdown():
         agents = list(g["agents"])
         out += ["## What agents ship (GitHub pull requests per month)", "",
                 "Fingerprints: " + "; ".join(f'{g["agents"][a]["name"]}: `{g["agents"][a]["query"]}`' for a in agents) + ".", ""]
+        c = (g.get("validation") or {}).get("codex")
+        if c:
+            out += [f'Codex is counted by `codex/` branch names (its PR-body task link vanished after Oct 2025). In {c["calibration_month"]} '
+                    f'{c["both"] / c["task_link"]:.0%} of task-link PRs came from codex/ branches. A hand-check of {c["sample"]} codex/ PRs from '
+                    f'{c["sample_month"]}: {c["confirmed"]} confirmed Codex, {c["consistent"]} consistent with local Codex use, {c["other_tool"]} other tools. '
+                    "PRs that also carry Claude Code's footer are excluded.", ""]
         brk = {a: g["agents"][a].get("break") for a in agents}
         if any(brk.values()):
             out += [" ".join(f'{g["agents"][a]["name"]} counts after {b} are omitted: its PRs stopped carrying the fingerprint.' for a, b in brk.items() if b), ""]

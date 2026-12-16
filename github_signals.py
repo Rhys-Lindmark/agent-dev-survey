@@ -9,7 +9,8 @@ Standard library only. Uses the `gh` CLI for auth (run `gh auth login` once).
 Every PR an agent opens leaves a fingerprint we can search for:
 
   Claude Code    the PR body says "Generated with Claude Code"
-  OpenAI Codex   the PR body links a chatgpt.com/codex/tasks/... task
+  OpenAI Codex   the PR comes from a codex/... branch (Codex's default branch
+                 prefix), minus PRs that carry Claude Code's footer
   Copilot agent  opened by the GitHub App copilot-swe-agent
   Devin          opened by the GitHub App devin-ai-integration
   Jules          opened by the GitHub App google-labs-jules
@@ -35,7 +36,7 @@ OUT = ROOT / "site" / "data" / "github.json"
 
 AGENTS = {
     "claude": {"name": "Claude Code", "maker": "Anthropic", "q": '"Generated with Claude Code"'},
-    "codex": {"name": "Codex", "maker": "OpenAI", "q": '"chatgpt.com/codex/tasks"'},
+    "codex": {"name": "Codex", "maker": "OpenAI", "q": 'head:codex/ NOT "Generated with Claude Code"'},
     "copilot": {"name": "Copilot coding agent", "maker": "GitHub", "q": "author:app/copilot-swe-agent"},
     "devin": {"name": "Devin", "maker": "Cognition", "q": "author:app/devin-ai-integration"},
     "jules": {"name": "Jules", "maker": "Google", "q": "author:app/google-labs-jules"},
@@ -58,11 +59,30 @@ CONFIG_FILES = {
     "llms.txt": "filename:llms.txt",
 }
 
-# Months after which an agent's fingerprint stopped working, checked by reading
-# sampled PRs. Codex cloud PRs stopped linking chatgpt.com/codex/tasks/... in
-# their body in late 2025 (2026 Codex PRs read "## Summary" with no link), so
-# its counts after this month measure the template change, not usage.
-BREAKS = {"codex": "2025-10"}
+# Months after which an agent's fingerprint stopped working. Empty now: Codex's
+# old fingerprint (a chatgpt.com/codex/tasks/... link in the PR body) vanished
+# after Oct 2025, so Codex is counted by its branch prefix instead.
+BREAKS = {}
+
+# How the fingerprints were checked (2026-12-16), shown on the page.
+VALIDATION = {
+    "codex": {
+        "old_query": '"chatgpt.com/codex/tasks"',
+        "calibration_month": "2025-10",
+        "branch": 410733, "task_link": 420718, "both": 398192,
+        "sample_month": "2026-11", "sample": 30, "confirmed": 15, "consistent": 13, "other_tool": 2,
+        "claude_overlap": 39798,
+        "note": "Confirmed: opened through OpenAI's chatgpt-codex-connector GitHub app, or committed by Codex. "
+                "Consistent: codex/ branch, human-authored commits, no other agent's marker (Codex CLI's default). "
+                "Other tool: a Kimi cron job and a custom bot reusing the codex/ prefix.",
+    },
+    "copilot": {
+        "branch_vs_app": {"2026-03": [314145, 309097], "2026-06": [68255, 65634], "2026-10": [61091, 56950],
+                          "2026-11": [38811, 15622]},
+        "note": "Copilot's copilot/ branches and its app agree through October 2026, so its decline is real. "
+                "In November about 23k copilot/ PRs did not come through its app, so November may be undercounted.",
+    },
+}
 
 FIRST_MONTH = (2025, 1)
 LAST_MONTH = (2026, 11)  # last complete month at collection time
@@ -202,6 +222,7 @@ def build():
         "merge": {a: {"total": c.get(f"agent|{a}|{mm}"), "merged": c.get(f"merged|{a}|{mm}"),
                       "open": c.get(f"open|{a}|{mm}")} for a in AGENTS},
         "config_files": {n: c.get(f"config|{n}") for n in CONFIG_FILES},
+        "validation": VALIDATION,
         "config_queries": CONFIG_FILES,
     }
     out["merge"]["all"] = {"total": c.get(f"all|{mm}"), "merged": c.get(f"merged|all|{mm}"),

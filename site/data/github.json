@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-14",
+ "collected": "2026-12-16",
  "months": [
   "2025-01",
   "2025-02",
@@ -48,8 +48,8 @@
   "codex": {
    "name": "Codex",
    "maker": "OpenAI",
-   "query": "\"chatgpt.com/codex/tasks\"",
-   "break": "2025-10"
+   "query": "head:codex/ NOT \"Generated with Claude Code\"",
+   "break": null
   },
   "copilot": {
    "name": "Copilot coding agent",
@@ -148,29 +148,29 @@
    7620083
   ],
   "codex": [
+   11,
    0,
    0,
-   0,
-   0,
-   3792,
-   428905,
-   313661,
-   374124,
-   347735,
-   421551,
-   51152,
-   111,
-   9,
-   43,
-   74,
-   84,
-   233,
-   164,
-   119,
-   281,
-   519,
-   1154,
-   165
+   2,
+   58656,
+   376056,
+   250912,
+   341416,
+   334792,
+   410716,
+   253454,
+   214888,
+   231452,
+   406188,
+   464459,
+   443479,
+   548962,
+   486610,
+   622666,
+   718058,
+   880301,
+   1278437,
+   1129992
   ],
   "copilot": [
    0,
@@ -767,24 +767,24 @@
    "HTML": 305747
   },
   "codex": {
-   "TypeScript": 108,
-   "Python": 34,
-   "JavaScript": 8,
-   "Go": 2,
-   "Rust": 2,
-   "Java": 1,
-   "C#": 0,
-   "C++": 1,
-   "C": 1,
-   "PHP": 0,
-   "Ruby": 0,
-   "Swift": 1,
-   "Kotlin": 0,
-   "Dart": 0,
-   "Shell": 0,
-   "Zig": 0,
-   "Elixir": 0,
-   "HTML": 3
+   "TypeScript": 286841,
+   "Python": 263842,
+   "JavaScript": 156128,
+   "Go": 40374,
+   "Rust": 90693,
+   "Java": 22033,
+   "C#": 25090,
+   "C++": 29073,
+   "C": 10422,
+   "PHP": 12296,
+   "Ruby": 2267,
+   "Swift": 19109,
+   "Kotlin": 15747,
+   "Dart": 8240,
+   "Shell": 5865,
+   "Zig": 1011,
+   "Elixir": 1041,
+   "HTML": 63143
   },
   "copilot": {
    "TypeScript": 3263,
@@ -875,9 +875,9 @@
    "open": 167325
   },
   "codex": {
-   "total": 1154,
-   "merged": 703,
-   "open": 27
+   "total": 1278437,
+   "merged": 1116887,
+   "open": 80612
   },
   "copilot": {
    "total": 58680,
@@ -915,6 +915,43 @@
   ".claude/skills": 588800,
   ".mcp.json": 104320,
   "llms.txt": 224512
+ },
+ "validation": {
+  "codex": {
+   "old_query": "\"chatgpt.com/codex/tasks\"",
+   "calibration_month": "2025-10",
+   "branch": 410733,
+   "task_link": 420718,
+   "both": 398192,
+   "sample_month": "2026-11",
+   "sample": 30,
+   "confirmed": 15,
+   "consistent": 13,
+   "other_tool": 2,
+   "claude_overlap": 39798,
+   "note": "Confirmed: opened through OpenAI's chatgpt-codex-connector GitHub app, or committed by Codex. Consistent: codex/ branch, human-authored commits, no other agent's marker (Codex CLI's default). Other tool: a Kimi cron job and a custom bot reusing the codex/ prefix."
+  },
+  "copilot": {
+   "branch_vs_app": {
+    "2026-03": [
+     314145,
+     309097
+    ],
+    "2026-06": [
+     68255,
+     65634
+    ],
+    "2026-10": [
+     61091,
+     56950
+    ],
+    "2026-11": [
+     38811,
+     15622
+    ]
+   },
+   "note": "Copilot's copilot/ branches and its app agree through October 2026, so its decline is real. In November about 23k copilot/ PRs did not come through its app, so November may be undercounted."
+  }
  },
  "config_queries": {
   "AGENTS.md": "filename:AGENTS.md",

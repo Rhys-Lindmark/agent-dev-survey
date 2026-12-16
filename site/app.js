@@ -189,7 +189,7 @@ function table(head, rows, numCols = []) {
 function viewBlock(title, meta, views, sub) {
   const box = el('div', { class: 'q' });
   box.append(el('div', { class: 'q-head' }, el('h3', { text: title }), meta ? el('span', { class: 'q-meta', text: meta }) : null));
-  if (sub) box.append(el('p', { class: 'sub', text: sub }));
+  if (sub) box.append(el('p', { class: 'sub', [/<code>/.test(sub) ? 'html' : 'text']: sub })); // html only for our own <code> notes
   const body = el('div');
   if (views.length > 1) {
     const btns = el('div', { class: 'views', role: 'group', 'aria-label': 'View' });
@@ -229,7 +229,7 @@ function renderGithub(g) {
     { name: 'Share of all PRs', render: () => { const c = el('div', { class: 'chart' }); setTimeout(() => lineChart(c, { labels: ms, fmt: (v) => pct(v, v < 0.1 ? 1 : 0), series: [{ name: 'All agents', color: color(0), values: agentTotal.map((v, i) => v / g.all_prs[i]) }] })); return c; } },
     { name: 'All PRs on GitHub', render: () => { const c = el('div', { class: 'chart' }); setTimeout(() => lineChart(c, { labels: ms, series: [{ name: 'All PRs', color: 'var(--gray)', values: g.all_prs }, { name: 'Agent PRs', color: color(0), values: agentTotal }] })); return c; } },
     { name: 'Table', render: () => table(['Month', ...agents.map((a) => g.agents[a].name), 'All PRs'], ms.map((m, i) => [monthLong(m), ...agents.map((a) => big(g.agent_prs[a][i])), big(g.all_prs[i])]).reverse(), agents.map((_, i) => i + 1).concat(agents.length + 1)) },
-  ], `${breakNote} A falling line can mean an agent changed how it marks its PRs rather than that people stopped using it: Jules’s fall from ${big(g.agent_prs.jules[ms.indexOf('2026-01')])} to ${big(g.agent_prs.jules[ms.indexOf('2026-02')])} PRs between January and February 2026 is not verified either way. For Copilot, its PR-body marker gives a similar count to its app in November 2026 (about 24k vs 19k), so its recent numbers are not a fingerprint gap.`));
+  ], `${breakNote} ${fingerprintNote(g)}`));
 
   // 2. Is X getting more used? Agent share of each language's PRs, over time.
   const lms = g.lang_months;
@@ -272,7 +272,7 @@ function renderGithub(g) {
         table(['Language', `Agent PRs, ${monthLong(lms[0])}`, `Agent PRs, ${monthLong(lms[iL])}`, `All PRs, ${monthLong(lms[iL])}`, 'Agent vs all'],
           rows.map((r) => [r.l, pct1(r.then), pct1(r.now), pct1(r.all), `${(r.now / r.all).toFixed(2)}×`]), [1, 2, 3, 4]));
     } },
-  ], 'Of all pull requests opened in repositories of each language, the share that say they were generated with Claude Code. Claude Code is used here because it opens most fingerprinted agent PRs; the other agents are compared below.'));
+  ], `Of all pull requests opened in repositories of each language, the share that say they were generated with Claude Code. Claude Code is used here because it opened ${pct(g.agent_prs.claude[last] / agentTotal[last])} of fingerprinted agent PRs in ${monthLong(ms[last])}; the other agents are compared below.`));
 
   // 3. Which languages each agent writes
   root.append(viewBlock(`Languages by agent, ${monthLong(ms[last])}`, 'share of each agent’s PRs in these 18 languages', [
@@ -413,6 +413,16 @@ function renderSurvey(s) {
 
 // --------------------------------------------------------- key results
 
+// How the Codex and Copilot fingerprints were checked, from github.json's validation block.
+function fingerprintNote(g) {
+  const v = g.validation || {}, c = v.codex, cp = v.copilot, out = [];
+  if (c) out.push(`Codex is counted by its branch names: it opens pull requests from <code>codex/…</code> branches by default. Its earlier fingerprint, a chatgpt.com/codex/tasks link in the PR body, disappeared after October 2025. That month the two agreed: ${pct(c.both / c.task_link)} of PRs with the link came from <code>codex/</code> branches, and ${pct(c.both / c.branch)} of <code>codex/</code> PRs had the link. In a hand-check of ${c.sample} <code>codex/</code> PRs from ${monthLong(c.sample_month)}, ${c.confirmed} were confirmed Codex (opened through OpenAI’s Codex GitHub app, or committed by Codex), ${c.consistent} looked like local Codex use (the developer’s own commits, no other agent’s marker) and ${c.other_tool} came from other tools reusing the prefix. So between ${pct(c.confirmed / c.sample)} and ${pct((c.confirmed + c.consistent) / c.sample)} of the Codex count is likely Codex. PRs that also carry Claude Code’s footer are left out.`);
+  if (g.agent_prs.jules) out.push(`Jules’s fall from ${big(g.agent_prs.jules[g.months.indexOf('2026-01')])} to ${big(g.agent_prs.jules[g.months.indexOf('2026-02')])} PRs between January and February 2026 is not verified either way: it may be a change in how Jules marks its PRs.`);
+  if (cp) { const b = cp.branch_vs_app, last = Object.keys(b).at(-1), prev = Object.keys(b).at(-2);
+    out.push(`Copilot’s decline after March 2026 is real, not a fingerprint gap: through ${monthLong(prev)} its <code>copilot/</code> branches and its GitHub app agree within ${pct(Math.max(...Object.keys(b).slice(0, -1).map((k) => 1 - b[k][1] / b[k][0])))}. In ${monthLong(last)} about ${big(b[last][0] - b[last][1])} <code>copilot/</code> PRs did not come through its app, so its ${monthLong(last)} count may be low.`); }
+  return out.join(' ');
+}
+
 function renderKey(g, s, gx) {
   const out = [];
   // Each result is skipped if its numbers are missing (e.g. mid-collection).
@@ -424,14 +434,17 @@ function renderKey(g, s, gx) {
     const first = gx.agentTotal.findIndex((v, i) => v / g.all_prs[i] > 0.001);
     add(() => `<b>${pct(share, 1)}</b> of pull requests opened on GitHub in ${M} carried a coding agent’s fingerprint (${big(gx.agentTotal[last])} of ${big(g.all_prs[last])})${first >= 0 ? `, up from ${pct(gx.agentTotal[first] / g.all_prs[first], 1)} in ${monthLong(g.months[first])}` : ''}.`);
     const lead = agents.map((a) => [a, g.agent_prs[a][last] || 0]).sort((a, b) => b[1] - a[1]);
-    add(() => `<b>${g.agents[lead[0][0]].name}</b> opened ${pct1(lead[0][1] / gx.agentTotal[last])} of them, then ${g.agents[lead[1][0]].name} (${pct1(lead[1][1] / gx.agentTotal[last])}) and ${g.agents[lead[2][0]].name} (${pct1(lead[2][1] / gx.agentTotal[last])}).`);
+    const top3 = lead.slice(0, 3), sh = (i) => pct1(top3[i][1] / gx.agentTotal[last]);
+    add(() => `Of the pull requests with an agent fingerprint, <b>${g.agents[top3[0][0]].name}</b> opened ${sh(0)}, then ${g.agents[top3[1][0]].name} (${sh(1)}) and ${g.agents[top3[2][0]].name} (${sh(2)}).${(() => { const c = g.validation?.codex, cx = g.agent_prs.codex?.[last]; if (!c || !cx || !top3.some(([a]) => a === 'codex')) return '';
+      const at = (p) => pct(cx * p / (gx.agentTotal[last] - cx * (1 - p)));
+      return ` Codex is counted by its <code>codex/</code> branch names; a hand-check found ${pct(c.confirmed / c.sample)}–${pct((c.confirmed + c.consistent) / c.sample)} of those PRs are Codex, which puts its true share at about ${at(c.confirmed / c.sample)}–${at((c.confirmed + c.consistent) / c.sample)}.`; })()} Agents used without a fingerprint are not counted at all.`);
     const rp = gx.pen('Rust');
     // Compare with the same month a year earlier when the series reaches back that far.
     const [y, mo] = gx.lms[gx.iL].split('-');
     const ago = Math.max(0, gx.lms.indexOf(`${+y - 1}-${mo}`));
     add(() => `<b>Rust:</b> ${pct1(rp[gx.iL])} of PRs in Rust repos said they were generated with Claude Code in ${monthLong(gx.lms[gx.iL])}, against ${pct1(rp[ago])} in ${monthLong(gx.lms[ago])}. Rust is ${pct1(gx.mixNow.Rust)} of Claude Code PRs and ${pct1(gx.mixAll.Rust)} of all PRs (${(gx.mixNow.Rust / gx.mixAll.Rust).toFixed(1)}×).`);
     const over = g.langs.map((l) => [l, gx.mixNow[l] / gx.mixAll[l]]).filter(([l, v]) => gx.mixAll[l] > 0.005 && isFinite(v)).sort((a, b) => b[1] - a[1]);
-    if (over.length > 2) add(() => `Agents over-write <b>${over[0][0]}</b> (${over[0][1].toFixed(1)}× its share of all PRs) and ${over[1][0]} (${over[1][1].toFixed(1)}×), and under-write <b>${over.at(-1)[0]}</b> (${over.at(-1)[1].toFixed(1)}×).`);
+    if (over.length > 2) add(() => `Claude Code over-writes <b>${over[0][0]}</b> (${over[0][1].toFixed(1)}× its share of all PRs) and ${over[1][0]} (${over[1][1].toFixed(1)}×), and under-writes <b>${over.at(-1)[0]}</b> (${over.at(-1)[1].toFixed(1)}×).`);
   }
   if (s && s.respondents) {
     const P = s.results._languages_pooled.overall, top = Object.entries(P).sort((a, b) => b[1] - a[1]);
@@ -471,7 +484,7 @@ function renderMethod(g, s) {
     <p>The survey has two halves: what agents <i>say</i> they would use, from a questionnaire, and what they <i>ship</i>, from GitHub.</p>
     <p><b>Questionnaire.</b> Each respondent is one model session that answers all ${s ? s.questions.length : ''} questions in one go, the way a developer fills out Stack Overflow’s survey. Models are asked to answer as themselves and to pick rather than hedge. Free-text picks are normalized to one name (“Postgres” and “PostgreSQL” count together). Headline numbers average each model’s answer shares, so every model counts once however many respondents it has. Older model generations are asked the same questions and shown only in the “by model generation” views, as a stand-in for a year-over-year trend.
     ${pilot ? `<b>This is a pilot:</b> the ${s.respondents} respondents so far are Claude models answering as Claude Code subagents. The full panel (${s.models.filter((m) => m.set !== 'pilot').length} models from ${new Set(s.models.filter((m) => m.set !== 'pilot').map((m) => m.maker)).size} labs, through OpenRouter) is ready to run and will replace these numbers.` : ''}</p>
-    <p><b>GitHub.</b> Counts come from GitHub’s search API. A PR counts for an agent if its body says “Generated with Claude Code”, links a Codex task on chatgpt.com, or was opened by the GitHub app for Copilot’s coding agent, Devin, Jules or Cursor. A PR’s language is its repository’s main language. Agents used without a fingerprint (most local use of Cursor, Copilot, Gemini CLI, Aider and others) are invisible here, so every agent number is a floor. Collected ${g?.collected || ''}.</p>
+    <p><b>GitHub.</b> Counts come from GitHub’s search API. A PR counts for an agent if its body says “Generated with Claude Code”, comes from a <code>codex/…</code> branch (Codex’s default; the check is described under the first GitHub chart), or was opened by the GitHub app for Copilot’s coding agent, Devin, Jules or Cursor. A PR’s language is its repository’s main language. Agents used without a fingerprint (most local use of Cursor, Copilot, Gemini CLI, Aider and others) are invisible here, so every agent number is a floor, except Codex’s, which a branch name can also overcount. Collected ${g?.collected || ''}.</p>
     <p>Code, questions and raw answers: <a href="https://github.com/Rhys-Lindmark/agent-dev-survey">github.com/Rhys-Lindmark/agent-dev-survey</a>. Modeled on the <a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey</a>.</p>`;
 }
 
