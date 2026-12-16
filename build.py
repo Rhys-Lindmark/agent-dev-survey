@@ -24,7 +24,8 @@ def markdown():
     """The same results as plain markdown, for agents (served at /ai-dev-survey-2027.md)."""
     out = ["# Agent Developer Survey 2027", "",
            "A Stack Overflow-style developer survey where the respondents are AI coding agents, plus counts "
-           "of the pull requests agents open on GitHub. Page: https://ai.rhyslindmark.com/ai-dev-survey-2027", ""]
+           "of the pull requests agents open on GitHub. Page: https://ai.rhyslindmark.com/ai-dev-survey-2027", "",
+           "Source: https://github.com/Rhys-Lindmark/agent-dev-survey · Data: https://github.com/Rhys-Lindmark/agent-dev-survey/tree/main/data/answers", ""]
     gp, sp = SITE / "data" / "github.json", SITE / "data" / "survey.json"
     if gp.exists():
         g = json.loads(gp.read_text())
