@@ -13,7 +13,6 @@ Every PR an agent opens leaves a fingerprint we can search for:
                  prefix), minus PRs that carry Claude Code's footer
   Copilot agent  opened by the GitHub App copilot-swe-agent
   Devin          opened by the GitHub App devin-ai-integration
-  Jules          opened by the GitHub App google-labs-jules
   Cursor         opened by the GitHub App cursor (background agents)
 
 Counts come from the search API's total_count. A PR's "language" is the primary
@@ -37,10 +36,9 @@ OUT = ROOT / "site" / "data" / "github.json"
 AGENTS = {
     "claude": {"name": "Claude Code", "maker": "Anthropic", "q": '"Generated with Claude Code"'},
     "codex": {"name": "Codex", "maker": "OpenAI", "q": 'head:codex/ NOT "Generated with Claude Code"'},
-    "copilot": {"name": "Copilot coding agent", "maker": "GitHub", "q": "author:app/copilot-swe-agent"},
+    "copilot": {"name": "Copilot", "maker": "GitHub", "q": "author:app/copilot-swe-agent"},
     "devin": {"name": "Devin", "maker": "Cognition", "q": "author:app/devin-ai-integration"},
-    "jules": {"name": "Jules", "maker": "Google", "q": "author:app/google-labs-jules"},
-    "cursor": {"name": "Cursor agent", "maker": "Anysphere", "q": "author:app/cursor"},
+    "cursor": {"name": "Cursor", "maker": "Anysphere", "q": "author:app/cursor"},
 }
 
 LANGS = ["TypeScript", "Python", "JavaScript", "Go", "Rust", "Java", "C#", "C++", "C",
@@ -156,12 +154,7 @@ def plan():
         for lang in LANGS:
             jobs.append((f"lang|{a}|{lang}|{mkey(y, m)}", "issues",
                          f'is:pr {spec["q"]} language:"{lang}" {mrange(y, m)}'))
-    y, m = MERGE_MONTH
-    for a, spec in AGENTS.items():
-        jobs.append((f"merged|{a}|{mkey(y, m)}", "issues", f"is:pr {spec['q']} is:merged {mrange(y, m)}"))
-        jobs.append((f"open|{a}|{mkey(y, m)}", "issues", f"is:pr {spec['q']} is:open {mrange(y, m)}"))
-    jobs.append((f"merged|all|{mkey(y, m)}", "issues", f"is:pr is:merged {mrange(y, m)}"))
-    jobs.append((f"open|all|{mkey(y, m)}", "issues", f"is:pr is:open {mrange(y, m)}"))
+    # Merge-rate queries were dropped 2026-12-16 with the merge section (cached results kept).
     for name, q in CONFIG_FILES.items():
         jobs.append((f"config|{name}", "code", q))
     return jobs
@@ -218,15 +211,10 @@ def build():
         "lang_all": {l: [c.get(f"lang|all|{l}|{m}") for m in lms] for l in LANGS},
         "lang_claude": {l: [c.get(f"lang|claude|{l}|{m}") for m in lms] for l in LANGS},
         "lang_by_agent_last": {a: {l: c.get(f"lang|{a}|{l}|{last}") for l in LANGS} for a in AGENTS},
-        "merge_month": mm,
-        "merge": {a: {"total": c.get(f"agent|{a}|{mm}"), "merged": c.get(f"merged|{a}|{mm}"),
-                      "open": c.get(f"open|{a}|{mm}")} for a in AGENTS},
         "config_files": {n: c.get(f"config|{n}") for n in CONFIG_FILES},
         "validation": VALIDATION,
         "config_queries": CONFIG_FILES,
     }
-    out["merge"]["all"] = {"total": c.get(f"all|{mm}"), "merged": c.get(f"merged|all|{mm}"),
-                           "open": c.get(f"open|all|{mm}")}
     for a in AGENTS:
         out["lang_by_agent_last"][a] = out["lang_by_agent_last"][a] if a != "claude" else \
             {l: c.get(f"lang|claude|{l}|{last}") for l in LANGS}

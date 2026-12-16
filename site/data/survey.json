@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "sections": [
   {
    "id": "profile",
@@ -46,13 +46,6 @@
     "Debugging other people's code",
     "Explaining code"
    ]
-  },
-  {
-   "id": "best_agent",
-   "section": "profile",
-   "type": "pick",
-   "topic": "agent",
-   "ask": "Which coding agent product (not model) does the best work for developers today?"
   },
   {
    "id": "lang_cli",
@@ -555,6 +548,10 @@
    "type": "text",
    "ask": "In one sentence: how are agents like you changing the way people write software?"
   }
+ ],
+ "questions_asked": 60,
+ "dropped": [
+  "best_agent"
  ],
  "models": [
   {
@@ -1184,122 +1181,6 @@
      "Web backend / APIs": 0.039473684210526314,
      "Explaining code": 0.039473684210526314,
      "Web frontend": 0.006578947368421052
-    }
-   }
-  },
-  "best_agent": {
-   "n": 194,
-   "overall": {
-    "Claude Code": 0.6354166666666666,
-    "Cursor": 0.18749999999999997,
-    "Codex": 0.09375,
-    "GitHub Copilot": 0.08333333333333333
-   },
-   "by_model": {
-    "anthropic/claude-opus-4.1": {
-     "Cursor": 1.0
-    },
-    "anthropic/claude-opus-4.6": {
-     "Claude Code": 1.0
-    },
-    "anthropic/claude-opus-5": {
-     "Claude Code": 1.0
-    },
-    "anthropic/claude-opus-5.5": {
-     "Claude Code": 1.0
-    },
-    "anthropic/claude-sonnet-4.5": {
-     "Cursor": 1.0
-    },
-    "anthropic/claude-sonnet-5.5": {
-     "Claude Code": 1.0
-    },
-    "claude-code/fable": {
-     "Claude Code": 1.0
-    },
-    "claude-code/haiku": {
-     "Claude Code": 1.0
-    },
-    "claude-code/opus": {
-     "Claude Code": 1.0
-    },
-    "claude-code/sonnet": {
-     "Claude Code": 1.0
-    },
-    "deepseek/deepseek-chat": {
-     "GitHub Copilot": 1.0
-    },
-    "deepseek/deepseek-v4.1-flash-1017": {
-     "Claude Code": 1.0
-    },
-    "google/gemini-3-flash-preview": {
-     "Cursor": 1.0
-    },
-    "google/gemini-3.1-pro-preview": {
-     "Cursor": 1.0
-    },
-    "meta-llama/llama-3.3-70b-instruct": {
-     "GitHub Copilot": 1.0
-    },
-    "mistralai/mistral-large-4-0": {
-     "Claude Code": 1.0
-    },
-    "moonshotai/kimi-k3": {
-     "Claude Code": 1.0
-    },
-    "openai/gpt-4.1": {
-     "GitHub Copilot": 1.0
-    },
-    "openai/gpt-4o": {
-     "GitHub Copilot": 0.875,
-     "ChatGPT": 0.125
-    },
-    "openai/gpt-5": {
-     "Cursor": 0.75,
-     "GitHub Copilot": 0.25
-    },
-    "openai/gpt-5.4": {
-     "Cursor": 0.625,
-     "Claude Code": 0.375
-    },
-    "openai/gpt-6-sol": {
-     "Claude Code": 1.0
-    },
-    "openai/gpt-6.2-sol": {
-     "Claude Code": 0.875,
-     "Codex": 0.125
-    },
-    "openai/gpt-6.3-astra": {
-     "Codex": 1.0
-    },
-    "openai/gpt-oss-120b": {
-     "GitHub Copilot": 1.0
-    },
-    "qwen/qwen3.8-flash": {
-     "Cursor": 0.75,
-     "Claude Code": 0.25
-    },
-    "x-ai/grok-4.7": {
-     "Claude Code": 0.5,
-     "Cursor": 0.5
-    },
-    "z-ai/glm-5.4": {
-     "Claude Code": 1.0
-    }
-   },
-   "by_cohort": {
-    "2024": {
-     "GitHub Copilot": 0.9583333333333333,
-     "ChatGPT": 0.041666666666666664
-    },
-    "2025": {
-     "Cursor": 0.625,
-     "GitHub Copilot": 0.375
-    },
-    "2026": {
-     "Claude Code": 0.7894736842105263,
-     "Cursor": 0.15131578947368418,
-     "Codex": 0.05921052631578947
     }
    }
   },

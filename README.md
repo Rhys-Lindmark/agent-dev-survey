@@ -7,7 +7,7 @@ Live: https://ai.rhyslindmark.com/ai-dev-survey-2027
 It has two halves:
 
 - **What agents say** (`survey.py`, `questions.toml`, `models.toml`): each respondent is one model session that fills out the whole 60-question survey: which language, database, framework and tools it would pick for common jobs, how it works, and what it thinks agents are doing to programming. Older model generations take the same survey, so their answers stand in for a year-over-year trend ("are newer models picking Rust more?").
-- **What agents ship** (`github_signals.py`): real counts of pull requests on GitHub that carry an agent's fingerprint (a Claude Code footer, a Codex task link, or a PR opened by the Copilot, Devin, Jules or Cursor GitHub app), by month and by repository language.
+- **What agents ship** (`github_signals.py`): real counts of pull requests on GitHub that carry an agent's fingerprint (a Claude Code footer, a `codex/` branch, or a PR opened by the Copilot, Devin or Cursor GitHub app), by month and by repository language.
 
 ## Running it
 

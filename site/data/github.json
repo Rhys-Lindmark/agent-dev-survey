@@ -52,7 +52,7 @@
    "break": null
   },
   "copilot": {
-   "name": "Copilot coding agent",
+   "name": "Copilot",
    "maker": "GitHub",
    "query": "author:app/copilot-swe-agent",
    "break": null
@@ -63,14 +63,8 @@
    "query": "author:app/devin-ai-integration",
    "break": null
   },
-  "jules": {
-   "name": "Jules",
-   "maker": "Google",
-   "query": "author:app/google-labs-jules",
-   "break": null
-  },
   "cursor": {
-   "name": "Cursor agent",
+   "name": "Cursor",
    "maker": "Anysphere",
    "query": "author:app/cursor",
    "break": null
@@ -221,31 +215,6 @@
    38540,
    52198,
    54024
-  ],
-  "jules": [
-   0,
-   0,
-   0,
-   10,
-   22,
-   260,
-   1901,
-   13471,
-   12268,
-   15324,
-   35051,
-   68870,
-   97567,
-   4803,
-   6917,
-   5898,
-   7770,
-   8956,
-   13262,
-   10229,
-   9868,
-   10583,
-   3482
   ],
   "cursor": [
    0,
@@ -826,26 +795,6 @@
    "Elixir": 53,
    "HTML": 1967
   },
-  "jules": {
-   "TypeScript": 1552,
-   "Python": 742,
-   "JavaScript": 331,
-   "Go": 135,
-   "Rust": 192,
-   "Java": 1,
-   "C#": 64,
-   "C++": 18,
-   "C": 72,
-   "PHP": 31,
-   "Ruby": 85,
-   "Swift": 18,
-   "Kotlin": 9,
-   "Dart": 43,
-   "Shell": 23,
-   "Zig": 0,
-   "Elixir": 26,
-   "HTML": 47
-  },
   "cursor": {
    "TypeScript": 9218,
    "Python": 11267,
@@ -865,44 +814,6 @@
    "Zig": 71,
    "Elixir": 121,
    "HTML": 901
-  }
- },
- "merge_month": "2026-10",
- "merge": {
-  "claude": {
-   "total": 7062840,
-   "merged": 6639009,
-   "open": 167325
-  },
-  "codex": {
-   "total": 1278437,
-   "merged": 1116887,
-   "open": 80612
-  },
-  "copilot": {
-   "total": 58680,
-   "merged": 42086,
-   "open": 8348
-  },
-  "devin": {
-   "total": 52198,
-   "merged": 38021,
-   "open": 9030
-  },
-  "jules": {
-   "total": 10583,
-   "merged": 4909,
-   "open": 2953
-  },
-  "cursor": {
-   "total": 27941,
-   "merged": 5417,
-   "open": 19250
-  },
-  "all": {
-   "total": 31745855,
-   "merged": 25857650,
-   "open": 2291267
   }
  },
  "config_files": {

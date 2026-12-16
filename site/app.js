@@ -5,7 +5,7 @@
 const MOUNT = '/ai-dev-survey-2027';
 const BASE = location.pathname.startsWith(MOUNT) ? MOUNT + '/' : '/';
 const SLOTS = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6', '--s7', '--s8'];
-const AGENT_SLOT = { claude: 0, codex: 1, copilot: 2, devin: 3, jules: 4, cursor: 5 };
+const AGENT_SLOT = { claude: 0, codex: 1, copilot: 2, devin: 3, cursor: 5 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -284,18 +284,6 @@ function renderGithub(g) {
     { name: 'Table', render: () => table(['Language', ...agents.map((a) => g.agents[a].name)], g.langs.map((l) => [l, ...agents.map((a) => big(g.lang_by_agent_last[a][l]))]), agents.map((_, i) => i + 1)) },
   ]));
 
-  // 4. Merge rate
-  const mm = g.merge_month;
-  const mrows = [...agents, 'all'].map((a) => {
-    const m = g.merge[a]; if (!m || !m.total) return null;
-    const decided = m.total - (m.open || 0);
-    return { a, name: a === 'all' ? 'All PRs on GitHub' : g.agents[a].name, merged: m.merged / m.total, total: m.total, open: (m.open || 0) / m.total, mergedOfDecided: decided ? m.merged / decided : null };
-  }).filter(Boolean);
-  root.append(viewBlock(`How many agent PRs get merged`, `PRs opened in ${monthLong(mm)}`, [
-    { name: 'Merged', render: () => bars(mrows.map((r) => ({ label: r.name, value: r.merged, other: r.a === 'all', tip: `${pct(r.merged)} merged, ${pct(r.open)} still open, of ${big(r.total)}` }))) },
-    { name: 'Table', render: () => table(['', 'PRs', 'Merged', 'Still open', 'Merged of closed'], mrows.map((r) => [r.name, big(r.total), pct(r.merged), pct(r.open), pct(r.mergedOfDecided)]), [1, 2, 3, 4]) },
-  ], 'Many fingerprinted PRs are opened and merged by one person in their own repository, so a high rate partly measures solo use, not review.'));
-
   // 5. Agent context files
   const cf = Object.entries(g.config_files || {}).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
   if (cf.length) root.append(viewBlock('Instruction files for agents in public repos', 'GitHub code search, files', [
@@ -417,7 +405,6 @@ function renderSurvey(s) {
 function fingerprintNote(g) {
   const v = g.validation || {}, c = v.codex, cp = v.copilot, out = [];
   if (c) out.push(`Codex is counted by its branch names: it opens pull requests from <code>codex/…</code> branches by default. Its earlier fingerprint, a chatgpt.com/codex/tasks link in the PR body, disappeared after October 2025. That month the two agreed: ${pct(c.both / c.task_link)} of PRs with the link came from <code>codex/</code> branches, and ${pct(c.both / c.branch)} of <code>codex/</code> PRs had the link. In a hand-check of ${c.sample} <code>codex/</code> PRs from ${monthLong(c.sample_month)}, ${c.confirmed} were confirmed Codex (opened through OpenAI’s Codex GitHub app, or committed by Codex), ${c.consistent} looked like local Codex use (the developer’s own commits, no other agent’s marker) and ${c.other_tool} came from other tools reusing the prefix. So between ${pct(c.confirmed / c.sample)} and ${pct((c.confirmed + c.consistent) / c.sample)} of the Codex count is likely Codex. PRs that also carry Claude Code’s footer are left out.`);
-  if (g.agent_prs.jules) out.push(`Jules’s fall from ${big(g.agent_prs.jules[g.months.indexOf('2026-01')])} to ${big(g.agent_prs.jules[g.months.indexOf('2026-02')])} PRs between January and February 2026 is not verified either way: it may be a change in how Jules marks its PRs.`);
   if (cp) { const b = cp.branch_vs_app, last = Object.keys(b).at(-1), prev = Object.keys(b).at(-2);
     out.push(`Copilot’s decline after March 2026 is real, not a fingerprint gap: through ${monthLong(prev)} its <code>copilot/</code> branches and its GitHub app agree within ${pct(Math.max(...Object.keys(b).slice(0, -1).map((k) => 1 - b[k][1] / b[k][0])))}. In ${monthLong(last)} about ${big(b[last][0] - b[last][1])} <code>copilot/</code> PRs did not come through its app, so its ${monthLong(last)} count may be low.`); }
   return out.join(' ');
@@ -437,7 +424,7 @@ function renderKey(g, s, gx) {
     const top3 = lead.slice(0, 3), sh = (i) => pct1(top3[i][1] / gx.agentTotal[last]);
     add(() => `Of the pull requests with an agent fingerprint, <b>${g.agents[top3[0][0]].name}</b> opened ${sh(0)}, then ${g.agents[top3[1][0]].name} (${sh(1)}) and ${g.agents[top3[2][0]].name} (${sh(2)}).${(() => { const c = g.validation?.codex, cx = g.agent_prs.codex?.[last]; if (!c || !cx || !top3.some(([a]) => a === 'codex')) return '';
       const at = (p) => pct(cx * p / (gx.agentTotal[last] - cx * (1 - p)));
-      return ` Codex is counted by its <code>codex/</code> branch names; a hand-check found ${pct(c.confirmed / c.sample)}–${pct((c.confirmed + c.consistent) / c.sample)} of those PRs are Codex, which puts its true share at about ${at(c.confirmed / c.sample)}–${at((c.confirmed + c.consistent) / c.sample)}.`; })()} Agents used without a fingerprint are not counted at all.`);
+      return ` Codex is counted by its <code>codex/</code> branch names; a hand-check found ${pct(c.confirmed / c.sample)} to ${pct((c.confirmed + c.consistent) / c.sample)} of those PRs are Codex, which puts its true share at about ${at(c.confirmed / c.sample)} to ${at((c.confirmed + c.consistent) / c.sample)}.`; })()} Agents used without a fingerprint are not counted at all.`);
     const rp = gx.pen('Rust');
     // Compare with the same month a year earlier when the series reaches back that far.
     const [y, mo] = gx.lms[gx.iL].split('-');
@@ -482,9 +469,9 @@ function renderMethod(g, s) {
   const pilot = s && s.headline_set === 'pilot';
   $('#method-body').innerHTML = `
     <p>The survey has two halves: what agents <i>say</i> they would use, from a questionnaire, and what they <i>ship</i>, from GitHub.</p>
-    <p><b>Questionnaire.</b> Each respondent is one model session that answers all ${s ? s.questions.length : ''} questions in one go, the way a developer fills out Stack Overflow’s survey. Models are asked to answer as themselves and to pick rather than hedge. Free-text picks are normalized to one name (“Postgres” and “PostgreSQL” count together). Headline numbers average each model’s answer shares, so every model counts once however many respondents it has. Older model generations are asked the same questions and shown only in the “by model generation” views, as a stand-in for a year-over-year trend.
+    <p><b>Questionnaire.</b> Each respondent is one model session that answers all ${s ? (s.questions_asked || s.questions.length) : ''} questions in one go, the way a developer fills out Stack Overflow’s survey. Models are asked to answer as themselves and to pick rather than hedge. Free-text picks are normalized to one name (“Postgres” and “PostgreSQL” count together). Headline numbers average each model’s answer shares, so every model counts once however many respondents it has. ${s?.dropped?.length ? `One question, which coding agent product does the best work, is left off this page; its answers are in the raw data. ` : ''}Older model generations are asked the same questions and shown only in the “by model generation” views, as a stand-in for a year-over-year trend.
     ${pilot ? `<b>This is a pilot:</b> the ${s.respondents} respondents so far are Claude models answering as Claude Code subagents. The full panel (${s.models.filter((m) => m.set !== 'pilot').length} models from ${new Set(s.models.filter((m) => m.set !== 'pilot').map((m) => m.maker)).size} labs, through OpenRouter) is ready to run and will replace these numbers.` : ''}</p>
-    <p><b>GitHub.</b> Counts come from GitHub’s search API. A PR counts for an agent if its body says “Generated with Claude Code”, comes from a <code>codex/…</code> branch (Codex’s default; the check is described under the first GitHub chart), or was opened by the GitHub app for Copilot’s coding agent, Devin, Jules or Cursor. A PR’s language is its repository’s main language. Agents used without a fingerprint (most local use of Cursor, Copilot, Gemini CLI, Aider and others) are invisible here, so every agent number is a floor, except Codex’s, which a branch name can also overcount. Collected ${g?.collected || ''}.</p>
+    <p><b>GitHub.</b> Counts come from GitHub’s search API. A PR counts for an agent if its body says “Generated with Claude Code”, comes from a <code>codex/…</code> branch (Codex’s default; the check is described under the first GitHub chart), or was opened by the GitHub app for Copilot’s coding agent, Devin or Cursor (shown as Copilot, Devin and Cursor). A PR’s language is its repository’s main language. Agents used without a fingerprint (most local use of Cursor, Copilot, Gemini CLI, Aider and others) are invisible here, so every agent number is a floor, except Codex’s, which a branch name can also overcount. Collected ${g?.collected || ''}.</p>
     <p>Code, questions and raw answers: <a href="https://github.com/Rhys-Lindmark/agent-dev-survey">github.com/Rhys-Lindmark/agent-dev-survey</a>. Modeled on the <a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey</a>.</p>`;
 }
 
@@ -508,7 +495,7 @@ function renderToc() {
   renderMethod(g, s);
   const totalAgentPRs = gx ? gx.agentTotal.reduce((a, b) => a + b, 0) : 0;
   $('#lede').textContent = [
-    s ? `${s.respondents} AI coding agents${s.headline_set === 'pilot' ? ' (pilot)' : ''} from ${s.models.filter((m) => m.n).length} models answered ${s.questions.length} questions about what they use and how they work.` : '',
+    s ? `${s.respondents} AI coding agents${s.headline_set === 'pilot' ? ' (pilot)' : ''} from ${s.models.filter((m) => m.n).length} models answered ${s.questions_asked || s.questions.length} questions about what they use and how they work.` : '',
     g ? `Plus ${big(totalAgentPRs)} pull requests they opened on GitHub since ${monthLong(g.months[0])}.` : '',
   ].join(' ');
   renderToc();

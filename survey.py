@@ -386,8 +386,14 @@ def mean_shares(per_model):
     return dict(sorted(acc.items(), key=lambda kv: -kv[1]))
 
 
+# Asked of every respondent but left off the site (raw answers stay in data/answers/).
+SITE_DROP = {"best_agent"}  # 2026-12-16: Rhys asked to remove it
+
+
 def score():
     sections, qs = load_questions()
+    asked = len(qs)
+    qs = [q for q in qs if q["id"] not in SITE_DROP]
     models = {m["id"]: m for m in load_models()}
     resp = [r for r in load_respondents() if r["model"] in models]
     by_model = defaultdict(list)
@@ -483,6 +489,8 @@ def score():
         "generated": dt.date.today().isoformat(),
         "sections": sections,
         "questions": qs,
+        "questions_asked": asked,
+        "dropped": sorted(SITE_DROP),
         "models": [{**m, "n": len(by_model.get(m["id"], []))} for m in models.values()],
         "respondents": len(resp),
         "headline_set": headline,
