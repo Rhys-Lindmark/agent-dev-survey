@@ -54,10 +54,10 @@ def collect():
             if k in c: continue
             y, m = map(int, mo.split("-"))
             rng = f"committer-date:{mo}-01..{mo}-{calendar.monthrange(y, m)[1]:02d}"
-            time.sleep(4.5)
+            time.sleep(15)  # 2026-12-16: 4.5s tripped the secondary limit (shared with the PR sampler)
             r = subprocess.run(["gh", "api", "-X", "GET", "search/commits", "-f", f"q={q} {rng}", "-f", "per_page=1", "--jq", ".total_count"],
                                capture_output=True, text=True)
-            if r.returncode: print("fail", k, r.stderr[:120]); time.sleep(30); continue
+            if r.returncode: print("fail", k, r.stderr[:120]); time.sleep(90); continue
             c[k] = int(r.stdout.strip()); CACHE.write_text(json.dumps(c, indent=0))
             print(k, c[k], flush=True)
 

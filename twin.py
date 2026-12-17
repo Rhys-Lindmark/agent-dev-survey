@@ -135,11 +135,14 @@ def markdown():
     if gx:
         last, ms = gx["last"], gx["ms"]
         cc = (g["agent_prs"].get("claude") or [0] * len(ms))[last] / gx["ai"][last]
+        j = ms.index("2025-06") if "2025-06" in ms and g["agent_prs"].get("claude") else None
+        o = [(g["ai_any"][k] - g["agent_prs"]["claude"][k]) / g["all_prs"][k] for k in range(j, len(ms))] if j is not None else []
+        others = f": other tools' marked share has stayed between {pct(min(o), 1)} and {pct(max(o), 1)} since {month(ms[j])}" if o else ""
         co = g.get("corroborated") or {}
         corr = f", about {pct(co['prs'] / g['all_prs'][last])} counting only hits our samples could corroborate" if co.get("prs") else ""
         key.append((["prs"], f"**{pct(gx['share'][last], 1)}** of public pull requests opened on GitHub in {month(ms[last])} carried an AI-tool marker "
                     f"({gx['ai'][last] / 1e6:.1f}M of {g['all_prs'][last] / 1e6:.1f}M{corr}), up from under 0.1% before May 2025. Claude Code, which marks by "
-                    f"default, is {pct(cc)} of marked PRs; tools that do not mark are undercounted most."))
+                    f"default, is {pct(cc)} of marked PRs and nearly all of the rise{others}; most other tools leave no marker by default, so their share is the most undercounted."))
         if isinstance(R.get("pct_ai_2027", {}).get("overall"), (int, float)):
             key.append((["asked", "prs"], f"Models guess AI will write **{round(R['pct_ai_2027']['overall'])}%** of new code pushed to GitHub in 2027. "
                         f"Markers already show an AI tool on {pct(gx['share'][last])} of public PRs, though a marked PR is not all AI-written."))

@@ -828,9 +828,14 @@ function renderKey(g, s, gx, H) {
   if (g && gx) {
     const last = g.months.length - 1, share = gx.share[last], first = gx.share.findIndex((v) => v > 0.001);
     const cc = (g.agent_prs.claude?.[last] || 0) / gx.agentTotal[last];
+    const others = () => {  // marked share without Claude Code, Jun 2025 on
+      const j = g.months.indexOf('2025-06'); if (j < 0 || !g.agent_prs.claude) return '';
+      const o = g.months.slice(j).map((_, k) => (g.ai_any[j + k] - g.agent_prs.claude[j + k]) / g.all_prs[j + k]);
+      return `: other tools’ marked share has stayed between ${pct(Math.min(...o), 1)} and ${pct(Math.max(...o), 1)} since ${monthLong(g.months[j])}`;
+    };
     const may = g.months.indexOf('2025-05'), pre = may > 0 ? Math.max(...gx.share.slice(0, may)) : null;
     const corr = g.corroborated?.prs ? `, about ${pct(g.corroborated.prs / g.all_prs[last])} counting only hits our samples could corroborate` : '';
-    add(['prs'], () => `<b>${pct(share, 1)}</b> of public pull requests opened on GitHub in ${monthLong(g.months[last])} carried an AI-tool marker (${(gx.agentTotal[last] / 1e6).toFixed(1)}M of ${(g.all_prs[last] / 1e6).toFixed(1)}M${corr})${pre != null && pre < 0.001 ? ', up from under 0.1% before May 2025' : ''}. Claude Code, which marks by default, is ${pct(cc)} of marked PRs; tools that do not mark are undercounted most.`);
+    add(['prs'], () => `<b>${pct(share, 1)}</b> of public pull requests opened on GitHub in ${monthLong(g.months[last])} carried an AI-tool marker (${(gx.agentTotal[last] / 1e6).toFixed(1)}M of ${(g.all_prs[last] / 1e6).toFixed(1)}M${corr})${pre != null && pre < 0.001 ? ', up from under 0.1% before May 2025' : ''}. Claude Code, which marks by default, is ${pct(cc)} of marked PRs and nearly all of the rise${others()}; most other tools leave no marker by default, so their share is the most undercounted.`);
     if (typeof R.pct_ai_2027?.overall === 'number') add(['asked', 'prs'], () => `Models guess AI will write <b>${Math.round(R.pct_ai_2027.overall)}%</b> of new code pushed to GitHub in 2027. Markers already show an AI tool on ${pct(share)} of public PRs, though a marked PR is not all AI-written.`);
   }
   add(gx?.ranked?.length ? ['asked', 'prs'] : ['asked'], H.lang);
