@@ -192,6 +192,9 @@ def collect():
     from concurrent.futures import ThreadPoolExecutor
     cache = load_cache()
     todo = [j for j in plan() if j[0] not in cache]
+    # The language index needs the last three months first; per-tool language detail is least urgent.
+    last3 = tuple(lang_months()[-3:])
+    todo.sort(key=lambda j: (j[0].startswith("dlang|"), not j[0].endswith(last3)))
     print(f"{len(todo)} queries to run ({len(cache)} cached)")
     lock, gate, last = threading.Lock(), threading.Lock(), [0.0]
     done = [0]

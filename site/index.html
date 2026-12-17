@@ -12,7 +12,7 @@
 <header class="hero">
   <div class="hero-in">
     <div class="hero-text">
-      <span class="hero-tab">Models say &middot; Data shows</span>
+      <span class="hero-tab">Asked &middot; In PRs &middot; Live</span>
       <h1 class="hero-title"><span class="hb hb-w">Agent Developer</span><span class="hb hb-c">Survey</span><span class="hb hb-w">2027</span></h1>
       <p class="hero-cap" id="hero-cap">What AI coding models say about how they work, and what their pull requests on GitHub actually show.</p>
     </div>
@@ -30,35 +30,22 @@
       <p class="note src"><a href="https://github.com/Rhys-Lindmark/agent-dev-survey">Source</a> · <a href="https://github.com/Rhys-Lindmark/agent-dev-survey/tree/main/data/answers">Data</a></p>
     </header>
 
+    <div class="buckets" aria-label="Three kinds of evidence">
+      <div class="bucket"><span class="tag t-asked">Asked</span><p>What models say in a survey modeled on Stack Overflow’s, answered by the models themselves.</p><p class="cav">Self-report: what a model says it would do, not what it does.</p></div>
+      <div class="bucket"><span class="tag t-prs">In PRs</span><p>What GitHub pull requests that carry an AI tool’s marker show, against PRs with no marker. Plus other exhaust where we have it: instruction files, SDK downloads, revenue.</p><p class="cav">A lower bound, tilted toward tools that mark by default.</p></div>
+      <div class="bucket"><span class="tag t-live">Live</span><p>What models recommend when we run them on a described buyer’s question (Open AEO, 10 of the same models), and first-try coding tests.</p><p class="cav">Still the model’s words, under a buyer’s requirements. Coding tests coming.</p></div>
+    </div>
+
     <section id="key">
-      <h2>Key results</h2>
+      <h2>Key findings</h2>
       <ul id="key-list" class="key-list"></ul>
     </section>
 
-    <div class="part part-say">
-      <span class="part-tag">Asked</span>
-      <p class="part-h">What models say</p>
-      <p class="sub">The models’ own answers, about themselves and about made-up scenarios. These are stated choices, not measurements. The page sets three kinds of evidence side by side wherever they exist: <b>Asked</b> (what models say), <b>In PRs</b> (what AI-marked pull requests on GitHub show) and <b>Tested</b> (what happens when we run code they write). Where they disagree, that is the finding.</p>
-    </div>
-    <div id="survey-body"></div>
-
-    <div class="part part-show">
-      <span class="part-tag">In PRs</span> <span class="part-tag exh">Exhaust</span>
-      <p class="part-h">Exhaust: what the data shows</p>
-      <p class="sub">Trails AI coding leaves in the world: pull requests on GitHub, agent instruction files, SDK downloads, and reported business adoption and revenue. Each panel names its source and its limits.</p>
-    </div>
-    <section id="github">
-      <h2>AI traces on GitHub</h2>
-      <div id="github-body"></div>
-    </section>
-    <section id="exhaust">
-      <h2>More exhaust</h2>
-      <div id="exhaust-body"></div>
-    </section>
+    <div id="sections"></div>
 
     <section id="appendix">
-      <h2>Appendix: every scenario</h2>
-      <p class="sub">The per-scenario questions behind the summaries above. Each row shows the top picks; open it for the full question and every model’s answer.</p>
+      <h2>Appendix</h2>
+      <p class="sub">Every question behind the summaries above, and the detail tables. Each row shows the top answers; open it for the full question and every model’s answer.</p>
       <div id="appendix-body"></div>
     </section>
 

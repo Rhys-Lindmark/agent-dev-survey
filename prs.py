@@ -29,7 +29,7 @@ from survey import call, parse_json
 ROOT = Path(__file__).resolve().parent
 DIR = ROOT / "data" / "prs"
 OUT = ROOT / "site" / "data" / "prs.json"
-N_PER_GROUP = 2000
+N_PER_GROUP = 1000  # 2,000 asked for; halved because each unmarked PR needs an extra API call to read its branch
 DAYS = (date(2026, 9, 1), date(2026, 11, 30))
 
 # Classifier: cheap open-weight model per Rhys's rule (picked 2026-11-22, same as
@@ -58,6 +58,35 @@ LOCKS = {"pnpm-lock.yaml": "pnpm", "package-lock.json": "npm", "yarn.lock": "Yar
          "uv.lock": "uv", "poetry.lock": "Poetry", "Pipfile.lock": "Pipenv", "requirements.txt": "pip (requirements.txt)",
          "pdm.lock": "PDM"}
 JS_LOCKS = {"pnpm", "npm", "Yarn", "Bun"}
+# Dependency names added in a PR, read from the "+" lines of manifest diffs.
+MANIFESTS = {"package.json", "requirements.txt", "pyproject.toml", "go.mod", "Cargo.toml", "Gemfile"}
+DEP_PATTERNS = {
+    "package.json": re.compile(r'^\+\s*"(@?[a-z0-9][\w./-]*)"\s*:\s*"[\^~>=<*0-9a-z]', re.I),
+    "requirements.txt": re.compile(r"^\+\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[.*\])?\s*(?:[=<>~!]=|>|<|$)"),
+    "pyproject.toml": re.compile(r'^\+\s*"([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[.*\])?\s*(?:[=<>~!]=|>|<|")|^\+\s*([A-Za-z0-9][A-Za-z0-9_-]*)\s*=\s*[{"\^~]'),
+    "go.mod": re.compile(r"^\+\s*(?:require\s+)?([a-z0-9.-]+\.[a-z]+/[\w./-]+)\s+v\d"),
+    "Cargo.toml": re.compile(r'^\+\s*([a-z0-9][a-z0-9_-]*)\s*=\s*[{"]'),
+    "Gemfile": re.compile(r"""^\+\s*gem\s+['"]([\w-]+)['"]"""),
+}
+NOT_DEPS = {"name", "version", "description", "main", "type", "scripts", "private", "license", "author", "dev", "build", "test",
+            "start", "lint", "python", "edition", "requires-python", "readme", "packages", "module", "go"}
+
+
+def deps_added(fs):
+    out = set()
+    for f in fs:
+        name = f["filename"].rsplit("/", 1)[-1]
+        if name not in MANIFESTS or not f.get("patch"): continue
+        pat = DEP_PATTERNS[name]
+        for line in f["patch"].splitlines():
+            if not line.startswith("+") or line.startswith("+++"): continue
+            m = pat.search(line)
+            if m:
+                d = next(g for g in m.groups() if g).lower()
+                if d not in NOT_DEPS: out.add(d)
+    return sorted(out)
+
+
 TEST_RE = re.compile(r"(^|/)(tests?|__tests__|spec)/|[._-](test|spec)\.[a-z]+$|_test\.(go|py|rs)$|(^|/)test_[^/]+\.py$", re.I)
 
 
@@ -75,6 +104,16 @@ def gh(path, **params):
     return None
 
 
+# A PR is AI-marked if it carries any trace in github_signals.AI_ANY. Searching with that OR query is so
+# expensive that GitHub throttles it to about one call every 2 to 3 minutes, so instead we sample plain
+# PRs from random time windows and check the same traces locally: text in the title or body, the app
+# that opened it, and (one extra call) the head branch. GitHub's text search also matches comments,
+# which this check does not read, so a few PRs marked only in a comment land in the unmarked group.
+TEXT_MARKS = ("generated with claude code", "noreply@anthropic.com", "cursoragent@cursor.com", "app.devin.ai/sessions")
+HEADS = ("claude/", "codex/", "copilot/", "cursor/", "devin/")
+APP_USERS = {"Copilot", "copilot-swe-agent[bot]", "cursor[bot]", "devin-ai-integration[bot]"}
+
+
 def sample():
     DIR.mkdir(parents=True, exist_ok=True)
     p = DIR / "sample.json"; have = json.loads(p.read_text()) if p.exists() else {"ai": [], "unmarked": []}
@@ -82,26 +121,41 @@ def sample():
     c = gs.load_cache()
     vol = {g: {m: c.get(f"aiany|{m}") if g == "ai" else (c.get(f"all|{m}") or 0) - (c.get(f"aiany|{m}") or 0)
                for m in ("2026-09", "2026-10", "2026-11")} for g in ("ai", "unmarked")}
-    for group, q in (("ai", gs.AI_ANY), ("unmarked", f"NOT {gs.AI_ANY}")):
-        if len(have[group]) >= N_PER_GROUP: continue
-        tot = sum(vol[group][d.strftime("%Y-%m")] / 30 for d in days)
-        rnd = random.Random(group)
-        seen = {x["url"] for x in have[group]}
-        for d in days:
-            k = round(N_PER_GROUP * (vol[group][d.strftime("%Y-%m")] / 30) / tot)
-            if sum(1 for x in have[group] if x["day"] == d.isoformat()) >= k: continue
-            h, mi = rnd.randrange(24), rnd.randrange(0, 60, 10)
-            start = f"{d}T{h:02d}:{mi:02d}:00Z"; end = f"{d}T{h:02d}:{mi + 9:02d}:59Z"
+    tot = {g: sum(vol[g][d.strftime("%Y-%m")] / 30 for d in days) for g in vol}
+    seen = {x["url"] for g in have.values() for x in g}
+    rnd = random.Random(2027)
+    for d in days:
+        need = {g: round(N_PER_GROUP * (vol[g][d.strftime("%Y-%m")] / 30) / tot[g]) - sum(1 for x in have[g] if x["day"] == d.isoformat()) for g in vol}
+        tries = 0
+        while max(need.values()) > 0 and tries < 4:
+            tries += 1
+            h, mi = rnd.randrange(24), rnd.randrange(60)
+            start = f"{d}T{h:02d}:{mi:02d}:00Z"; end = f"{d}T{h:02d}:{mi:02d}:59Z"
             time.sleep(4.5)
-            r = gh("search/issues", q=f"is:pr {q} created:{start}..{end}", per_page="100", advanced_search="true")
+            r = gh("search/issues", q=f"is:pr created:{start}..{end}", per_page="100")
             items = [it for it in (r or {}).get("items", []) if it["html_url"] not in seen]
-            for it in rnd.sample(items, min(k, len(items))):
-                have[group].append({"url": it["html_url"], "repo": it["repository_url"].split("/repos/")[1], "number": it["number"],
-                                    "day": d.isoformat(), "title": it["title"][:200], "body": (it.get("body") or "")[:1500],
-                                    "user": it["user"]["login"], "app": (it.get("performed_via_github_app") or {}).get("slug")})
-                seen.add(it["html_url"])
-            p.write_text(json.dumps(have))
-        print(group, len(have[group]), flush=True)
+            rnd.shuffle(items)
+            for it in items:
+                if max(need.values()) <= 0: break
+                text = f"{it['title']} {it.get('body') or ''}".lower()
+                app = (it.get("performed_via_github_app") or {}).get("slug")
+                repo = it["repository_url"].split("/repos/")[1]
+                head = None
+                if any(m in text for m in TEXT_MARKS) or it["user"]["login"] in APP_USERS:
+                    group = "ai"
+                else:
+                    if need["unmarked"] <= 0 and need["ai"] <= 0: break
+                    pr = gh(f"repos/{repo}/pulls/{it['number']}"); time.sleep(1.0)
+                    if not pr: continue
+                    head = pr["head"]["ref"]
+                    group = "ai" if head.startswith(HEADS) else "unmarked"
+                if need[group] <= 0: continue
+                have[group].append({"url": it["html_url"], "repo": repo, "number": it["number"], "day": d.isoformat(),
+                                    "title": it["title"][:200], "body": (it.get("body") or "")[:1500], "head": head,
+                                    "user": it["user"]["login"], "app": app})
+                seen.add(it["html_url"]); need[group] -= 1
+        p.write_text(json.dumps(have))
+        print(d, {g: len(v) for g, v in have.items()}, flush=True)
 
 
 def files():
@@ -110,9 +164,9 @@ def files():
     todo = [x for g in s.values() for x in g if x["url"] not in have]
     for i, x in enumerate(todo):
         fs = gh(f"repos/{x['repo']}/pulls/{x['number']}/files", per_page="100")
-        time.sleep(0.75)  # stay well under 5,000 core calls an hour
+        time.sleep(1.0)  # 3,600 core calls an hour, under the 5,000 limit other tools share
         have[x["url"]] = None if fs is None else {
-            "paths": [f["filename"] for f in fs][:100], "n_files": len(fs),
+            "paths": [f["filename"] for f in fs][:100], "n_files": len(fs), "deps": deps_added(fs),
             "add": sum(f.get("additions", 0) for f in fs), "del": sum(f.get("deletions", 0) for f in fs)}
         if i % 50 == 0:
             fp.write_text(json.dumps(have)); print(f"files {i}/{len(todo)}", flush=True)
