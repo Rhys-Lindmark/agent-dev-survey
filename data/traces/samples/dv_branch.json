@@ -1,0 +1,589 @@
+[
+ {
+  "url": "https://github.com/computesdk/sandbox-skills/pull/18",
+  "repo": "computesdk/sandbox-skills",
+  "user": "dtice25",
+  "app": "devin-ai-integration",
+  "head": "devin/1796073852-region-strict",
+  "title": "compute-sandboxes-cli: --region is strict by default; --region-prefer falls back",
+  "body": "devin.ai/desktop/session/0bc7f14d128641308f484a44f89b55d1?variant=devin\nRequested by: @dtice25\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/computesdk/sandbox-skills/pull/18)\n\n<a href=\"https://app.devin.ai/review/computesdk/sandbox-skills/pull/18\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "david <dtice25@gmail.com>",
+   "dtice25"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "compute-sandboxes-cli: --region is strict by default; --region-prefer falls back"
+  ],
+  "additions": 3,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/g0xlden/attack-surface-lens/pull/1",
+  "repo": "g0xlden/attack-surface-lens",
+  "user": "g0xlden",
+  "app": "devin-ai-integration",
+  "head": "devin/1796073473-mvp",
+  "title": "Build Attack Surface Lens MVP",
+  "body": "ure><strong><a href=\"https://app.devin.ai/bots/b2389026eda846769a931debc8e5a588\">Software Factory</a> opened this PR for Matutedorado</strong><br>\nImplemented in session <a href=\"https://app.devin.ai/sessions/c7e8c51026d44cd5a6942c6c89016ac8\">Build Attack Surface Lens MVP web app</a><br>\n<a href=\"https://app.devin.ai/review/doradofernandomatias-sudo/attack-surface-lens/pull/1\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://app.devin.ai/desktop/session/c7e8c51026d44cd5a6942c6c89016ac8?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->",
+  "labels": [],
+  "authors": [
+   "matutedorado <matutedorado@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Build Attack Surface Lens MVP",
+   "Report inherited subdomain DMARC policies",
+   "Score the first of duplicate HSTS headers",
+   "Reject malformed comma-joined HSTS values",
+   "Use DMARC monitoring for invalid policies with valid reporting"
+  ],
+  "additions": 9631,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/focusOtter/devin-bot/pull/13",
+  "repo": "focusOtter/devin-bot",
+  "user": "mtliendo",
+  "app": "devin-ai-integration",
+  "head": "devin/1796073656-match-reference-landscape",
+  "title": "Match reference look in landscape (1280x720)",
+  "body": "=\"63\" alt=\"\" align=\"left\"></picture><strong><a href=\"https://app.devin.ai/bots/2f83661fb74d4b9cafbb81f2ad77a50b\">Product Engineer</a> opened this PR for Focus</strong><br>\nImplemented in session <a href=\"https://app.devin.ai/sessions/edcce959de3241f2a41d59617d8d3b2e\">Build glowing Devin bot eyes web app</a><br>\n<a href=\"https://app.devin.ai/review/focusOtter/devin-bot/pull/13\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://app.devin.ai/desktop/session/edcce959de3241f2a41d59617d8d3b2e?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->",
+  "labels": [],
+  "authors": [
+   "Focus Otter <michael@focusotter.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Match the cyan reference in landscape (#12)"
+  ],
+  "additions": 179,
+  "deletions": 40
+ },
+ {
+  "url": "https://github.com/wetwareorg/research/pull/17",
+  "repo": "wetwareorg/research",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796071441-r12-latent-provenance",
+  "title": "latent-a2a draft 1: provenance fields, relay/stale gates, wider pools, contradiction gate + adversarial ROC (#12, #11 pa",
+  "body": "ted by: @wetwarehq\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/wetwareorg/research/pull/17) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/ecb2eb5b9d774c6d895124597b961128)\n\n<a href=\"https://app.devin.ai/review/wetwareorg/research/pull/17\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "wetware \ud83e\udd8b <hellowetware@gmail.com>",
+   "wetwarehq"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "latent-a2a draft 1: provenance (origin_space, hop_count, state_rev), relay_forbidden/stale_revision,",
+   "latent-a2a \u00a76: the contradiction gate is per vector, as E5 calibrates it",
+   "latent2 E5: other-text controls come from a different test chunk",
+   "latent2: rename mfa/mauc (CodeQL reads 'mfa' as an auth secret)",
+   "latent2: rerun E5 with different-chunk controls (other text FA 4.2%, AUC 0.989; steer 1.0 FA 23%)"
+  ],
+  "additions": 266,
+  "deletions": 7
+ },
+ {
+  "url": "https://github.com/Knihalani/Eden/pull/630",
+  "repo": "Knihalani/Eden",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/card-schema-bounds-v2",
+  "title": "engine: bound compact card schema output",
+  "body": "`bun run typecheck` pass.\n\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/knihalani/eden/pull/630) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/d015665392f74d2ba256e90d533c8cca)\n\n<a href=\"https://app.devin.ai/review/knihalani/eden/pull/630\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Kaiav Nihalani <kaiav.nihalani@gmail.com>",
+   "Knihalani"
+  ],
+  "trailers": [],
+  "msgs": [
+   "engine: bound compact card schema output",
+   "engine: reject duplicate card batch indexes",
+   "engine: retry unreadable card batches with cost",
+   "engine: do not retry forgotten card text",
+   "sim: propagate unreadable card batches"
+  ],
+  "additions": 218,
+  "deletions": 41
+ },
+ {
+  "url": "https://github.com/javimosch/machin/pull/805",
+  "repo": "javimosch/machin",
+  "user": "javimosch",
+  "app": null,
+  "head": "devin/issue-740-arena-chan-free",
+  "title": "arena_check: ARENA001 flags chan-carrying closure captures crossing go/send (#740)",
+  "body": "ss\n- [ ] `go test ./...` full suite \u2014 not run (budget); CI will cover\n\nGenerated with [Devin](https://devin.ai)\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Arena escape analysis now checks values captured by closures passed to goroutines, reporting ARENA001 when a captured channel may outlive its arena block.\n  * Closures that capture only an arena-allocated string no longer trigger this channel escape warning.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [
+   "fleet-merge-ok",
+   "mago:ceo-reviewed"
+  ],
+  "authors": [
+   "Javier Leandro Arancibia <arancibiajav@gmail.com>",
+   "javimosch"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "arena_check: ARENA001 flags chan-carrying closure captures crossing go/send (#740)"
+  ],
+  "additions": 53,
+  "deletions": 7
+ },
+ {
+  "url": "https://github.com/atrislabs/atris/pull/2161",
+  "repo": "atrislabs/atris",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073888-rebalance-ci-shards",
+  "title": "Rebalance hosted CI test shards",
+  "body": " same branch; every shard passed, and the run is https://github.com/atrislabs/atris/actions/runs/46517716793.\n\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/atrislabs/atris/pull/2161)\n\n<a href=\"https://app.devin.ai/review/atrislabs/atris/pull/2161\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Keshav Rao <keshavrao250@gmail.com>",
+   "keshav55"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "Co-authored-by: Atris <299057014+atris-builder[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Record hosted CI file timings",
+   "Time hosted CI helper files too",
+   "Cover hosted CI timing records",
+   "Rebalance hosted CI shards with current timings"
+  ],
+  "additions": 2652,
+  "deletions": 588
+ },
+ {
+  "url": "https://github.com/g0xlden/sentinellog/pull/1",
+  "repo": "g0xlden/sentinellog",
+  "user": "g0xlden",
+  "app": "devin-ai-integration",
+  "head": "devin/sentinellog-v1",
+  "title": "Build SentinelLog MVP: log analysis, hardening audit, reports, Pages demo",
+  "body": "left\"></picture><strong><a href=\"https://app.devin.ai/bots/af7c27720c6c4a6587df275b170173ff\">BOT</a> opened this PR for Matutedorado</strong><br>\nImplemented in session <a href=\"https://app.devin.ai/sessions/8611871c59a7447e9587b2604c33a21a\">Build SentinelLog security CLI with Pages demo</a><br>\n<a href=\"https://app.devin.ai/review/doradofernandomatias-sudo/sentinellog/pull/1\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://app.devin.ai/desktop/session/8611871c59a7447e9587b2604c33a21a?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->",
+  "labels": [],
+  "authors": [
+   "matutedorado <matutedorado@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Implement Linux security log analysis and hardening audit",
+   "Document SentinelLog and automate the static Pages demo",
+   "Verify integrity of the pinned Chart.js script",
+   "Prevent report output from overwriting input files",
+   "Recognize supported APT unattended-upgrade intervals"
+  ],
+  "additions": 1403,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/slolobdill44/tabletossin/pull/139",
+  "repo": "slolobdill44/tabletossin",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/115-first-time-tutorial-overlay",
+  "title": "Add first-time tutorial overlay (Pull / Power / Launch)",
+  "body": "73a89b1aa281de157a?variant=devin\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin fixed the [finding](https://app.devin.ai/review/slolobdill44/tabletossin/pull/139) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/a320804e4bc54f73a89b1aa281de157a)\n\n<a href=\"https://app.devin.ai/review/slolobdill44/tabletossin/pull/139\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: bot_apk <apk@cognition.ai>"
+  ],
+  "msgs": [
+   "Add first-time tutorial overlay (Pull / Power / Launch)",
+   "Keep tutorial taps from reaching the whacker touch handlers",
+   "Focus the tutorial overlay when it opens",
+   "Tutorial overlay: fix HTML validation regression, dismiss from any input, stack panels on small view",
+   "Tutorial overlay: ignore non-primary mouse buttons and link presses"
+  ],
+  "additions": 348,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1353",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796137000-shot-payload-props",
+  "title": "tests: hypothesis properties for shot-chart payload builders and filter parsers",
+  "body": " inputs impossible in practice; unicode digits are `isdigit()`-true but `int()`-invalid), corrected in the oracle, not the product. FS2 already covered wpamodel/priors/zonedelta per the task note. The league-table assembly paths are pass-through SQL rows with no python-side transform seam to generate against \u2014 noted as the coverage boundary.\n\n## Verification\n\n9/9 pass locally.\n\nLink to Devin session: https://app.devin.ai/sessions/872464913ee24e3398232a7dbebef391\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/872464913ee24e3398232a7dbebef391?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "tests: hypothesis properties for shot-chart payload builders and filter parsers",
+   "tests: drop module docstring \u2014 no_comments policy"
+  ],
+  "additions": 163,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/rixlhq/rixl-python/pull/24",
+  "repo": "rixlhq/rixl-python",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073731-project-urls",
+  "title": "chore(package): add PyPI project URLs",
+  "body": "p: https://app.devin.ai/desktop/session/1a9ead290cc34fb3a96970260e619269?variant=devin\nRequested by: @qeeqez\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/rixlhq/rixl-python/pull/24)\n\n<a href=\"https://app.devin.ai/review/rixlhq/rixl-python/pull/24\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Max Sosnovsky <qeeqez@gmail.com>",
+   "qeeqez"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(package): add PyPI project URLs"
+  ],
+  "additions": 6,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/rixlhq/rixl-js/pull/188",
+  "repo": "rixlhq/rixl-js",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073731-homepage",
+  "title": "chore(package): set npm homepage to rixl.com",
+  "body": "Desktop: https://app.devin.ai/desktop/session/1a9ead290cc34fb3a96970260e619269?variant=devin\nRequested by: @qeeqez\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/rixlhq/rixl-js/pull/188)\n\n<a href=\"https://app.devin.ai/review/rixlhq/rixl-js/pull/188\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Max Sosnovsky <qeeqez@gmail.com>",
+   "qeeqez"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(package): set npm homepage to rixl.com"
+  ],
+  "additions": 1,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/TeddyJubu/loom-fashion-studio/pull/10",
+  "repo": "TeddyJubu/loom-fashion-studio",
+  "user": "TeddyJubu",
+  "app": "devin-ai-integration",
+  "head": "devin/1796073371-arc-design-system",
+  "title": "Apply Arc\u2019s cream and ink design system to Bloom",
+  "body": "d the interface with a cohesive light and dark theme, updated typography, and responsive layouts.\n  * Updated navigation breadcrumbs and styling for the Quick start and Ask Bloom controls.\n  * Added a decorative icon to the create-design button and refined card styling.\n\n* **Privacy**\n  * Reorganized the Privacy tab into titled sections covering account and guest privacy, sharing, AI services, sign-in, data controls, and tracking.\n\n* **Documentation**\n  * Added font license notices and disclosures about fonts and branding.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Syeed MD. Jobayer <syeedmdjobayer@gmail.com>"
+  ],
+  "msgs": [
+   "Apply Arc cream and ink design system to Bloom",
+   "Keep every design mode reachable without horizontal scrolling",
+   "Keep the phone Home tagline clear of the assistant launcher",
+   "Keep Ask Bloom in the toolbar instead of covering page content",
+   "Keep Quick start reachable from every page at narrow widths"
+  ],
+  "additions": 900,
+  "deletions": 47
+ },
+ {
+  "url": "https://github.com/wetwareorg/research/pull/16",
+  "repo": "wetwareorg/research",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073457-ramon-casares",
+  "title": "ramon-casares: digital corpus index + Problem Theory frame (WET-158)",
+  "body": "ted by: @wetwarehq\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/wetwareorg/research/pull/16) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/58db5eecdd5d4a05928d2797b0853a11)\n\n<a href=\"https://app.devin.ai/review/wetwareorg/research/pull/16\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "wetware \ud83e\udd8b <hellowetware@gmail.com>",
+   "wetwarehq"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "ramon-casares: corpus index, Problem Theory subindex, recursion query, metaheuristic frame, problem-",
+   "ramon-casares/check.py: check the halting, PT and frontier-paper quotations too"
+  ],
+  "additions": 417,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Odingard/guardian-sdk/pull/103",
+  "repo": "Odingard/guardian-sdk",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073731-sdk-0.6.3",
+  "title": "sdk 0.6.3: permission passports",
+  "body": "## Summary\n\nReleases `@odingard/guardian-sdk` 0.6.3 with permission passports (see CHANGELOG). Version bump only.\n\n<!-- devin-review-badge-begin -->\n\n---\n\n<a href=\"https://app.devin.ai/review/odingard/guardian-sdk/pull/103\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Andre Byrd <andre.byrd@odingard.com>",
+   "andrebyrd-odingard"
+  ],
+  "trailers": [],
+  "msgs": [
+   "sdk 0.6.3: permission passports"
+  ],
+  "additions": 3,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/podhmo/gom/pull/442",
+  "repo": "podhmo/gom",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796078200-wave71-closeout",
+  "title": "wave71 closeout: round record and ledger sweep",
+  "body": "lanes A/C/G/E live with their wave72 adoption links.\n- Marks the stack-carrying error generation implementation gap resolved and moves it to `docs/implementation-gaps-archive.md`.\n\nChecks: `gofmt -l .` (empty), `git diff --check`, `go vet ./...`, `go test ./...`, `sh scripts/check-sumtype.sh`, `sh scripts/check-staticcheck.sh`; decision/error-code generation was rerun with no diff.\n\nLink to Devin session: https://app.devin.ai/sessions/884f903f163a4a9f9eca04b63122e21b\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/884f903f163a4a9f9eca04b63122e21b?variant=devin\nRequested by: @podhmo",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: ababjam61@gmail.com <ababjam61@gmail.com>"
+  ],
+  "msgs": [
+   "wave71 closeout: round record and ledger sweep",
+   "wave71 closeout: record cold export data cost",
+   "wave71 closeout: record lane merge status",
+   "wave71 closeout: record main ci status",
+   "wave71 closeout: complete round and residual sweep"
+  ],
+  "additions": 130,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/winplaybox-YT/anydownloader/pull/70",
+  "repo": "winplaybox-YT/anydownloader",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073663-voice-api-guard",
+  "title": "OVD Voice: friendly error when the API returns an unexpected response",
+  "body": "evin.ai/desktop/session/313b42f9b20947a3ad3b051beca8266f?variant=devin\nRequested by: @Winplaybox\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/winplaybox/anydownloader/pull/70)\n\n<a href=\"https://app.devin.ai/review/winplaybox/anydownloader/pull/70\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Sagar Mistry <sagarsuthar530@gmail.com>"
+  ],
+  "msgs": [
+   "OVD Voice: friendly error when the API returns an unexpected response"
+  ],
+  "additions": 166,
+  "deletions": 46
+ },
+ {
+  "url": "https://github.com/MrMineev/erdos725/pull/24",
+  "repo": "MrMineev/erdos725",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796059547-regular-count-m3",
+  "title": "Regular count M3: binomial model, Vandermonde, hypergeometric column degree",
+  "body": "p: https://app.devin.ai/desktop/session/37b9e98647774480a7e292e97ae39241?variant=devin\nRequested by: @MrMineev\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/mrmineev/erdos725/pull/24)\n\n<a href=\"https://app.devin.ai/review/mrmineev/erdos725/pull/24\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Daniel Mineev <danielmineev2009@gmail.com>",
+   "MrMineev"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Regular count M3: binomial model, Vandermonde, hypergeometric column degree, LW (2.1)"
+  ],
+  "additions": 212,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/fakechris/lumenbox/pull/1000",
+  "repo": "fakechris/lumenbox",
+  "user": "fakechris",
+  "app": "devin-ai-integration",
+  "head": "devin/1796072707-native-box-clipboard",
+  "title": "fix: [INV-2501][INV-2502] native copy/paste on the box desktop, and shell history that survives terminals",
+  "body": "ear=\"left\">\n<!-- devin-bot-banner-end -->\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Copy and paste text between the app and Box Desktop, including with keyboard shortcuts and touchscreen controls.\n  * Browse shell command history across terminal sessions in the same sandbox using the Up and Down arrow keys.\n* **Bug Fixes**\n  * Improved desktop clipboard handling, with an error message when pasting fails.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Chris Song <chris__song@hotmail.com>"
+  ],
+  "msgs": [
+   "Enable native desktop clipboard and persist box terminal history",
+   "Restore desktop proxy rationale and extract clipboard handlers",
+   "Export desktop selections while the clipboard still has focus",
+   "Do not export an unchanged desktop clipboard on copy",
+   "Confirm desktop paste and warn when the sandbox needs an update"
+  ],
+  "additions": 695,
+  "deletions": 89
+ },
+ {
+  "url": "https://github.com/kevinrodriguezh2027-sudo/solana-memecoin-tracker/pull/3",
+  "repo": "kevinrodriguezh2027-sudo/solana-memecoin-tracker",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796072166-simplify-dashboard",
+  "title": "Simplify dashboard layout",
+  "body": "094d43d402f8c15bb?variant=devin\nRequested by: @kevinrodriguezh2027-sudo\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udc40 3 [findings](https://app.devin.ai/review/kevinrodriguezh2027-sudo/solana-memecoin-tracker/pull/3) for you to triage\n\n<a href=\"https://app.devin.ai/review/kevinrodriguezh2027-sudo/solana-memecoin-tracker/pull/3\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Kevin R <kevinrodriguezh2027@gmail.com>",
+   "kevinrodriguezh2027-sudo"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Simplify dashboard: two-column layout, fewer table columns, settings in a sheet, plain-language reas"
+  ],
+  "additions": 154,
+  "deletions": 190
+ },
+ {
+  "url": "https://github.com/monica1602/Planeta-X/pull/2",
+  "repo": "monica1602/Planeta-X",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073557-readme-detalhado",
+  "title": "README detalhado",
+  "body": "ps://app.devin.ai/desktop/session/45991420edb64245a51ebb341c28f150?variant=devin\nRequested by: @monica1602\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/monica1602/planeta-x/pull/2)\n\n<a href=\"https://app.devin.ai/review/monica1602/planeta-x/pull/2\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Monica prupst <monica.prupst@yahoo.com.br>",
+   "monica1602"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "README detalhado: guia de uso, metodologia, dados, arquitetura e publica\u00e7\u00e3o"
+  ],
+  "additions": 198,
+  "deletions": 27
+ },
+ {
+  "url": "https://github.com/podhmo/gom/pull/441",
+  "repo": "podhmo/gom",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796077000-wave71-lane-e-openq-archive",
+  "title": "wave71 lane E: archive resolved open questions",
+  "body": "fication `docs/sketch/2026-12-01-wave71-lane-e-openq-archive-verify.md`.\n\nIntegrity check: the 65 `[x]` lines in the pre-sweep live ledger exactly match the 65 `[x]` lines in the new archive; the live ledger has no `[x]` entries left.\n\nChecks: `gofmt -l .` (empty), `git diff --check`, `go vet ./...`, `go test ./...`, `sh scripts/check-sumtype.sh`, `sh scripts/check-staticcheck.sh`.\n\nLink to Devin session: https://app.devin.ai/sessions/884f903f163a4a9f9eca04b63122e21b\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/884f903f163a4a9f9eca04b63122e21b?variant=devin\nRequested by: @podhmo",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: ababjam61@gmail.com <ababjam61@gmail.com>"
+  ],
+  "msgs": [
+   "wave71 lane E: archive resolved open questions"
+  ],
+  "additions": 229,
+  "deletions": 82
+ },
+ {
+  "url": "https://github.com/kody-hq/kody/pull/5739",
+  "repo": "kody-hq/kody",
+  "user": "kody-bot",
+  "app": null,
+  "head": "devin/1796072429-files-column-per-width",
+  "title": "feat(files): resize each folder column on its own, like Finder",
+  "body": "-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Resize file-browser columns independently or resize all columns together using Option-drag or Option-arrow keys.\n  * Column widths are saved and restored when you return to the file browser.\n  * Double-click a column separator to fit that column to its filenames, including long filenames.\n  * Use keyboard controls to resize columns within their supported width limits.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [
+   "preview-flag:files-workspace"
+  ],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Kent C. Dodds <me@kentcdodds.com>"
+  ],
+  "msgs": [
+   "feat(files): resize each folder column on its own, like Finder",
+   "fix(files): keep column drag previews, skip click commits, and recover bad widths",
+   "fix(files): commit the Option state at release and keep deeper widths for the visit"
+  ],
+  "additions": 236,
+  "deletions": 73
+ },
+ {
+  "url": "https://github.com/parallel-web/parallel-npm-packages/pull/89",
+  "repo": "parallel-web/parallel-npm-packages",
+  "user": "sergei1152",
+  "app": "devin-ai-integration",
+  "head": "devin/1796073230-pi-oauth-service-keys",
+  "title": "Move Pi OAuth to getServiceKeys",
+  "body": "ps://platform.parallel.ai/getServiceKeys/token (refresh_token): HTTP 200\nPi Models.getAuth: forced expired credential caused one refresh; rotated refresh token and new expiry stored\nPOST https://api.parallel.ai/v1/search: HTTP 200\nPi web_search: Search API returned results using the refreshed credential\nPASS: login, stored OAuth credentials, automatic refresh, and live Search API call\n```\n\nUnit tests: pi-extension 138 passed, parallel-oauth 6 passed, opencode 15 passed. Lint, Prettier, typecheck and build pass. OpenCode is unit-tested only. Neither interactive login menu was checked visually.\n",
+  "labels": [
+   "devx-engineer"
+  ],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]",
+   "sergei1152",
+   "serj <serj@parallel.ai>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Move Pi OAuth to getServiceKeys",
+   "Use service-key OAuth for Pi and OpenCode"
+  ],
+  "additions": 679,
+  "deletions": 270
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1352",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796073426-run-lifecycle-log",
+  "title": "host: run_end lifecycle logging with provider-retry and tool-call counts",
+  "body": "ure infra: counting happens in the SSE yield loop over events already flowing through it; nothing touches model input, steers, or scoring-visible streams. `run_end` writes to stdout only.\n\nTests: `run-lifecycle.test.mjs` pins the counter semantics (retry start/end counting, non-retry isolation), registered in verify.py so CI actually runs it. tsc check clean, no_comments PASS.\n\nLink to Devin session: https://app.devin.ai/sessions/35cba87a312b42e082a1b3cae2eccd37\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/35cba87a312b42e082a1b3cae2eccd37?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "host: run_end lifecycle logging with provider-retry and tool-call counts"
+  ],
+  "additions": 48,
+  "deletions": 1
+ }
+]

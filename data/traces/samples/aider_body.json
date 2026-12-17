@@ -1,0 +1,582 @@
+[
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/588383",
+  "repo": "NixOS/nixpkgs",
+  "user": "GaetanLepage",
+  "app": null,
+  "head": "gix/torchaudio-arm",
+  "title": "python3Packages.torchaudio: skip crashing test",
+  "body": "ONTRIBUTING.md#automationai-policy\n[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests\n[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md\n[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests\n[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md\n[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test\n[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes\n[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes\n",
+  "labels": [
+   "6.topic: python",
+   "10.rebuild-linux: 11-100",
+   "10.rebuild-darwin: 0",
+   "11.by: package-maintainer",
+   "12.approvals: 1"
+  ],
+  "authors": [
+   "Gaetan Lepage <gaetan@glepage.com>",
+   "GaetanLepage"
+  ],
+  "trailers": [],
+  "msgs": [
+   "python3Packages.torchaudio: skip crashing test"
+  ],
+  "additions": 3,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/kleinbem/nix-packages/pull/313",
+  "repo": "kleinbem/nix-packages",
+  "user": "kleinbem",
+  "app": null,
+  "head": "chore/drop-587920",
+  "title": "chore(watch): drop superseded qdrant draft from prs.txt",
+  "body": "Drops `NixOS/nixpkgs#587920` from `watch/upstream-prs/prs.txt` now that `NixOS/nixpkgs#588220` merged the `zstd` fix into `master`.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the draft heading to refer only to the aider-chat fix.\n  * Removed the qdrant and aider-chat entry; the aider-chat entry remains.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "kleinbem",
+   "kleinbem <martin.kleinberger@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(watch): drop superseded qdrant draft from prs.txt"
+  ],
+  "additions": 1,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/Aider-AI/aider/pull/5986",
+  "repo": "Aider-AI/aider",
+  "user": "DZH166",
+  "app": null,
+  "head": "fix/scrub-api-key-and-set-env",
+  "title": "fix: scrub credentials passed via --api-key and --set-env from logged command line",
+  "body": "ed verbatim\n```\n\nSo the API key ends up in `.aider.chat.history.md` and in terminal logs in clear text.\n\n## Fix\n\nAlso redact `--api-key` values and `--set-env NAME=<value>` for names that look like credentials (API_KEY/TOKEN/SECRET/PASSWORD...), while leaving non-secret `--set-env` values such as `OPENAI_API_BASE=...` readable.\n\n## Tests\n\n`tests/basic/test_format_settings.py` (3 tests): the command line and the verbose dump both hide the key, and a non-secret `--set-env` value is preserved.\n\n```\npytest tests/basic/test_format_settings.py -q    # before: 3 failed, 3 passed   after: 6 passed\n```",
+  "labels": [],
+  "authors": [
+   "DZH166",
+   "DZH166 <248446924+DZH166@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix: scrub credentials passed via --api-key and --set-env from logged command line"
+  ],
+  "additions": 113,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/kleinbem/nix-packages/pull/311",
+  "repo": "kleinbem/nix-packages",
+  "user": "kleinbem",
+  "app": null,
+  "head": "watch-prs-sync",
+  "title": "chore(watch): prune merged/closed upstream refs and track split mesh-llm & qdrant PRs",
+  "body": "(`#587433`), and upstream `Mesh-LLM` workarounds (`tracking: Mesh-LLM/mesh-llm#3025`, `#3042`, `tracking: Mesh-LLM/mesh-llm-python-sdk#6`).\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Chores**\n  * Updated the tracked pull requests for Mesh-LLM, qdrant, aider-chat and nixpkgs, adding and replacing entries.\n  * Removed the Posthog-related and qdrant build-failure entries, along with the Buzz entry and its accompanying comment.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "kleinbem",
+   "kleinbem <martin.kleinberger@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(watch): prune merged/closed upstream refs and track split mesh-llm & qdrant PRs"
+  ],
+  "additions": 11,
+  "deletions": 12
+ },
+ {
+  "url": "https://github.com/steery-dev/drivers/pull/109",
+  "repo": "steery-dev/drivers",
+  "user": "kasrakhosravi",
+  "app": null,
+  "head": "omp/aider-drive",
+  "title": "Aider: observe and drive",
+  "body": "h\n- Command-line-only runs excluded (`--message`, `--message-file`)\n- Drive: `aider --message-file /dev/stdin` via the turn mode\n- Continue: `--restore-chat-history`, in the file's folder only\n- Models: `ollama list` as `ollama_chat/<name>`\n- No live: Aider has no hooks, MCP, ACP or server\n- `release.sh`: `aider:steery-driver-aider` added\n\n| Check | Result |\n|---|---|\n| `cargo test` | 2/2 pass |\n| `steery programs test` | 14/14 ok, `sessions/read` included |\n| clippy, fmt | clean |\n| `release.sh` targets | 4/4 build |\n| Real turns | Aider 0.86.2, Ollama `qwen3:0.6b`, new + continue + receipt |",
+  "labels": [],
+  "authors": [
+   "kasrakhosravi",
+   "kasrakhosravi <kasra@goldsky.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Aider: observe and drive through its chat history files"
+  ],
+  "additions": 3037,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/Snow17044/Syrius/pull/28",
+  "repo": "Snow17044/Syrius",
+  "user": "Snow17044",
+  "app": "claude",
+  "head": "claude/syrius-mobile-ai-assistant-kgqs8c",
+  "title": "\u00ab Am\u00e9liorer Syrius \u00bb : Syrius propose ses propres changements de code (et son IA programmeuse s'am\u00e9liore)",
+  "body": "\n- **Choix de l'IA programmeuse** : automatique, ou un mod\u00e8le gratuit pr\u00e9cis.\n- **\u00ab Pas satisfaite : r\u00e9essayer \u00bb** : relance la demande avec la remarque.\n\n## Garde-fous\n- Fichiers prot\u00e9g\u00e9s (`selfcode/forbidden.txt`) : un essai qui y touche est annul\u00e9.\n- Les tests existants ne peuvent pas \u00eatre modifi\u00e9s.\n- Aucune commande shell propos\u00e9e par l'IA n'est ex\u00e9cut\u00e9e.\n- Secrets limit\u00e9s aux \u00e9tapes qui en ont besoin.\n- **Jamais de publication automatique.**\n\n## Tests\n510 tests passent.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_012RvRS4Jw9bwL9iNEoYmFeD",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "\u00ab Am\u00e9liorer Syrius \u00bb : Syrius propose ses propres changements de code"
+  ],
+  "additions": 523,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/588221",
+  "repo": "NixOS/nixpkgs",
+  "user": "zzantares",
+  "app": null,
+  "head": "fix-sentence-transformers",
+  "title": "sentence-transformers: fixed by excluding test for all platforms",
+  "body": "aarch64-linux\n  - [ ] aarch64-darwin\n- Tested, as applicable:\n  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.\n  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].\n  - [ ] [Package tests] at `passthru.tests`.\n  - [ ] [NixOS tests] in [nixos/tests].\n  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and \"core\" functionality.\n- [Nixpkgs Release Notes]\n  - [ ] Package update: when the change is major or breaking.\n- [NixOS Release Notes]\n  - [ ] Module addition: when adding a new NixOS module.\n  - [ ] Module update: when the change is significant.",
+  "labels": [
+   "6.topic: python",
+   "10.rebuild-linux: 11-100",
+   "10.rebuild-darwin: 11-100",
+   "12.approvals: 1",
+   "7.no default reviewers"
+  ],
+  "authors": [
+   "Julio C\u00e9sar <zzantares@gmail.com>",
+   "zzantares"
+  ],
+  "trailers": [],
+  "msgs": [
+   "sentence-transformers: fixes by excluding test for all platforms"
+  ],
+  "additions": 3,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/Manan-Khanna05/Lyrics-Sync-Manual/pull/1",
+  "repo": "Manan-Khanna05/Lyrics-Sync-Manual",
+  "user": "muse-repository-agent[bot]",
+  "app": null,
+  "head": "muse/automated-43597090127-1",
+  "title": "AI maintenance: 2026-11-14",
+  "body": " size and costs,\nusing sane defaults.\nYou can skip this check with --no-show-model-warnings\n\nhttps://aider.chat/docs/llms/warnings.html\n\nAider v0.86.2\nModel: groq/llama-3.3-70b-versatile with diff edit format\nGit repo: .git with 20 files\nRepo-map: using 1024 tokens, auto refresh\n\n\nhttps://aider.chat/HISTORY.html#release-notes\n\nlitellm.NotFoundError: GroqException - {\"error\":{\"message\":\"The model \n`llama-3.3-70b-versatile` does not exist or you do not have access to \nit.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n\n\n\n## Review\nPlease review the code and CI checks before merging.\n",
+  "labels": [],
+  "authors": [
+   "github-actions[bot]",
+   "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(ai): repository maintenance"
+  ],
+  "additions": 1,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/588093",
+  "repo": "NixOS/nixpkgs",
+  "user": "r-ryantm",
+  "app": null,
+  "head": "auto-update/patchelfUnstable",
+  "title": "patchelfUnstable: 0.19.2-unstable-2026-10-20 -> 0.19.3-unstable-2026-10-30",
+  "body": "bin</li>\n    <li>thunderbird-esr-bin</li>\n    <li>thunderbird-esr-bin-unwrapped</li>\n    <li>thunderbird-latest-bin-unwrapped</li>\n    <li>tor-browser</li>\n    <li>python313Packages.streamlit-folium</li>\n    <li>umap</li>\n    <li>tandoor-recipes</li>\n    <li>weblate</li>\n  </ul>\n</details>\n\n---\n\n###### Maintainer pings\n\n\n\n> [!TIP]\n> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).",
+  "labels": [
+   "8.has: package (update)",
+   "10.rebuild-linux: 101-500",
+   "10.rebuild-darwin: 1-10",
+   "9.needs: reviewer",
+   "7.no default reviewers"
+  ],
+  "authors": [
+   "R. Ryantm <ryantm-bot@ryantm.com>",
+   "r-ryantm"
+  ],
+  "trailers": [],
+  "msgs": [
+   "patchelfUnstable: 0.19.2-unstable-2026-10-20 -> 0.19.3-unstable-2026-10-30"
+  ],
+  "additions": 3,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/587966",
+  "repo": "NixOS/nixpkgs",
+  "user": "r-ryantm",
+  "app": null,
+  "head": "auto-update/python3Packages.llama-index-core",
+  "title": "python3Packages.llama-index-core: 0.14.25 -> 0.14.26",
+  "body": " the\nchange, simply because they are already broken on the target branch.\n\n:warning: nixpkgs-review took longer than 180m and timed out\n\n---\n\n###### Maintainer pings\n\ncc @fabaff for [testing](https://github.com/NixOS/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).\n\n> [!TIP]\n> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).",
+  "labels": [
+   "6.topic: python",
+   "8.has: package (update)",
+   "10.rebuild-linux: 11-100",
+   "10.rebuild-darwin: 11-100"
+  ],
+  "authors": [
+   "R. Ryantm <ryantm-bot@ryantm.com>",
+   "r-ryantm"
+  ],
+  "trailers": [],
+  "msgs": [
+   "python3Packages.llama-index-core: 0.14.25 -> 0.14.26"
+  ],
+  "additions": 2,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/agodhani/harness_eval_gateway/pull/12",
+  "repo": "agodhani/harness_eval_gateway",
+  "user": "agodhani",
+  "app": null,
+  "head": "feat/pr13-aider-adapter",
+  "title": "feat(adapters): add aider harness adapter",
+  "body": "ment (line 89). Adding the aider entry is a code change outside the documentation phase&#39;s scope, and the docs/screenshots/p25-harness-adapters/*.png captures would need a live app + Playwright regeneration to reflect six adapters. Decide whether to add the aider manifest entry and regenerate the p25 screenshots.\n\n\ud83d\udd27 Fix applied.\n\u2705 Re-checked - no issues remain.\n\n\u2705 No issues found.\n</details>\n\n<details>\n<summary>\u2705 **Lint** - passed</summary>\n\n\u2705 No issues found.\n\n\u2705 No issues found.\n</details>\n\n<details>\n<summary>\u2705 **Push** - passed</summary>\n\n\u2705 No issues found.\n\n\u2705 No issues found.\n</details>\n",
+  "labels": [],
+  "authors": [
+   "Akshay Godhani <agodhani2021@gmail.com>",
+   "agodhani"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat: aider harness adapter (PR13)",
+   "review: apply no-mistakes review findings locally",
+   "no-mistakes(review): Route non-dict JSON lines to translate_text in cli_translate_events",
+   "no-mistakes(test): Fix aider done path via patched launcher entrypoint",
+   "no-mistakes(document): sync adapter docs for aider (PR13)"
+  ],
+  "additions": 1412,
+  "deletions": 90
+ },
+ {
+  "url": "https://github.com/MasatoMakino/threejs-drag-watcher/pull/509",
+  "repo": "MasatoMakino/threejs-drag-watcher",
+  "user": "MasatoMakino",
+  "app": null,
+  "head": "chore/ignore-harness-files",
+  "title": "chore: ignore AI agent harness files",
+  "body": " AI agent harness files` block to the root `.gitignore`, with the patterns for Claude Code, Windsurf (Devin), Qwen Code, Codex, and Aider local files\n\n**Unchanged:**\n- Existing `.gitignore` lines. The `.env` and `logs` patterns already cover the Continue and Crush files\n- Tracked files. No harness file is tracked\n\n## Test Plan\n\n- Run `git check-ignore --no-index -v --non-matching .claude/a.local.txt CLAUDE.local.md AGENTS.local.md AGENTS.override.md .aider.chat.history.md` and confirm that each path matches a `.gitignore` pattern\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "chores"
+  ],
+  "authors": [
+   "Masato Claude Code <makino.masato.g@gmail.com>",
+   "MasatoMakino"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "chore: ignore AI agent harness files"
+  ],
+  "additions": 12,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/587923",
+  "repo": "NixOS/nixpkgs",
+  "user": "kleinbem",
+  "app": null,
+  "head": "aider-chat-litellm",
+  "title": "aider-chat: fix runtime crash with litellm 1.108.0",
+  "body": "ONTRIBUTING.md#automationai-policy\n[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests\n[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md\n[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests\n[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md\n[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test\n[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes\n[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes\n",
+  "labels": [
+   "10.rebuild-linux: 1-10",
+   "10.rebuild-darwin: 1-10",
+   "llm-assisted"
+  ],
+  "authors": [
+   "kleinbem",
+   "kleinbem <martin.kleinberger@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "aider-chat: fix runtime crash with litellm 1.108.0"
+  ],
+  "additions": 23,
+  "deletions": 31
+ },
+ {
+  "url": "https://github.com/keng-lap/ai-agent-pc-automation/pull/166",
+  "repo": "keng-lap/ai-agent-pc-automation",
+  "user": "keng-lap",
+  "app": "chatgpt-codex-connector",
+  "head": "experiment/AI-AGENT-A4-PILOT",
+  "title": "experiment: pilot Aider + Gemini automated A4 review and docs sync",
+  "body": "hange result, or fails closed.\n- Keep this pilot optional. Remove it if end-to-end behavior is unreliable.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Eligible pull requests now receive an automated review, with validated results posted as a pull request comment.\n  * After a successful review, the workflow may propose and commit README updates based on changed source files. Only README changes are applied.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "keng-lap",
+   "keng-lap <87932161+keng-lap@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "ci: add optional Aider Gemini A4 and docs pilot",
+   "fix: isolate Aider config and disable automatic commands",
+   "security: disable Aider analytics in pilot workflow",
+   "fix: run pilot on owner-authored PR events",
+   "fix: pin Aider runtime to supported Python 3.12"
+  ],
+  "additions": 411,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/marcelscruz/dev-resources/pull/1546",
+  "repo": "marcelscruz/dev-resources",
+  "user": "fotedev",
+  "app": null,
+  "head": "add-aider",
+  "title": "Add Aider",
+  "body": "Adds **Aider** to `resources/a.ts` (alphabetical order kept, between Aident Loadout and Aigazine).\n\nFree, Apache-2.0 AI pair programmer for the terminal \u2014 bring your own API keys or run local models, no usage limits beyond your provider. Source: https://aider.chat\n\nOnly `resources/a.ts` is touched.\n",
+  "labels": [
+   "triage/accepted"
+  ],
+  "authors": [
+   "Ahmed Aboalayoun <ahmedaboalayoun0016K@gmail.com>",
+   "fotedev"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Add Aider"
+  ],
+  "additions": 8,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/markhazlett/agent-harness/pull/49",
+  "repo": "markhazlett/agent-harness",
+  "user": "markhazlett",
+  "app": "claude",
+  "head": "harness-principles/2026-11-13-aider-repomap-tau-pass-k",
+  "title": "docs(harness-principles): add 3 principles from Aider, Sierra tau-bench",
+  "body": "hink before it commits\" note in its #64. This PR's #65 is a different mechanism: two separate calls, which can use different models, with the gain shown even when a model is paired with itself.\n- The doc already has more than 50 principles. All three additions are new mechanisms (I checked against #5, #13, #29\u2013#31 and #33), not restatements.\n\n## Not in scope\n\nThis PR only edits .claude/docs/harness-principles.md. Skills, hooks, agents, and commands are unchanged. Adoption is a follow-up task if approved.\n\n---\n_Generated by [Claude Code](https://claude.ai/code/session_01VdwSJ9Ju6twUgd64nf5UcD)_",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "docs(harness-principles): add 3 principle(s) from Aider, Sierra tau-bench"
+  ],
+  "additions": 55,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/NomaDamas/wombat/pull/51",
+  "repo": "NomaDamas/wombat",
+  "user": "vkehfdl1",
+  "app": null,
+  "head": "feat/aider",
+  "title": "feat: add Aider session parser",
+  "body": "\n## Manual QA (real TUI, no account)\nReal `aider` 0.86.2 TUI in tmux (`OPENAI_API_BASE` \u2192 a local stub endpoint, fixed reply, not an LLM; isolated `HOME`). Verified on the real history: default run skips the temp-dir project, `--include-ephemeral` yields 1 session / 6 turns (`[src:L12,L14,L18,L20,L72-L73,L75]`), index, `search --agent aider`, `trace`.\n\nLimits: a limitation of the format, not of the parser \u2014 aider's history has no per-message timestamps, so turns have none (session start time only), and the stub's replies contain aider's edit-format hint text because the stub echoes the prompt.",
+  "labels": [],
+  "authors": [
+   "Jeffrey (Dongkyu) Kim <vkehfdl1@gmail.com>",
+   "vkehfdl1"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat: add aider session parser (rebased onto main)"
+  ],
+  "additions": 581,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/587598",
+  "repo": "NixOS/nixpkgs",
+  "user": "mBornand",
+  "app": null,
+  "head": "aider-chat-fix",
+  "title": "aider-chat: disable network tests",
+  "body": "ONTRIBUTING.md#automationai-policy\n[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests\n[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md\n[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests\n[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md\n[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test\n[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes\n[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes\n",
+  "labels": [
+   "10.rebuild-linux: 1-10",
+   "10.rebuild-darwin: 1-10",
+   "0.kind: ZHF Fixes"
+  ],
+  "authors": [
+   "Marc Bornand <dev.mbornand@systemb.ch>",
+   "mBornand"
+  ],
+  "trailers": [],
+  "msgs": [
+   "aider-chat: disable network tests"
+  ],
+  "additions": 24,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/thedotmack/claude-mem/pull/6112",
+  "repo": "thedotmack/claude-mem",
+  "user": "AdityaxDeore",
+  "app": null,
+  "head": "feat/5893-aider-file-context",
+  "title": "feat(integrations): add Aider file-based context",
+  "body": "ration before release. `version-consistency` passes on the committed bundles as-is.\n- Not run: full `test:all` (focused suites only, per project guidance on this RAM-tight VM); Aider on Windows (Windows paths in the config are preserved by the merge but unverified by running Aider on Windows); live model session (no key available).\n- Aider's releases have stalled \u2014 latest package 0.86.2 (Feb 2026), no commits on main since 22 May 2026. If native MCP support lands, this integration should be revisited as an MCP recall client.\n\nDisclosure: AI coding assistance was used in preparing this change.\n",
+  "labels": [],
+  "authors": [
+   "Aditya Chandrajit Deore <170283215+AdityaxDeore@users.noreply.github.com>",
+   "AdityaxDeore",
+   "Alex Newman <thedotmack@gmail.com>",
+   "thedotmack"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "feat(integrations): add Aider file-based context",
+   "fix(integrations): address Greptile review on Aider file-based context",
+   "Merge remote-tracking branch 'origin/main' into pr-6112",
+   "fix(aider): make Aider opt-in per project and keep its memory out of git",
+   "Merge remote-tracking branch 'origin/main' into pr-6112"
+  ],
+  "additions": 2096,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/587429",
+  "repo": "NixOS/nixpkgs",
+  "user": "GaetanLepage",
+  "app": null,
+  "head": "update/python3Packages.librosa",
+  "title": "python3Packages.librosa: 1.0.0 -> 1.0.1",
+  "body": "CONTRIBUTING.md#automationai-policy\n[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests\n[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md\n[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests\n[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md\n[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test\n[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes\n[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes",
+  "labels": [
+   "6.topic: python",
+   "8.has: package (update)",
+   "10.rebuild-linux: 11-100",
+   "10.rebuild-darwin: 11-100",
+   "12.approvals: 1",
+   "12.approved-by: package-maintainer"
+  ],
+  "authors": [
+   "Gaetan Lepage <gaetan@glepage.com>",
+   "GaetanLepage"
+  ],
+  "trailers": [],
+  "msgs": [
+   "python3Packages.librosa: 1.0.0 -> 1.0.1"
+  ],
+  "additions": 2,
+  "deletions": 7
+ },
+ {
+  "url": "https://github.com/layer8labs8/ci-agent-audit/pull/68",
+  "repo": "layer8labs8/ci-agent-audit",
+  "user": "tylrcc",
+  "app": null,
+  "head": "aider-benchmark-cases",
+  "title": "Add Aider benchmark cases from real-workflow testing",
+  "body": "e both flagged AIA002.\n- A plain `aider --help` produces no findings at all.\n- Outside text passed through `--message-file` is followed: the comment body written to `prompt.txt` is reported as flowing into the invocation through that file (AIA001).\n\n**This change** pins that behaviour in `benchmark/cases.yml`: five `direct` cases (one per form) and one `safe` case (`aider --help`). No scanner code changes. Benchmark after: 128 cases, direct 59 cases / 60 found, safe 36, 0 missed, 0 false alarms; recall 94.2%, precision 100%. README accuracy table updated to the new counts (a test asserts it).\n",
+  "labels": [],
+  "authors": [
+   "Tyler Riccardi <247895347+tylrcc@users.noreply.github.com>",
+   "tylrcc"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Add Aider benchmark cases from real-workflow testing"
+  ],
+  "additions": 92,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/eng3alaa/ROSTUM-ai-usage-dashboard/pull/1",
+  "repo": "eng3alaa/ROSTUM-ai-usage-dashboard",
+  "user": "eng3alaa",
+  "app": null,
+  "head": "v11-review-fixes",
+  "title": "Plan 11 T1/T2/T6a: CI tells the truth, collector security fixes, clock-pinned collector checks",
+  "body": "refused, so a Copilot OTel export file sitting directly in HOME yields nothing until it is moved.\n- Pushes to non-`main` branches no longer start `tests`; pull requests and `workflow_dispatch` do.\n- The 8.3 short-name test is skipped on the GitHub runner (no short names on its volume); it ran on the development machine.\n- Open Low follow-ups (camelCase `mcpServers.json` in the deny backstop, synchronous realpath per request, no test for the oversized-frame 413, `/api/file` ignores the depth cap) are recorded under T3 in the plan.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "Ala'a S. AlShaikh <alaa@unifiedideas.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+   "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "fix: Plan 11 T1 \u2014 CI tells the truth: Zed fixture pinned to LF, runner SKIP status + exit 1 on zero ",
+   "fix: Plan 11 T2 \u2014 collector security (per-tool include lists, HOME/drive-root refusal, 8.3 and realp",
+   "test: Plan 11 T6a \u2014 collector and Cowork sid checks run on a fixed clock (date bomb: fixtures passed"
+  ],
+  "additions": 846,
+  "deletions": 205
+ },
+ {
+  "url": "https://github.com/shirmtry/tieu-vu/pull/2",
+  "repo": "shirmtry/tieu-vu",
+  "user": "shirmtry",
+  "app": null,
+  "head": "feat/ai-coder-mode",
+  "title": "feat: AI Coder Mode - voice-driven coding assistant",
+  "body": " test m\u1edbi mock to\u00e0n b\u1ed9 external (faster-whisper, Ollama HTTP, subprocess,\nmic) n\u00ean ch\u1ea1y offline, kh\u00f4ng ph\u1ee5 thu\u1ed9c model hay m\u1ea1ng.\n\n---\n\n## 8. H\u1ea1n ch\u1ebf \u0111\u00e3 bi\u1ebft\n\n- Ch\u1ea5t l\u01b0\u1ee3ng PhoWhisper/VieNeu/Ollama ph\u1ee5 thu\u1ed9c model th\u1eadt; test ch\u1ec9 x\u00e1c nh\u1eadn\n  h\u1ee3p \u0111\u1ed3ng interface v\u00e0 fallback.\n- `qwen2.5-coder:7b` c\u1ea7n ~5 GB RAM; m\u00e1y y\u1ebfu c\u00f3 th\u1ec3 d\u00f9ng\n  `qwen2.5-coder:3b` (s\u1eeda `nlu.coder.model`).\n- CoderNLU \u0111\u01b0\u1ee3c b\u1eadt m\u1eb7c \u0111\u1ecbnh; n\u1ebfu Ollama kh\u00f4ng ch\u1ea1y, l\u1ec7nh kh\u00f4ng hi\u1ec3u s\u1ebd ch\u1edd\n  t\u1ed1i \u0111a `timeout_sec` tr\u01b0\u1edbc khi b\u1ecf cu\u1ed9c. C\u00f3 th\u1ec3 \u0111\u1eb7t `enabled: false` \u0111\u1ec3 t\u1eaft.\n- Delegate stream log t\u1eebng d\u00f2ng; TTS ch\u1ec9 \u0111\u1ecdc k\u1ebft qu\u1ea3 cu\u1ed1i \u0111\u1ec3 tr\u00e1nh nhi\u1ec5u.\n",
+  "labels": [],
+  "authors": [
+   "Dinh Tan Huy <dinhtanhuy547@gmail.com>",
+   "shirmtry"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(voice): add PhoWhisper hybrid STT",
+   "feat(voice): add Vietnamese TTS with VieNeu and pyttsx3 fallback",
+   "feat(nlu): add Qwen2.5-Coder Ollama tool-calling fallback",
+   "feat(coder): add coding actions with async dispatch",
+   "feat(mode): add CODE mode routing voice to CoderNLU"
+  ],
+  "additions": 2524,
+  "deletions": 34
+ },
+ {
+  "url": "https://github.com/hamedonassar95/Devobs/pull/530",
+  "repo": "hamedonassar95/Devobs",
+  "user": "hamedonassar95",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/devobs-audit-fixes",
+  "title": "Fix Devobs regressions and add local coding assistant",
+  "body": "## \u0627\u0644\u062a\u063a\u064a\u064a\u0631\u0627\u062a\n- \u0625\u0635\u0644\u0627\u062d \u062e\u0645\u0633 \u0645\u0634\u0627\u0643\u0644 \u0645\u0648\u062b\u0642\u0629 \u0648\u0625\u0636\u0627\u0641\u0629 \u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0631\u062c\u0648\u0639 \u0644\u0647\u0627.\n- \u0625\u0636\u0627\u0641\u0629 \u0645\u0633\u0627\u0639\u062f Aider \u0627\u062e\u062a\u064a\u0627\u0631\u064a \u064a\u0639\u0645\u0644 \u0645\u062d\u0644\u064a\u064b\u0627 \u0639\u0628\u0631 Ollama\u060c \u0645\u0639 \u0645\u0646\u0639 \u0627\u0644\u0633\u062d\u0627\u0628\u0629 \u0648\u0627\u0644\u0627\u0644\u062a\u0632\u0627\u0645 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a.\n- \u0625\u0636\u0627\u0641\u0629 CC BY 4.0 \u0644\u0645\u062d\u062a\u0648\u0649 Devobs \u0627\u0644\u0623\u0635\u0644\u064a\u060c \u0648\u0627\u0633\u062a\u062b\u0646\u0627\u0621 \u0648\u0627\u0636\u062d \u0644\u0645\u0643\u0648\u0646\u0627\u062a \u0627\u0644\u0637\u0631\u0641 \u0627\u0644\u062b\u0627\u0644\u062b.\n\n## \u0627\u0644\u062a\u062d\u0642\u0642\n- \u0627\u062e\u062a\u0628\u0627\u0631\u0627\u062a \u0645\u0631\u0643\u0632\u0629: 56 Python \u06481 Node \u0646\u0627\u062c\u062d\u0629.\n- \u0645\u062c\u0645\u0648\u0639\u0629 Python \u0643\u0627\u0645\u0644\u0629: 997 \u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627\u061b \u0628\u0642\u064a\u062a \u0648\u062d\u062f\u062a\u0627 test \u063a\u064a\u0631 \u0645\u062d\u0645\u0651\u0644\u062a\u064a\u0646 \u0644\u0623\u0646 \u0628\u064a\u0626\u0629 \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u062a\u0641\u062a\u0642\u062f `psycopg` \u0648`opentelemetry`\u060c \u0645\u0639 25 \u0627\u062e\u062a\u0628\u0627\u0631\u064b\u0627 \u0645\u062a\u062c\u0627\u0648\u0632\u064b\u0627.\n- bash -n\u060c docker compose config\u060c \u0648git diff --check \u0646\u0627\u062c\u062d\u0629.\n- \u0644\u0645 \u064a\u064f\u0646\u0632\u0651\u0644 \u0646\u0645\u0648\u0630\u062c \u0648\u0644\u0645 \u064a\u064f\u0634\u063a\u0651\u0644 \u0627\u0633\u062a\u062f\u0644\u0627\u0644 Ollama.\n\nBase: `d2a6b3056b8062aaf020568da070511d574c189d`\nHead: `670b25f`",
+  "labels": [],
+  "authors": [
+   "Mohammad Nassar <mohammadnassar813@gmail.com>",
+   "hamedonassar95"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Fix Devobs regressions and add local code assistant"
+  ],
+  "additions": 748,
+  "deletions": 18
+ },
+ {
+  "url": "https://github.com/NixOS/nixpkgs/pull/586879",
+  "repo": "NixOS/nixpkgs",
+  "user": "sarahec",
+  "app": null,
+  "head": "unbreak-posthog",
+  "title": "python3Packages.posthog: fix tests, revert broken mark",
+  "body": "ING.md#automationai-policy\r\n[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests\r\n[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md\r\n[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests\r\n[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md\r\n[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test\r\n[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes\r\n[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes\r\n",
+  "labels": [
+   "6.topic: python",
+   "10.rebuild-linux: 11-100",
+   "10.rebuild-darwin: 11-100",
+   "12.approvals: 1",
+   "0.kind: ZHF Fixes",
+   "7.no default reviewers"
+  ],
+  "authors": [
+   "Sarah Clark <seclark@nextquestion.net>",
+   "sarahec"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Revert \"python3Packages.posthog: mark broken\"",
+   "python3Packages.posthog: fix tests"
+  ],
+  "additions": 5,
+  "deletions": 1
+ }
+]

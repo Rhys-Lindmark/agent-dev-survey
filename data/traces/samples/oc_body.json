@@ -1,0 +1,573 @@
+[
+ {
+  "url": "https://github.com/sesori-ai/sesori_apps_monorepo/pull/2972",
+  "repo": "sesori-ai/sesori_apps_monorepo",
+  "user": "AlexDochioiu",
+  "app": null,
+  "head": "runtime-refresh-2026-11-30/opencode-2.4.3",
+  "title": "\ud83c\udf3f [runtime-refresh-2026-11-30] Bump OpenCode to 2.4.3 [step 2/4]",
+  "body": "esori-ai/sesori_apps_monorepo/2972?returnTo=https%3A%2F%2Fgithub.com%2Fsesori-ai%2Fsesori_apps_monorepo%2Fpull%2F2972&source=description\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/turn-on-auto-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg\"><img alt=\"Turn on auto-fix\" src=\"https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg\"></picture></a>\n\n<!-- End of auto-generated description by cubic. -->\n\n",
+  "labels": [
+   "automatically-merged",
+   "agent-ready"
+  ],
+  "authors": [
+   "AlexDochioiu",
+   "Alexandru Dochioiu <alex@dochioiu.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\ud83c\udf3f [runtime-refresh-2026-11-30] Bump OpenCode to 2.4.3 [step 2/4]"
+  ],
+  "additions": 145,
+  "deletions": 138
+ },
+ {
+  "url": "https://github.com/Quindart-com/opencode-chromium/pull/86",
+  "repo": "Quindart-com/opencode-chromium",
+  "user": "dependabot[bot]",
+  "app": null,
+  "head": "dependabot/bun/nonbreaking-dependencies-a76f518a6f",
+  "title": "chore(deps): bump the nonbreaking-dependencies group with 9 updates",
+  "body": "lint/typescript-eslint/commit/5987e7c9768739cda34069ccd381be1d4e173119\"><code>5987e7c</code></a> chore(release): publish 8.74.0</li>\n<li><a href=\"https://github.com/typescript-eslint/typescript-eslint/commit/ca9c0eb71075c197e7c27c7eee2e65c6a3d24fc9\"><code>ca9c0eb</code></a> chore(release): publish 8.73.0</li>\n<li>See full diff in <a href=\"https://github.com/typescript-eslint/typescript-eslint/commits/v8.74.0/packages/typescript-eslint\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\nDependabot will resolve any conflicts with this PR as long as you don't alt...\n\n_Description has been truncated_",
+  "labels": [
+   "dependencies",
+   "javascript"
+  ],
+  "authors": [
+   "dependabot[bot]",
+   "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(deps): bump the nonbreaking-dependencies group with 9 updates"
+  ],
+  "additions": 33,
+  "deletions": 31
+ },
+ {
+  "url": "https://github.com/bicycle-brakes/monotrope/pull/483",
+  "repo": "bicycle-brakes/monotrope",
+  "user": "MPAdesso",
+  "app": null,
+  "head": "chore/deepseek-zdr-2026-12",
+  "title": "chore(models): DeepSeek zero-retention agreement renewed through 2026-12-31",
+  "body": " question 9, answer A (notes of bead `coding-harness-hw7w`).\n\nNot changed: `anfragen_5h` and its reading date. `deepseek-v4-pro` is switched off in the Go account on purpose (maintainer, 2026-11-30, noted in bead `coding-harness-d1p7`); its terms record is updated only because the reading is true.\n\n## Tests\n`tests/test_stage2_terms_expiry.py` plus the endpoint and terms tests: 188 passed (2026-11-30, on this branch). Full `make verify` runs in CI.\n\nBead: `coding-harness-iy5o` \u2013 record the renewed DeepSeek zero-retention agreement.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "MPAdesso",
+   "Michael Peichl <194375162+MPAdesso@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "chore(models): DeepSeek zero-retention agreement renewed through 2026-12-31",
+   "chore(deepseek-zdr-2026-12): ready for merge"
+  ],
+  "additions": 6,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/anomalyco/opencode/pull/67369",
+  "repo": "anomalyco/opencode",
+  "user": "rekram1-node",
+  "app": null,
+  "head": "compiled-models-snapshot",
+  "title": "perf(core): pre-compile and gzip bundled models.dev snapshot at build time",
+  "body": "odels exact match against raw `snapshot.txt`)\n- `bun run script/build-node.ts --bundle-only --skip-install` + `catalog-smoke.ts` against Node 26.4 (8,936 models exact match against raw `snapshot.txt`)\n\n### Checklist\n\n- [x] I have tested my changes locally\n- [x] I have not included unrelated changes in this PR\n\n\n---\n<!-- opencode-github-bot:pr-section -->\n_Added by the opencode bot (AI-generated)._\n\nPublic API: adds decodeCompiledSnapshot, decodeSnapshotForCompile and the CompiledSnapshot/DateCost types to @opencode/core/models-dev (backwards compatible)\n<!-- /opencode-github-bot:pr-section -->",
+  "labels": [],
+  "authors": [
+   "Aiden Cline <aidenpcline@gmail.com>",
+   "rekram1-node"
+  ],
+  "trailers": [],
+  "msgs": [
+   "perf(core): pre-compile and gzip bundled models.dev snapshot at build time"
+  ],
+  "additions": 283,
+  "deletions": 62
+ },
+ {
+  "url": "https://github.com/Hyouem/arquivo-omniroute/pull/19",
+  "repo": "Hyouem/arquivo-omniroute",
+  "user": "dependabot[bot]",
+  "app": null,
+  "head": "dependabot/npm_and_yarn/development-99cd2a9676",
+  "title": "deps: bump the development group across 1 directory with 31 updates",
+  "body": "changes to symlinked <code>@source</code> files whose real paths aren't otherwise scanned (<a href=\"https://redirect.github.com/tailwindlabs/tailwindcss/pull/20356\">#20356</a>)</li>\n<li>Ensure variants using <code>@scope</code> wrap generated utilities instead of nesting inside them (<a href=\"https://redirect.github.com/tailwindlabs/tailwindcss/pull/20369\">#20369</a>)</li>\n<li>Ensure nested <code>@scope</code> rules preserve their scoping semantics when flattened (<a href=\"https://redirect.github.com/tailwindlabs/tailwindcss/pull/20369\">#20369</a>)</li>\n<li...\n\n_Description has been truncated_",
+  "labels": [
+   "dependencies",
+   "javascript"
+  ],
+  "authors": [
+   "dependabot[bot]",
+   "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "deps: bump the development group across 1 directory with 31 updates"
+  ],
+  "additions": 1539,
+  "deletions": 2450
+ },
+ {
+  "url": "https://github.com/JanEric2609/Quantfolio-public/pull/69",
+  "repo": "JanEric2609/Quantfolio-public",
+  "user": "JanEric2609",
+  "app": "claude",
+  "head": "claude/wire-screens-4",
+  "title": "Screens: rules, audit log, data jobs, graduation history",
+  "body": "Wires four more endpoints to screens (named in the AGENTS.md page map): `/api/budget/rules` and `/categorize/run` (Rules sheet, Money \u2192 Expenses), `/api/audit` and `/api/data/macro/refresh` + `/backfill` (Settings \u2192 Status), `/api/graduation/history` (Graduation, legacy criteria card). Public mirror omits the IBKR cards (options chain/depth); the private PR carries them.\n\nTested: tsc, build, full vitest.\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Screens: categorisation rules, audit log, data jobs, graduation history",
+   "Review fixes: async holdings backfill, seeded rules not deletable, cache refresh, audit severities",
+   "Rules: refresh envelope views after categorising",
+   "Backfill: show how many holdings failed"
+  ],
+  "additions": 394,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/codemie-ai/codemie-code/pull/937",
+  "repo": "codemie-ai/codemie-code",
+  "user": "Otec-S",
+  "app": null,
+  "head": "fix/EPMCDME-16981-uninstall-verify-removal",
+  "title": "fix(cli): verify uninstall actually removed the package",
+  "body": "s are covered by test fixtures and by the reviewer's Windows check; the author's manual repro was run on macOS.\r\n- With a shared or global prefix, a user's own npm-global package of the same name counts as left behind.\r\n- The codemie-code override has no check.\r\n- Three advisory review findings are recorded in the task artifacts.\r\n- Locally, Gitleaks ran on the last commit and found no leaks; the shared Gitleaks CI job also passes.\r\n\r\n## Checklist\r\n\r\n- [x] Self-reviewed\r\n- [x] Manual testing performed\r\n- [ ] Documentation updated (if needed)\r\n- [x] No breaking changes (or clearly documented)\r\n",
+  "labels": [],
+  "authors": [
+   "Sergey Grigorash <sergey_grigorash@epam.com>",
+   "uladzislausvetlakou",
+   "uladzislausvetlakou <uladzislau_svetlakou@epam.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: codemie-ai <codemie.ai@gmail.com>"
+  ],
+  "msgs": [
+   "fix(utils): EPMCDME-16981 report real removal from uninstallGlobal",
+   "feat(utils): EPMCDME-16981 classify uninstall leftovers by realpath",
+   "fix(agents): EPMCDME-16981 fail uninstall when package remains in prefix",
+   "fix(cli): EPMCDME-16981 verify uninstall actually removed the package",
+   "test(agents): EPMCDME-16981 cover kimi uninstall inheriting the base check"
+  ],
+  "additions": 2080,
+  "deletions": 22
+ },
+ {
+  "url": "https://github.com/kaishi00/hermes-conduit-desktop/pull/942",
+  "repo": "kaishi00/hermes-conduit-desktop",
+  "user": "mkslzk",
+  "app": null,
+  "head": "fix/chat-notes-compaction-anchor-934",
+  "title": "Keep compression notes above newer turns after a re-id (#934)",
+  "body": "ss` note anchored to an undrawn row stays above the newer turns, so a regression to `olderAt !== null` turns it red.\n- New tests cover the issue's repro: a note after `row-4` stays above rows 10..12, above later turns, and above the second compression's summary. Also: a partial page keeps the end placement, and a top note stays below the long-chat notice.\n- Mutation probes: ignoring `afterSays`, ignoring the id fallback, ignoring older pages, moving the long-chat notice, and passing `olderAt !== null` each turn the relevant test red.\n\n## Feature map\n\n- Chat usage and Compress Now\n\nCloses #934\n",
+  "labels": [],
+  "authors": [
+   "mkslzk",
+   "mkslzk <sluzalekmike@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Keep compression notes above newer turns after a re-id (#934)",
+   "Keep notes off partial pages and below the long-chat notice (#934 review)",
+   "Merge main into #934: keep id-order as the fallback behind afterSays",
+   "Test the more === false note placement (#934 review)"
+  ],
+  "additions": 116,
+  "deletions": 16
+ },
+ {
+  "url": "https://github.com/kaishi00/hermes-conduit-desktop/pull/941",
+  "repo": "kaishi00/hermes-conduit-desktop",
+  "user": "mkslzk",
+  "app": null,
+  "head": "fix/composer-focus-after-drop-932",
+  "title": "Focus the composer after a file drop (#932)",
+  "body": "the chat changed no longer takes the new chat's focus.\n\nThe Attach file input also gets its own accessible name.\n\n## Testing\n\n- `pnpm typecheck`, `pnpm build`\n- `pnpm exec vitest run test/composerDropFocus.test.ts` (2 tests): type into the composer, blur it, drop a text file, expect the file chip, focus and the caret back at position 5; a selected range stays selected.\n- Mutation probe: collapsing the range to a caret turns the tests red.\n\n## Feature map\n\nNo mapped feature: focus and caret after a successful file drop in the existing composer; no new feature or phone-side change.\n\nCloses #932\n",
+  "labels": [],
+  "authors": [
+   "mkslzk",
+   "mkslzk <sluzalekmike@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Focus the composer after a file drop (#932)",
+   "Keep the drop focus in its chat and its selected range (#932 review)"
+  ],
+  "additions": 116,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/osac-project/osac/pull/2763",
+  "repo": "osac-project/osac",
+  "user": "pastequo",
+  "app": null,
+  "head": "feat/OSAC-8336-bmfo-secure-boot-crd-admission",
+  "title": "OSAC-8336: persist BMFO Secure Boot provider decision",
+  "body": "follow the provider capability matrix.\n- [x] Required rejection is terminal and makes no backend call.\n- [x] AAP receives only the operator-owned persisted decision.\n- [x] Provider errors never retry a true decision as false.\n- [x] Legacy CRs retain their hash, history, status absence, and ordinary UEFI\n  behavior.\n\n### Follow-ups\n\n- Deployed Kind coverage: [OSAC-8338](https://redhat.atlassian.net/browse/OSAC-8338)\n- AAP role/provider consumption: [OSAC-8339](https://redhat.atlassian.net/browse/OSAC-8339)\n- Real-provider qualification: [OSAC-4843](https://redhat.atlassian.net/browse/OSAC-4843)",
+  "labels": [
+   "jira/valid-reference",
+   "risk:ask"
+  ],
+  "authors": [
+   "Matthieu Bernardin <mbernard@redhat.com>",
+   "pastequo"
+  ],
+  "trailers": [],
+  "msgs": [
+   "OSAC-8336: persist BMFO Secure Boot provider decision"
+  ],
+  "additions": 1017,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/osac-project/osac/pull/2762",
+  "repo": "osac-project/osac",
+  "user": "minmzzhang",
+  "app": null,
+  "head": "docs/subchart-versioning",
+  "title": "OSAC-8581: target OSAC 0.5.0 in the installation guides",
+  "body": "EASE_VERSION`.\n- `helm-deployment-guide.md`: bump the two chart `0.4.0` references in the\n  EVPN cleanup section to `0.5.0`.\n\n## Verification\n\n- `0.4.0`: `helm show chart` reports `0.4.0` for the umbrella chart and all\n  bundled subcharts.\n- `0.5.0` chart contents (`0.5.0-nightly.20261122.e5de8dc.167.1`): the same\n  unified versions, `templates/preflight/_engine.tpl` present, and no\n  `global.expertOverrides` or `networkClass.title`/`description` in the\n  schema.\n- [x] `pre-commit run --files docs/guides/installation/customer-install-guide.md docs/guides/installation/helm-deployment-guide.md`\n",
+  "labels": [
+   "jira/valid-reference",
+   "risk:ship"
+  ],
+  "authors": [
+   "Min Zhang <minzhang@redhat.com>",
+   "minmzzhang"
+  ],
+  "trailers": [],
+  "msgs": [
+   "NO-ISSUE: document subchart versioning in installation guide",
+   "NO-ISSUE: target OSAC 0.5.0 in the install guide",
+   "NO-ISSUE: target OSAC 0.5.0 in the Helm deployment guide"
+  ],
+  "additions": 44,
+  "deletions": 37
+ },
+ {
+  "url": "https://github.com/kaishi00/hermes-conduit/pull/3625",
+  "repo": "kaishi00/hermes-conduit",
+  "user": "kaishi00",
+  "app": "claude",
+  "head": "claude/project-thread-p9egfm",
+  "title": "Map: the desktop's cron report draws its pictures and files",
+  "body": "81); the plugin already writes the references. Neither needs a change.\n\n## Desktop\nDone: desktop#904.\n\n## Testing\n`python3 scripts/check-feature-map.py --repo-root .` passes.\n\n---\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the Desktop app feature description to include media rendering for report lines and folded cards that show file names.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Map: the desktop's cron report draws its pictures and files (desktop#904)"
+  ],
+  "additions": 1,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/kaishi00/hermes-conduit-desktop/pull/939",
+  "repo": "kaishi00/hermes-conduit-desktop",
+  "user": "mkslzk",
+  "app": null,
+  "head": "fix/review-nits-927-928",
+  "title": "Clear the review nits from the docked chat and shared browser (#927, #928)",
+  "body": "isible controls with neither a label nor a value.\n- A bottom chase that gave up drops its \"send it again\" note when the settled look is at the bottom, as the top already did.\n\n## Testing\n\n- `pnpm typecheck`, `pnpm build`\n- `pnpm exec vitest run test/chatOnScreenHook.test.ts test/sharedBrowserHands.test.ts test/sharedBrowser.test.ts test/sharedBrowserTraffic.test.ts` (112 tests)\n- Four new tests, each with a red mutation probe of the old behaviour.\n\n## Feature map\n\nNo mapped feature: review nits in existing docked-chat and shared-browser behaviour; no new feature.\n\nFollow-ups to #927 and #928.\n",
+  "labels": [],
+  "authors": [
+   "mkslzk",
+   "mkslzk <sluzalekmike@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Clear the review nits from the docked chat and shared browser (#927, #928)",
+   "Keep unlabelled controls in the page overlay (#928 review)"
+  ],
+  "additions": 90,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/kaishi00/hermes-conduit-desktop/pull/938",
+  "repo": "kaishi00/hermes-conduit-desktop",
+  "user": "mkslzk",
+  "app": null,
+  "head": "fix/artifacts-refresh-leftovers-903",
+  "title": "Redraw refused and drawn pages on Artifacts Refresh (#903)",
+  "body": "panel test covers a page refused once and repaired after Refresh, and a read started before Refresh landing after the refreshed one.\n- `forgetPageCache`'s comment no longer claims it clears only this host.\n\n## Testing\n\n- `pnpm typecheck`, `pnpm build`\n- `pnpm exec vitest run test/artifactsPanel.test.ts test/pageRefresh.test.ts test/pageAddress.test.ts` (33 tests)\n- Mutation probes: the old `viewer?.page` gate, each missing refresh dependency, a Refresh that fires no event, and a viewer write without the open generation each turn the relevant test red.\n\n## Feature map\n\n- Artifacts\n\nCloses #903\n",
+  "labels": [],
+  "authors": [
+   "mkslzk",
+   "mkslzk <sluzalekmike@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Redraw refused and drawn pages on Artifacts Refresh (#903)",
+   "Ignore a page read that Refresh superseded (#903 review)"
+  ],
+  "additions": 167,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/develop-shdigital/OmniRoute/pull/22",
+  "repo": "develop-shdigital/OmniRoute",
+  "user": "dependabot[bot]",
+  "app": null,
+  "head": "dependabot/npm_and_yarn/development-0327366748",
+  "title": "deps: bump the development group across 1 directory with 31 updates",
+  "body": "changes to symlinked <code>@source</code> files whose real paths aren't otherwise scanned (<a href=\"https://redirect.github.com/tailwindlabs/tailwindcss/pull/20356\">#20356</a>)</li>\n<li>Ensure variants using <code>@scope</code> wrap generated utilities instead of nesting inside them (<a href=\"https://redirect.github.com/tailwindlabs/tailwindcss/pull/20369\">#20369</a>)</li>\n<li>Ensure nested <code>@scope</code> rules preserve their scoping semantics when flattened (<a href=\"https://redirect.github.com/tailwindlabs/tailwindcss/pull/20369\">#20369</a>)</li>\n<li...\n\n_Description has been truncated_",
+  "labels": [
+   "dependencies",
+   "javascript"
+  ],
+  "authors": [
+   "dependabot[bot]",
+   "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "deps: bump the development group across 1 directory with 31 updates"
+  ],
+  "additions": 1482,
+  "deletions": 2155
+ },
+ {
+  "url": "https://github.com/JorisJonkers-dev/agent-kit/pull/1033",
+  "repo": "JorisJonkers-dev/agent-kit",
+  "user": "ExtraToast",
+  "app": null,
+  "head": "fix/vibe-journal-lines",
+  "title": "fix(model-gateway): read the one-entry-per-line output the Vibe launch prints",
+  "body": "free`; policy refuses them for a private repository and allows a public one; run home holds no database and no web search tool; sandbox reach is `opencode.ai:443` only.\n- Live, sandbox required: a read-only run on `opencode/deepseek-v4.1-flash-free` against a public repository returned status ok and `sbx ls` was empty afterwards; `opencode/deepseek-v4-pro` was refused with `provider-not-allowed`; a web-search prompt on `opencode/hy4-flash-free` failed before the config change and ended ok after it.\n- `render_agent_kit.py --check` and `validate_manifest.py` pass; the touched Python tests pass.\n",
+  "labels": [
+   "type: bug",
+   "area: agents"
+  ],
+  "authors": [
+   "ExtraToast",
+   "Joris Jonkers <info@jorisjonkers.dev>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(model-gateway): read the one-entry-per-line output the Vibe launch prints"
+  ],
+  "additions": 343,
+  "deletions": 24
+ },
+ {
+  "url": "https://github.com/jose-guilherme93/dyarium/pull/72",
+  "repo": "jose-guilherme93/dyarium",
+  "user": "jose-guilherme93",
+  "app": null,
+  "head": "develop",
+  "title": "feat: proxy de IA no Worker e Worker renomeado (0.9.1)",
+  "body": "Resolve o CORS da an\u00e1lise e da transcri\u00e7\u00e3o e muda o Worker de dyarium-admin para dyarium-api.\n\n- /ai/chat e /ai/transcribe no Worker: allowlist de hosts, limite de corpo, no-store, sem D1, sem log de corpo/chave;\n- cliente usa o Worker quando VITE_ADMIN_API est\u00e1 configurado; app/self-hosted seguem diretos;\n- Worker publicado como dyarium-api (workers.dev ativo, cron 17 4 * * *): preflight 204 com CORS, host fora da lista 400, opencode.ai alcan\u00e7ado (erro do provedor voltando com CORS).",
+  "labels": [],
+  "authors": [
+   "Jos\u00e9 Guilherme <jose-guilherme93@users.noreply.github.com>",
+   "jose-guilherme93"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(worker): proxy de IA para quebrar o CORS e Worker renomeado"
+  ],
+  "additions": 187,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/log0u7/opencode-guardtrail/pull/2",
+  "repo": "log0u7/opencode-guardtrail",
+  "user": "dependabot[bot]",
+  "app": null,
+  "head": "dependabot/npm_and_yarn/minor-and-patch-365939d817",
+  "title": "chore(deps-dev): bump the minor-and-patch group with 4 updates",
+  "body": "ic dependency's minor version (unless you unignore this specific dependency's minor version or upgrade to it yourself)\n- `@dependabot ignore <dependency name>` will close this group update PR and stop Dependabot creating any more for the specific dependency (unless you unignore this specific dependency or upgrade to it yourself)\n- `@dependabot unignore <dependency name>` will remove all of the ignore conditions of the specified dependency\n- `@dependabot unignore <dependency name> <ignore condition>` will remove the ignore condition of the specified dependency and ignore conditions\n\n\n</details>",
+  "labels": [
+   "dependencies",
+   "javascript"
+  ],
+  "authors": [
+   "dependabot[bot]",
+   "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(deps-dev): bump the minor-and-patch group with 4 updates"
+  ],
+  "additions": 4,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/ryo246912/dotfiles/pull/1946",
+  "repo": "ryo246912/dotfiles",
+  "user": "ryo246912",
+  "app": null,
+  "head": "renovate-followup/mise-2026.11",
+  "title": "mise 2026.11.14 \u3078\u306e\u8ffd\u5f93: macOS \u8a2d\u5b9a\u3068 self_update \u306e\u975e\u63a8\u5968\u89e3\u6d88\u3001hook \u306e\u6574\u7406",
+  "body": "as run.\n\n`ryo246912` explicitly documents that older mise versions may ignore newer settings until `ensure-mise-version` updates mise. This review treats that compatibility choice as intentional.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Merge latest Renovate mise base preservi...\"](https://github.com/ryo246912/dotfiles/commit/46931d430456e95977a54cda3c9702c3b1f57bd8) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_public&utm_content=ryo246912/dotfiles)</sub>\n\n<!-- /greptile_comment -->\n",
+  "labels": [],
+  "authors": [
+   "renovate[bot]",
+   "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
+   "ryo246912",
+   "ryo246912 <73044070+ryo246912@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "chore(deps): update dependency jdx/mise to v2026.11.16",
+   "chore(mise): macOS \u8a2d\u5b9a\u3092 [bootstrap.settings.macos.*] \u3078\u79fb\u884c",
+   "chore(mise): auto_update \u8a2d\u5b9a\u3092 self_update.auto \u3078\u7f6e\u304d\u63db\u3048\u308b",
+   "chore(mise): bootstrap hook \u306b description \u3092\u4ed8\u3051\u308b",
+   "refactor(mise): watch_files hook \u306e checkout \u30eb\u30fc\u30c8\u3078\u306e cd \u3092\u3084\u3081\u308b"
+  ],
+  "additions": 208,
+  "deletions": 116
+ },
+ {
+  "url": "https://github.com/GSA-TTS/mcp-server-hub-catalog/pull/74",
+  "repo": "GSA-TTS/mcp-server-hub-catalog",
+  "user": "mark-aronson",
+  "app": null,
+  "head": "docs/usgs-spatcat-live-verification",
+  "title": "docs: record Spatial Data Catalog production client verification",
+  "body": "austive live matrix or test-gateway pass.\n\n## Verification\nYAML parsing, unchanged ten-tool allowlist, document references, and whitespace checks passed. No independent live test, deployment, or security scan was run for this documentation-only update.\n\n## Security impact and rollback\nNo runtime, route, or authorization changes. Revert these three status/documentation edits if evidence is corrected; configuration remains unchanged.\n\n## AI assistance\nOpenCode AI agent drafted this record from the operator's statements. Human review required; no self-approval or production authorization claimed.",
+  "labels": [],
+  "authors": [
+   "mark-aronson",
+   "mark-aronson <mark-aronson@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: OpenCode AI Agent <mark-aronson@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: record Spatial Data Catalog production client verification"
+  ],
+  "additions": 39,
+  "deletions": 20
+ },
+ {
+  "url": "https://github.com/Abdel-Abdelaal/platform-workflows/pull/151",
+  "repo": "Abdel-Abdelaal/platform-workflows",
+  "user": "dependabot[bot]",
+  "app": null,
+  "head": "dependabot/github_actions/compatible-0ad8ef2123",
+  "title": "build(deps): bump the compatible group across 1 directory with 17 updates",
+  "body": "Abdel-Abdelaal/platform-workflows/commit/1cc5bda594cff73aab3f10a51d3c9a49463fec58\">1cc5bda</a>)</li>\n<li>provision approved maintenance credentials during public enrollment (<a href=\"https://redirect.github.com/Abdel-Abdelaal/platform-workflows/issues/90\">#90</a>) (<a href=\"https://github.com/Abdel-Abdelaal/platform-workflows/commit/ae5ea0a2b38a944d19872bc8c398994c9b058749\">ae5ea0a</a>)</li>\n<li>redact source credentials echoed without assignment context (<a href=\"https://redirect.github.com/Abdel-Abdelaal/platform-workflows/issues/86\">#86</a>) (<a href=\"ht...\n\n_Description has been truncated_",
+  "labels": [
+   "dependencies"
+  ],
+  "authors": [
+   "dependabot[bot]",
+   "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "build(deps): bump the compatible group across 1 directory with 17 updates"
+  ],
+  "additions": 71,
+  "deletions": 71
+ },
+ {
+  "url": "https://github.com/ryo246912/dotfiles/pull/1944",
+  "repo": "ryo246912/dotfiles",
+  "user": "ryo246912",
+  "app": null,
+  "head": "renovate-followup/t3-0.1.13",
+  "title": "docs(t3): T3 Code 0.1.13 \u306e push \u30d5\u30c3\u30af\u627f\u8a8d\u3092\u8ffd\u8a18\u3057\u3001\u56fa\u5b9a\u30d0\u30fc\u30b8\u30e7\u30f3\u8868\u8a18\u3092\u76f4\u3059",
+  "body": "dev/action/auto-fix/pr/ryo246912/dotfiles/1944?returnTo=https%3A%2F%2Fgithub.com%2Fryo246912%2Fdotfiles%2Fpull%2F1944&source=description\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/turn-on-auto-fix-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg\"><img alt=\"Turn on auto-fix\" src=\"https://www.cubic.dev/buttons/turn-on-auto-fix-light.svg\"></picture></a>\n\n<!-- End of auto-generated description by cubic. -->\n\n",
+  "labels": [],
+  "authors": [
+   "ryo246912",
+   "ryo246912 <73044070+ryo246912@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "docs(t3): npm:t3 \u306e\u56fa\u5b9a\u30d0\u30fc\u30b8\u30e7\u30f3\u3092\u76f4\u66f8\u304d\u305b\u305a\u8a2d\u5b9a\u30d5\u30a1\u30a4\u30eb\u3092\u53c2\u7167\u3059\u308b",
+   "docs(t3): Full access \u672a\u6e80\u3067 PR \u4f5c\u6210\u6642\u306b push \u30d5\u30c3\u30af\u306e\u627f\u8a8d\u304c\u5fc5\u8981\u306b\u306a\u3063\u305f\u3053\u3068\u3092\u8a18\u8f09\u3059\u308b",
+   "docs(t3): push \u30d5\u30c3\u30af\u306e\u627f\u8a8d\u306f\u30d5\u30c3\u30af\u304c\u5b9f\u884c\u3055\u308c\u308b push \u306b\u9650\u308b\u3053\u3068\u3092\u660e\u8a18\u3059\u308b"
+  ],
+  "additions": 18,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/wutsi/ndopify-mono/pull/435",
+  "repo": "wutsi/ndopify-mono",
+  "user": "wutsi",
+  "app": null,
+  "head": "feat/422-server-agent-mandate-email-thread",
+  "title": "feat(server): thread the agent's mandate e-mails",
+  "body": "erver && mvn verify` \u2014 green (ktlint, unit + endpoint tests, JaCoCo gate).\n- New repository, service and commit tests pin the tenant boundary, the subject wording, the stored subject never being rebuilt, the unique pair, the race loser following the winner, and both copies of every shared mailet.\n- Endpoint/job tests pin the end-to-end subject, root `Message-ID` and stored row (dispatch, visit scheduling/creation, nudge, approval, publish, sent back, mandate cancellation).\n\n---\n\ud83e\udd16 developer \u00b7 deepseek/deepseek-flash \u00b7 via OpenCode\n<!-- ai-agent: developer; ai-model: deepseek/deepseek-flash -->\n",
+  "labels": [],
+  "authors": [
+   "wutsi",
+   "wutsi <herve.tchepannou@wutsi.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: OpenCode <noreply@opencode.ai>"
+  ],
+  "msgs": [
+   "feat(server): store an agent's conversation about a mandate",
+   "feat(server): open an agent's conversation about a mandate",
+   "feat(server): thread the mandate offer and approval e-mails",
+   "feat(server): thread the match interest, answer and nudge e-mails",
+   "feat(server): thread the visit request and feedback e-mails"
+  ],
+  "additions": 1703,
+  "deletions": 129
+ },
+ {
+  "url": "https://github.com/passionseed/web/pull/475",
+  "repo": "passionseed/web",
+  "user": "xb1g",
+  "app": null,
+  "head": "feat/elemental-ai-tools",
+  "title": "Elemental: free AI coding tools page for students, split by age",
+  "body": "The only new Thai copy is the FAQ link label, \"\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e21\u0e37\u0e2d AI \u0e40\u0e02\u0e35\u0e22\u0e19\u0e42\u0e04\u0e49\u0e14\u0e1f\u0e23\u0e35 \u0e41\u0e22\u0e01\u0e15\u0e32\u0e21\u0e2d\u0e32\u0e22\u0e38\".\n\n**Checks run**\n- `pnpm -s exec eslint` on the touched files: clean. Full `pnpm lint`: pass.\n- Jest: the two new test files and the Elemental suite (`components/hackathon/elemental`, 18 suites, 158 tests) pass, plus the page test.\n- `tsc --noEmit -p .`: no errors in the touched files (main already has about 467 elsewhere).\n- `pnpm build`: pass; the route builds.\n- Looked at it in a browser at 390px and 1280px (local dev, agent-browser), and at the FAQ link on the landing at 390px.\n\nNo migrations.\n</details>\n",
+  "labels": [
+   "csii-preview"
+  ],
+  "authors": [
+   "Bunyasit Fang <wachaa1319@gmail.com>",
+   "xb1g"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Elemental: free AI coding tools page for students, split by age"
+  ],
+  "additions": 543,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/johsua092-ui/xrouter/pull/48",
+  "repo": "johsua092-ui/xrouter",
+  "user": "naummi",
+  "app": null,
+  "head": "feat/opencode-free-alignment",
+  "title": "feat(opencode): align free provider registry and backend executor with decolua",
+  "body": "namic `isFree` calculation in `src/app/(dashboard)/dashboard/providers/[id]/page.js` so `-free` models (such as `oc/beam-free`) and `isFreeNoAuth` providers reliably preserve the green `FREE` badge on `ModelRow.js`.\n- **Changelog**: Updated `CHANGELOG.md` and `CHANGELOG-NODE.md` under v0.1.1 (2026-11-30).\n\n## Verification\n- Next.js Turbopack production build (`cmd.exe /c npx next build`) passed with exit code 0.\n- Standalone assets synchronized with `node scripts/copy-standalone-assets.mjs`.\n- Server daemon started cleanly and verified with live stream API testing on `oc/mimo-v2.6-flash-free`.",
+  "labels": [],
+  "authors": [
+   "naummi",
+   "naummi <mbahnaup@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(opencode): align free provider registry and backend executor with decolua"
+  ],
+  "additions": 206,
+  "deletions": 261
+ }
+]

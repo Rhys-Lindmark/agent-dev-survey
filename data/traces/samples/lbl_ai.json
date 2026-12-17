@@ -1,0 +1,647 @@
+[
+ {
+  "url": "https://github.com/jordanbyron/agent-inbox/pull/44",
+  "repo": "jordanbyron/agent-inbox",
+  "user": "jordanbyron",
+  "app": null,
+  "head": "refactor/slash-fromdir-prefix",
+  "title": "refactor: drop fromDir's prefix parameter, which is always empty",
+  "body": "Both callers of fromDir pass the literal \"\". pluginRoot is the only code that passes a real prefix, and it calls skills and commands directly. fromDir now passes the empty prefix itself, so the parameter no longer suggests a variation that never happens.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01GoYKZRTsRrdrh42aiZN4tp",
+  "labels": [
+   "ai-generated",
+   "refactor"
+  ],
+  "authors": [
+   "Jordan Byron <jordan@jordanbyron.com>",
+   "jordanbyron"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "refactor: drop fromDir's prefix parameter, which is always empty"
+  ],
+  "additions": 5,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/jordanbyron/agent-inbox/pull/43",
+  "repo": "jordanbyron/agent-inbox",
+  "user": "jordanbyron",
+  "app": null,
+  "head": "refactor/verbs-place-window",
+  "title": "refactor: drop the unused window field from verbs.place",
+  "body": "places() wrote place.window for every block, and nothing ever read it. The session, block and label fields are all still read.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01GoYKZRTsRrdrh42aiZN4tp",
+  "labels": [
+   "ai-generated",
+   "refactor"
+  ],
+  "authors": [
+   "Jordan Byron <jordan@jordanbyron.com>",
+   "jordanbyron"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "refactor: drop the unused window field from verbs.place"
+  ],
+  "additions": 1,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/jordanbyron/agent-inbox/pull/42",
+  "repo": "jordanbyron/agent-inbox",
+  "user": "jordanbyron",
+  "app": null,
+  "head": "refactor/watcher-dir",
+  "title": "refactor: read the watcher's state directory from its store",
+  "body": "The watcher kept its own copy of the state directory in a dir field, set from opts.StateDir. Its only constructor is handed state.New(opts.StateDir), so store.Dir() already holds the same path. watchState now reads it from the store, the one place that owns it, and the duplicate field is gone.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01GoYKZRTsRrdrh42aiZN4tp",
+  "labels": [
+   "ai-generated",
+   "refactor"
+  ],
+  "authors": [
+   "Jordan Byron <jordan@jordanbyron.com>",
+   "jordanbyron"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "refactor: read the watcher's state directory from its store"
+  ],
+  "additions": 1,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/jordanbyron/agent-inbox/pull/41",
+  "repo": "jordanbyron/agent-inbox",
+  "user": "jordanbyron",
+  "app": null,
+  "head": "refactor/snapshot-hasblock",
+  "title": "refactor: delete the unused snapshot.Row.HasBlock",
+  "body": "Nothing in the repository calls Row.HasBlock, and the package is internal, so nothing outside can either. Deleting it changes no behavior.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01GoYKZRTsRrdrh42aiZN4tp",
+  "labels": [
+   "ai-generated",
+   "refactor"
+  ],
+  "authors": [
+   "Jordan Byron <jordan@jordanbyron.com>",
+   "jordanbyron"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "refactor: delete the unused snapshot.Row.HasBlock"
+  ],
+  "additions": 0,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/rewiring-nz/nz-solar-potential/pull/86",
+  "repo": "rewiring-nz/nz-solar-potential",
+  "user": "JoshAtIdeatious",
+  "app": null,
+  "head": "explainer-design",
+  "title": "How this map is made: simpler layout",
+  "body": "psis.\n- **Mobile:** steps, parts and tabs scroll sideways without scrollbars; the tabs stay on one line.\n\nChecked in the local preview (desktop and phone width). `bash tests/run_all.sh --fast` passes.\n\n- **Shorter wording** on the six longest parts (lining the data up, differences between towns, what the sunlight data cannot see, the whole year, power prices, net saving with a loan), same figures read from the code.\n\nThe \"faces away from the sun are left bare\" text is changed with the layout rule itself on `roof-converter` (#83).\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Josh <josh@ideatious.com>",
+   "JoshAtIdeatious"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "How this map is made: simpler layout",
+   "How this map is made: shorter wording on the six longest parts"
+  ],
+  "additions": 99,
+  "deletions": 96
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3859",
+  "repo": "kyegomez/swarms",
+  "user": "ayaangazali",
+  "app": null,
+  "head": "fix/fwc-selfound-2",
+  "title": "[FIX][ToolManager.setup_dynamic_tools][Drop the previous loader's tools before carrying schemas into a new one]",
+  "body": "--check` passes.\n\n## Limits\n\n- Whether a provider rejects the duplicated names was not checked; there was no network access.\n- A schema a caller registered with `defer_tool_schemas` and the model loaded in run 1 no longer carries over as always-loaded into run 2. The docs already say such schemas must be re-added after a rebuild.\n- Docs: no change needed. `agents/dynamic-tools.mdx` (\"setup_dynamic_tools rebuilds from scratch\") already says a rebuild discards which tools were loaded, which is what this restores.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n\n",
+  "labels": [
+   "bug",
+   "tests",
+   "agents",
+   "ai-generated"
+  ],
+  "authors": [
+   "ayaangazali",
+   "ayaangazali <ayaangazali.work@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][ToolManager.setup_dynamic_tools][Stop carrying the previous run's loaded tools into a new load"
+  ],
+  "additions": 44,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3858",
+  "repo": "kyegomez/swarms",
+  "user": "Steve-Dusty",
+  "app": null,
+  "head": "fix/tool-schema-varargs",
+  "title": "[FIX][get_typed_signature][Leave *args and **kwargs out of a function tool's schema]",
+  "body": "\n\nI didn't make a live model call. The fix changes only the schema the model receives, and the output above shows that schema directly.\n\n## Docs\n\nThis changes which parameters need a type hint and what is sent to the model, so it comes with a swarms-framework-docs PR: https://github.com/The-Swarm-Corporation/swarms-framework-docs/pull/554. That PR adds one sentence to `agents/agent-tools.mdx` and one to `integrations/tools.mdx`, saying that `*args` and `**kwargs` are left out of the tool schema and need no hint.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n",
+  "labels": [
+   "tests",
+   "tools",
+   "ai-generated"
+  ],
+  "authors": [
+   "Steve-Dusty",
+   "Steve-Dusty <kuantingk2@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][get_typed_signature][Leave *args and **kwargs out of a function tool's schema]"
+  ],
+  "additions": 17,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/themeganerddddddd/LouisianaFrench/pull/506",
+  "repo": "themeganerddddddd/LouisianaFrench",
+  "user": "logandelafosse",
+  "app": null,
+  "head": "docs/bio-67-dev-delete-check",
+  "title": "docs(account): record the C8 Dev delete row-count check",
+  "body": "nt made for the run, which no longer exists. Revert this one commit to undo.\n\n## Verification\n\nA script created a Dev user, signed it in, set a username, counted its rows (`auth.users` 1, `public.profiles` 1), called the real `delete-account` function with the user's own token (`HTTP 200 {\"ok\":true}`), then counted again (`auth.users` 0, `public.profiles` 0). A retry with the same token returned `{\"ok\":true}`, which is the #490 behavior. The key, the token and the email were never printed. `npm run pr-ready` passes. No UI change.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Logan Delafosse <8877100+logandelafosse@users.noreply.github.com>",
+   "logandelafosse"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Co-authored-by: Logan Delafosse <logandelafosse@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs(account): record the C8 Dev delete row-count check"
+  ],
+  "additions": 18,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/rewiring-nz/nz-solar-potential/pull/85",
+  "repo": "rewiring-nz/nz-solar-potential",
+  "user": "JoshAtIdeatious",
+  "app": null,
+  "head": "context-menu",
+  "title": "Right-click menu: remove a face's panels, area clear, 3D / economics / savings toggles",
+  "body": "/ 0 overlaps, `money_check` ok on 12 roofs. `bash tests/run_all.sh --fast`: all checks passed.\n\n## Known, not changed here\n\n- `money_check` fails on `main` too when the page opens with `&b=` (the deep-linked roof: map $1,900 vs card $2,000 on #4734684). It passes without `&b=`.\n- As the editor already works: a closed, edited roof goes back to the build's tile panels and pill; only the open card uses the edits.\n- In 3D the face is found from the ground point under the pointer, so on a tall building it can pick a neighbouring face.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Josh <josh@ideatious.com>",
+   "JoshAtIdeatious"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Right-click menu on the map: clear a face's panels, toggles [AI-written by Claude]"
+  ],
+  "additions": 380,
+  "deletions": 13
+ },
+ {
+  "url": "https://github.com/rewiring-nz/nz-solar-potential/pull/84",
+  "repo": "rewiring-nz/nz-solar-potential",
+  "user": "JoshAtIdeatious",
+  "app": null,
+  "head": "contributor-skills",
+  "title": "Contributor skills and CONTRIBUTING.md",
+  "body": "he reference faces and the current reader's unseen-roof maps (~190 MB; `--training` adds 540 MB of paid readings). From a fresh clone of this branch, fetch from the public URL plus `SOLAR_LINE_STRAIGHT=1 tools/roof_ledger.py round` reproduces round 0 exactly (13 of 100 right; outline 32, lines 37, faces 24). No held-back roof is in it, and `pack` refuses one. The retraining recipe matches fold 0's logged counts but has not been re-run end to end.\n\nNot in this PR: a licence file.\n\n`bash tests/run_all.sh --fast`: all checks passed.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Josh <josh@ideatious.com>",
+   "JoshAtIdeatious"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Contributor skills: mark roofs, blind review, reported roofs, roof-method loop",
+   "Public roof benchmark: score a roof-reading change without cloud access"
+  ],
+  "additions": 912,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/themeganerddddddd/LouisianaFrench/pull/505",
+  "repo": "themeganerddddddd/LouisianaFrench",
+  "user": "logandelafosse",
+  "app": null,
+  "head": "chore/claude-read-only-permissions",
+  "title": "chore(claude): allow common read-only commands without a prompt",
+  "body": "`push`, `rm`), anything that can run arbitrary code (`npx *`, `node`, `python3`, `npm run *`), and commands Claude Code already allows (`git log`, `git status`, `gh pr view`, `grep`, `cat`).\n\n## Blast Radius\n\nEveryone who opens this repo in Claude Code gets these rules. They're all read-only or exact test and lint commands. Revert this one commit to undo.\n\n## Verification\n\n`npm run pr-ready` passes (0 production lines). The file is valid JSON and keeps the existing `enabledPlugins` and `extraKnownMarketplaces` keys. No UI change.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Logan Delafosse <8877100+logandelafosse@users.noreply.github.com>",
+   "logandelafosse"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Co-authored-by: Logan Delafosse <logandelafosse@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "chore(claude): allow common read-only commands without a prompt"
+  ],
+  "additions": 11,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/themeganerddddddd/LouisianaFrench/pull/504",
+  "repo": "themeganerddddddd/LouisianaFrench",
+  "user": "logandelafosse",
+  "app": null,
+  "head": "chore/agent-stack-scripts",
+  "title": "feat(agents): scripts for stacked pull requests instead of shell loops",
+  "body": "the condition holds, 1 when it fails, 2 on usage or tool errors. Revert the branch to undo.\n\n## Verification\n\nEach script ran live against the real repo: stack-status on #499 and #500, ci-failures on #498 (it pulled out the 5000 ms timeout), restack-check on the #498 restack (`IDENTICAL: 6 commits`, same patch-id) and on a range known to differ (`DIFFERENT`, exit 1), and test-timing on `AccountModal.test.tsx`. 13 new tests pass, `npm test`, lint and typecheck pass, and `npm run pr-ready` passes (0 production lines). No UI change.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Logan Delafosse <8877100+logandelafosse@users.noreply.github.com>",
+   "logandelafosse"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Co-authored-by: Logan Delafosse <logandelafosse@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(agents): stack-status script for a stack of pull requests",
+   "feat(agents): ci-failures script for the latest failed run",
+   "feat(agents): restack-check script to prove a restack kept every commit",
+   "feat(agents): test-timing script for one jest file",
+   "docs(agents): list the stacked pull request scripts"
+  ],
+  "additions": 578,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/cyberdefensedaily/cyber-defense-daily/pull/89",
+  "repo": "cyberdefensedaily/cyber-defense-daily",
+  "user": "github-actions[bot]",
+  "app": null,
+  "head": "daily-brief/2026-11-28",
+  "title": "\ud83e\udd16 Daily Brief \u2014 2026-11-28",
+  "body": "Auto-generated by the daily brief workflow. **Nothing is live yet.**\n\nReview the new file(s) under `daily/`, edit anything directly in this PR\nif needed, then merge to publish. Closing this PR without merging\ndiscards today's brief.",
+  "labels": [
+   "ai-generated",
+   "needs-review"
+  ],
+  "authors": [
+   "cyberdefensedaily",
+   "cyberdefensedaily <320376352+cyberdefensedaily@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Daily brief: 2026-11-28"
+  ],
+  "additions": 80,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3857",
+  "repo": "kyegomez/swarms",
+  "user": "Kpeguero16",
+  "app": null,
+  "head": "chore/mutable-defaults-b006",
+  "title": "[CHORE][pyproject.toml][Turn on ruff's B006 rule and replace the eight mutable default arguments with None]",
+  "body": "door: reverting this PR puts the old defaults back.\n\nsahalhes's #3302 (multi-agent router), #3296 (hybrid swarm), #3294 (worker prompt) and #3247 (agent loader) each fix one of these sites. ashishsoni-ai's #2851 fixes the `MajorityVoting` one. If this merges, all of them except #3247 can close. #3247 also fixes the multi-file `return_types` bug, which this PR leaves alone, so it stays open for that.\n\nDocs: https://github.com/The-Swarm-Corporation/swarms-framework-docs/pull/553\n\nCloses #2837\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5 and Claude Sonnet 5.5)\n",
+  "labels": [
+   "prompts",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "Khalil Peguero <khalilpeguero@hotmail.com>",
+   "Kpeguero16"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[CHORE][pyproject.toml][Turn on ruff's B006 rule and replace the eight mutable default arguments wit",
+   "[FIX][ForestSwarm, SwarmRouter, HybridHierarchicalClusterSwarm][Keep the caller's list when it is em"
+  ],
+  "additions": 24,
+  "deletions": 15
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3856",
+  "repo": "kyegomez/swarms",
+  "user": "Kpeguero16",
+  "app": null,
+  "head": "perf/heavy-swarm-send-task-once",
+  "title": "[PERF][HeavySwarm][Send the question model the task once and later loops the previous synthesis once]",
+  "body": "on this branch. The same 18 `test_swarm_router.py` tests fail in both runs, with LiteLLM's `LLM Provider NOT provided` error for `gpt-5.4`. The 19th on master is the new test.\r\n\r\nIt's a two-way door: prompt text and one argument change, and no parameter or return value does.\r\n\r\nThis edits the `original_task=` lines right above the two arguments my #3090 removes, so whichever merges second needs a one-line rebase.\r\n\r\nDocs: https://github.com/The-Swarm-Corporation/swarms-framework-docs/pull/552\r\n\r\nCloses #3789\r\n\r\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\r\n\n",
+  "labels": [
+   "tests",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "Khalil Peguero <khalilpeguero@hotmail.com>",
+   "Kpeguero16"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[PERF][HeavySwarm][Send the question model the task once and later loops the previous synthesis once"
+  ],
+  "additions": 27,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3855",
+  "repo": "kyegomez/swarms",
+  "user": "Kpeguero16",
+  "app": null,
+  "head": "refactor/agent-to-toml-delete",
+  "title": "[REFACTOR][Agent.to_toml][Delete the unused method and the toml dependency that only it needs]",
+  "body": "ons on the function-calling warning and the `tool_search` prompt, and `test_concurrent_saves_of_one_agent_both_land` hits a Windows file-replace error. In the fresh venv without `toml`, the branch gives 140 passed, 30 failed: the same failures except that save test, which passed there.\r\n- `black --check --line-length 70` passes on `agent.py`, and `ruff check` reports the same 252 findings on master and the branch.\r\n\r\nDocs: https://github.com/The-Swarm-Corporation/swarms-framework-docs/pull/551\r\n\r\nCloses #2845\r\n\r\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\r\n",
+  "labels": [
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "Khalil Peguero <khalilpeguero@hotmail.com>",
+   "Kpeguero16"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[REFACTOR][Agent.to_toml][Delete the unused method and the toml dependency that only it needs]"
+  ],
+  "additions": 0,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3854",
+  "repo": "kyegomez/swarms",
+  "user": "Kpeguero16",
+  "app": null,
+  "head": "fix/auction-swarm-finite-bid",
+  "title": "[FIX][AuctionSwarm._extract_bid][Treat a NaN or infinite confidence or cost as a no-confidence bid instead of a high-sco",
+  "body": "n_finite_bid_is_a_no_confidence_bid`. On this branch, 51 passed. GroupChat's existing NaN, inf and -inf cases pass on both.\r\n- A fuzz run of `_extract_bid` on generated bids (seed 1, 10 seconds) found 104,010 broken cases out of 172,371 on master, the shortest `{\"confidence\": \"inf\"}` giving `(1.0, 1.0)`. On this branch it found none in 203,254.\r\n\r\nIt's a two-way door: two private functions change and one helper is added, with no public API or docs change. No docs page says how a bid is parsed.\r\n\r\nCloses #3843\r\n\r\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\r\n",
+  "labels": [
+   "tests",
+   "structs",
+   "utils",
+   "ai-generated"
+  ],
+  "authors": [
+   "Khalil Peguero <khalilpeguero@hotmail.com>",
+   "Kpeguero16"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][AuctionSwarm._extract_bid][Treat a NaN or infinite confidence or cost as no bid instead of the",
+   "[TEST][AuctionSwarm._extract_bid][Name the non-finite bid test for the no-confidence bid it checks]"
+  ],
+  "additions": 42,
+  "deletions": 15
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3853",
+  "repo": "kyegomez/swarms",
+  "user": "Kpeguero16",
+  "app": null,
+  "head": "fix/conversation-final-empty",
+  "title": "[FIX][Conversation.return_dict_final, return_list_final][Return an empty dict and list for an empty conversation instead",
+  "body": "90 passed and the new test failed on master, and 91 passed on this branch.\r\r\n- The issue's repro, run over every output type: on master `dict-final` and `list-final` raise `IndexError` and the other types return empty values. On this branch they return `{}` and `[]`, and the other types return what they returned on master.\r\r\n\r\r\nIt's a two-way door: two methods that used to raise now return an empty value.\r\r\n\r\r\nDocs: https://github.com/The-Swarm-Corporation/swarms-framework-docs/pull/550\r\r\n\r\r\nCloses #3555\r\r\n\r\r\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\r\r\n\r\n",
+  "labels": [
+   "tests",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "Khalil Peguero <khalilpeguero@hotmail.com>",
+   "Kpeguero16"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][Conversation.return_dict_final, return_list_final][Return an empty dict and list for an empty "
+  ],
+  "additions": 27,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3852",
+  "repo": "kyegomez/swarms",
+  "user": "ayaangazali",
+  "app": null,
+  "head": "fix/majority-voting-conversation-kwargs",
+  "title": "[FIX][MajorityVoting.run][Build each run's conversation from the arguments given to __init__]",
+  "body": "nd were not run). `black==24.2.0 --line-length 70 --check .` is clean.\n\n## Limits\n\nAny `Conversation` argument now applies to every run, not only to the instance built in `__init__`. That includes `load_filepath` and `save_filepath`: if the file exists, each run now starts by loading it, as the first run did before #2079. The constructor's `*args, **kwargs` are still undocumented. `SwarmRouter` does not forward `rules` to `MajorityVoting`, so the fix only matters for callers who build `MajorityVoting` directly.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n\n",
+  "labels": [
+   "bug",
+   "tests",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "ayaangazali",
+   "ayaangazali <ayaangazali.work@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][MajorityVoting.run][Build each run's conversation from the arguments given to __init__]",
+   "[IMPROVEMENT][review][Remove docstring from MajorityVoting._new_conversation helper]"
+  ],
+  "additions": 39,
+  "deletions": 12
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3851",
+  "repo": "kyegomez/swarms",
+  "user": "Kpeguero16",
+  "app": null,
+  "head": "perf/a2a-server-lazy-starlette",
+  "title": "[PERF][A2AServer][Import starlette when a server is built instead of on import swarms]",
+  "body": "arms.structs.a2a_server` drops from 83 ms to 21 ms cumulative. The total for `import swarms` varies too much on this machine to report.\r\n- black 24.2.0 and ruff 0.2.1, the lint job's versions, pass.\r\n\r\nNo new test, because the existing import test covers it. No docs change, because nothing a user passes or gets back changes. It's a two-way door: reverting the commit puts the imports back at the top. #3394 also edits the `typing` import line, so whichever merges second needs a one-line rebase.\r\n\r\nCloses #3551\r\n\r\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\r\n\n",
+  "labels": [
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "Khalil Peguero <khalilpeguero@hotmail.com>",
+   "Kpeguero16"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[PERF][A2AServer][Import starlette when a server is built instead of on import swarms]"
+  ],
+  "additions": 13,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3850",
+  "repo": "kyegomez/swarms",
+  "user": "GrandhiShryuk",
+  "app": null,
+  "head": "grandhi/board-labels-lost-update",
+  "title": "[FIX][MessageBoard.set_labels][Apply label changes in one UPDATE so concurrent changes are not lost]",
+  "body": "age_board.py reverted to master: fails 5 of 5 runs (`At index 0 diff: {'kind': 'bug', 'reviewer': 'Kye'} != {'kind': 'bug', 'status': 'fixed', 'reviewer': 'Kye'}`).\n  - With the fix: passes, 15 of 15 runs.\n- Whole module: `pytest tests/structs/test_message_board.py` gives 12 passed.\n- The repro above with the fix: 0 of 200 runs lost a label, and the 300-change loop ends with both keys.\n- `black --line-length 70 --check` clean on both files; ruff reports the same pre-existing count on message_board.py as master.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n\n",
+  "labels": [
+   "tests",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "GrandhiShryuk",
+   "GrandhiShryuk <353533601+GrandhiShryuk@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][MessageBoard.set_labels][Apply label changes in one UPDATE so concurrent changes are not lost]"
+  ],
+  "additions": 30,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3849",
+  "repo": "kyegomez/swarms",
+  "user": "ayaangazali",
+  "app": null,
+  "head": "fix/interactive-last-loop-prompt",
+  "title": "[FIX][Agent.interactive][Stop asking for input after the last loop, and skip the loop_interval sleep there]",
+  "body": "k` clean.\n\n## Limits\n\n- With `max_loops=1` and `interactive=True` the agent now answers once and returns without a prompt. Before, it showed a prompt whose answer was thrown away. An interactive session gets `max_loops - 1` follow-ups.\n- Docs: the `interactive` entries in the framework docs (`api/agent.mdx` and the agents pages) say the agent prompts after each loop. A companion swarms-framework-docs PR updates them to say the prompt appears between loops, so `max_loops` sets how many answers the session gives.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n\n",
+  "labels": [
+   "bug",
+   "tests",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "ayaangazali",
+   "ayaangazali <ayaangazali.work@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][Agent.interactive, Agent.loop_interval][Stop prompting and sleeping after the last loop]"
+  ],
+  "additions": 45,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3848",
+  "repo": "kyegomez/swarms",
+  "user": "GrandhiShryuk",
+  "app": null,
+  "head": "grandhi/logger-keep-app-sinks",
+  "title": "[FIX][initialize_logger][Keep the sinks the application added when configuring Swarms logging]",
+  "body": "d re-running.\n- tests/utils/test_loguru_logger.py: 22 passed with the change. On master the new test fails and the other 21 pass.\n- tests/utils, tests/telemetry and tests/test_cli.py show the same failures with and without the change apart from the new test. Those 19 failures are in test_litellm_wrapper and one telemetry test, and they need live provider keys.\n- The repro script above prints `'before import swarms\\nafter import swarms\\n'` with the change.\n- `black --line-length 70 --check` passes on both files.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n\n",
+  "labels": [
+   "tests",
+   "utils",
+   "ai-generated"
+  ],
+  "authors": [
+   "GrandhiShryuk",
+   "GrandhiShryuk <353533601+GrandhiShryuk@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][initialize_logger][Keep the sinks the application added when configuring Swarms logging]"
+  ],
+  "additions": 32,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/Sh-Pe/cs-tau-shpe/pull/32",
+  "repo": "Sh-Pe/cs-tau-shpe",
+  "user": "Sh-Pe",
+  "app": null,
+  "head": "refactor-legacy-preambles",
+  "title": "Refactor legacy article preambles into shared Babel packages",
+  "body": "Replace the 100-550 line baked-in preambles of 151 legacy article-class files with tex/packages/legacy/* (Hebrew Babel, polyglossia->Babel, design, code, hyperref, theorems, math shortcut deltas) plus mathShortcuts, keeping only small file-specific preambles. Polyglossia/XeLaTeX files now compile with LuaLaTeX. Files already using tex/packages are skipped. All PDFs recompiled; the 5 files that already failed before (witharrows, merge conflict marker, hw18) are unchanged. Conversion scripts are in claude/legacy-refactor.\n",
+  "labels": [
+   "ai-generated"
+  ],
+  "authors": [
+   "Sh-Pe",
+   "Shahar Perets <perets.shahar@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Refactor legacy article preambles into shared Babel packages"
+  ],
+  "additions": 3509,
+  "deletions": 52288
+ },
+ {
+  "url": "https://github.com/kyegomez/swarms/pull/3847",
+  "repo": "kyegomez/swarms",
+  "user": "GrandhiShryuk",
+  "app": null,
+  "head": "grandhi/groupchat-running-loop",
+  "title": "[FIX][GroupChat.run][Run the chat on a worker thread when called inside a running event loop]",
+  "body": "lls chat.run from inside a coroutine with scripted agents (no model, no network). It fails on master with the RuntimeError above (checked by restoring the master copy of groupchat.py) and passes with the fix. The whole file passes: 46 passed. The SwarmRouter swarm_type=\"GroupChat\" repro also raises on master and returns the history with the fix. ruff and black report no new findings for either file.\n\nDocs impact: none needed. This fixes a crash; no docs page says GroupChat.run fails inside a running event loop.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)\n\n",
+  "labels": [
+   "tests",
+   "structs",
+   "ai-generated"
+  ],
+  "authors": [
+   "GrandhiShryuk",
+   "GrandhiShryuk <353533601+GrandhiShryuk@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "[FIX][GroupChat.run][Run the chat on a worker thread when called inside a running event loop]",
+   "[IMPROVEMENT][test][Carry caller contextvars into GroupChat worker-thread run]"
+  ],
+  "additions": 30,
+  "deletions": 4
+ }
+]

@@ -1,0 +1,447 @@
+{
+ "cc_footer": {
+  "agent": "claude",
+  "kind": "body",
+  "query": "\"Generated with Claude Code\"",
+  "default": "on: footer in PRs Claude Code writes; includeCoAuthoredBy / attribution settings turn it off",
+  "n": 25,
+  "confirmed": 23,
+  "other_tool": 0,
+  "no_other_evidence": 2,
+  "other_examples": []
+ },
+ "cc_coauthor": {
+  "agent": "claude",
+  "kind": "body",
+  "query": "\"noreply@anthropic.com\"",
+  "default": "on: Co-Authored-By: Claude trailer, visible in the PR body after a squash",
+  "n": 25,
+  "confirmed": 21,
+  "other_tool": 0,
+  "no_other_evidence": 4,
+  "other_examples": []
+ },
+ "cc_branch": {
+  "agent": "claude",
+  "kind": "branch",
+  "query": "head:claude/",
+  "default": "mode: Claude Code on the web and the GitHub Action name branches claude/\u2026",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "cx_link": {
+  "agent": "codex",
+  "kind": "body",
+  "query": "\"chatgpt.com/codex\"",
+  "default": "was on: Codex cloud linked its task until Oct 2025",
+  "n": 25,
+  "confirmed": 1,
+  "other_tool": 9,
+  "no_other_evidence": 15,
+  "other_examples": [
+   [
+    "https://github.com/tofutools/tclaude/pull/4354",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/chunhee-work/mrm/pull/2",
+    {
+     "claude": [
+      "authors",
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/Crnobog9527/shotviva/pull/666",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/davidalexandrovich/claude-control-room/pull/38",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ]
+  ]
+ },
+ "cx_branch": {
+  "agent": "codex",
+  "kind": "branch",
+  "query": "head:codex/",
+  "default": "on: Codex cloud, app and CLI default to codex/\u2026 branches",
+  "n": 25,
+  "confirmed": 8,
+  "other_tool": 0,
+  "no_other_evidence": 17,
+  "other_examples": []
+ },
+ "cx_label": {
+  "agent": "codex",
+  "kind": "label",
+  "query": "label:codex",
+  "default": "opt: a label some repos add",
+  "n": 25,
+  "confirmed": 15,
+  "other_tool": 0,
+  "no_other_evidence": 10,
+  "other_examples": []
+ },
+ "cp_app": {
+  "agent": "copilot",
+  "kind": "app",
+  "query": "author:app/copilot-swe-agent",
+  "default": "on: Copilot coding agent opens the PR as its app",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "cp_branch": {
+  "agent": "copilot",
+  "kind": "branch",
+  "query": "head:copilot/",
+  "default": "on: Copilot coding agent names branches copilot/\u2026",
+  "n": 25,
+  "confirmed": 23,
+  "other_tool": 0,
+  "no_other_evidence": 2,
+  "other_examples": []
+ },
+ "cu_app": {
+  "agent": "cursor",
+  "kind": "app",
+  "query": "author:app/cursor",
+  "default": "mode: Cursor background agents can open PRs as the Cursor app",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "cu_branch": {
+  "agent": "cursor",
+  "kind": "branch",
+  "query": "head:cursor/",
+  "default": "on: Cursor background agents name branches cursor/\u2026",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "cu_coauthor": {
+  "agent": "cursor",
+  "kind": "body",
+  "query": "\"cursoragent@cursor.com\"",
+  "default": "on: Co-authored-by: Cursor Agent trailer",
+  "n": 25,
+  "confirmed": 24,
+  "other_tool": 1,
+  "no_other_evidence": 0,
+  "other_examples": [
+   [
+    "https://github.com/Dodaios/Dodaios/pull/1663",
+    {
+     "claude": [
+      "authors",
+      "trailers"
+     ]
+    }
+   ]
+  ]
+ },
+ "dv_app": {
+  "agent": "devin",
+  "kind": "app",
+  "query": "author:app/devin-ai-integration",
+  "default": "on: Devin opens PRs as its app",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "dv_body": {
+  "agent": "devin",
+  "kind": "body",
+  "query": "\"app.devin.ai/sessions\"",
+  "default": "on: Devin links its session",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "dv_branch": {
+  "agent": "devin",
+  "kind": "branch",
+  "query": "head:devin/",
+  "default": "on: Devin names branches devin/\u2026",
+  "n": 25,
+  "confirmed": 25,
+  "other_tool": 0,
+  "no_other_evidence": 0,
+  "other_examples": []
+ },
+ "gm_body": {
+  "agent": "gemini",
+  "kind": "body",
+  "query": "\"Gemini CLI\"",
+  "default": "none by default: mentions only",
+  "n": 25,
+  "confirmed": 4,
+  "other_tool": 8,
+  "no_other_evidence": 13,
+  "other_examples": [
+   [
+    "https://github.com/ms4674/Equity-research/pull/190",
+    {
+     "cursor": [
+      "app",
+      "authors"
+     ]
+    }
+   ],
+   [
+    "https://github.com/Themis128/cu130-slim/pull/2888",
+    {
+     "devin": [
+      "authors",
+      "trailers"
+     ],
+     "other_ai": [
+      "authors",
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/alicanrowe/phlasma-studio/pull/20",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/yiyisf/ai-daily-lab/pull/78",
+    {
+     "other_ai": [
+      "authors"
+     ]
+    }
+   ]
+  ]
+ },
+ "gm_coauthor": {
+  "agent": "gemini",
+  "kind": "body",
+  "query": "\"gemini-code-assist\"",
+  "default": "mode: Gemini Code Assist bot co-author",
+  "n": 25,
+  "confirmed": 0,
+  "other_tool": 3,
+  "no_other_evidence": 22,
+  "other_examples": [
+   [
+    "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/250",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/flutter/packages/pull/13811",
+    {
+     "factory": [
+      "msgs"
+     ]
+    }
+   ],
+   [
+    "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/249",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ]
+  ]
+ },
+ "amp_body": {
+  "agent": "amp",
+  "kind": "body",
+  "query": "\"ampcode.com/threads\"",
+  "default": "on: Amp links its thread (Amp-Thread trailer)",
+  "n": 25,
+  "confirmed": 14,
+  "other_tool": 0,
+  "no_other_evidence": 11,
+  "other_examples": []
+ },
+ "aider_body": {
+  "agent": "aider",
+  "kind": "body",
+  "query": "\"aider.chat\"",
+  "default": "on in commits (aider: prefix / co-author), rarely in PR bodies",
+  "n": 25,
+  "confirmed": 1,
+  "other_tool": 8,
+  "no_other_evidence": 16,
+  "other_examples": [
+   [
+    "https://github.com/Snow17044/Syrius/pull/28",
+    {
+     "claude": [
+      "authors",
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/Manan-Khanna05/Lyrics-Sync-Manual/pull/1",
+    {
+     "other_ai": [
+      "authors",
+      "user"
+     ]
+    }
+   ],
+   [
+    "https://github.com/MasatoMakino/threejs-drag-watcher/pull/509",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/keng-lap/ai-agent-pc-automation/pull/166",
+    {
+     "codex": [
+      "app"
+     ]
+    }
+   ]
+  ]
+ },
+ "oc_body": {
+  "agent": "opencode",
+  "kind": "body",
+  "query": "\"opencode.ai\"",
+  "default": "on: opencode co-author / link",
+  "n": 25,
+  "confirmed": 4,
+  "other_tool": 11,
+  "no_other_evidence": 10,
+  "other_examples": [
+   [
+    "https://github.com/Quindart-com/opencode-chromium/pull/86",
+    {
+     "other_ai": [
+      "authors",
+      "user"
+     ]
+    }
+   ],
+   [
+    "https://github.com/bicycle-brakes/monotrope/pull/483",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/Hyouem/arquivo-omniroute/pull/19",
+    {
+     "other_ai": [
+      "authors",
+      "user"
+     ]
+    }
+   ],
+   [
+    "https://github.com/JanEric2609/Quantfolio-public/pull/69",
+    {
+     "claude": [
+      "authors",
+      "trailers"
+     ]
+    }
+   ]
+  ]
+ },
+ "fac_body": {
+  "agent": "factory",
+  "kind": "body",
+  "query": "\"factory.ai\"",
+  "default": "on: Factory Droid links / co-author",
+  "n": 25,
+  "confirmed": 15,
+  "other_tool": 3,
+  "no_other_evidence": 7,
+  "other_examples": [
+   [
+    "https://github.com/GuptaSiddhant/StoryShelf/pull/1330",
+    {
+     "claude": [
+      "authors",
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/profitbuild/incident-platform/pull/677",
+    {
+     "claude": [
+      "trailers"
+     ]
+    }
+   ],
+   [
+    "https://github.com/JakX2/sin-episodes-quest3-recomp/pull/530",
+    {
+     "codex": [
+      "app"
+     ]
+    }
+   ]
+  ]
+ },
+ "lbl_ai": {
+  "agent": "any",
+  "kind": "label",
+  "query": "label:\"ai-generated\"",
+  "default": "opt: label repos add",
+  "n": 25,
+  "confirmed": 24,
+  "other_tool": 1,
+  "no_other_evidence": 0,
+  "other_examples": [
+   [
+    "https://github.com/cyberdefensedaily/cyber-defense-daily/pull/89",
+    {
+     "other_ai": [
+      "user"
+     ]
+    }
+   ]
+  ]
+ }
+}

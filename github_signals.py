@@ -33,13 +33,28 @@ ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "data" / "github-cache.json"
 OUT = ROOT / "site" / "data" / "github.json"
 
+# Per-agent detectors: every trace that held up on a hand-checked sample, joined with OR
+# (GitHub's advanced search), so each PR counts once per agent. See traces.py and
+# data/traces/precision.json for each trace's volume and precision.
 AGENTS = {
-    "claude": {"name": "Claude Code", "maker": "Anthropic", "q": '"Generated with Claude Code"'},
-    "codex": {"name": "Codex", "maker": "OpenAI", "q": 'head:codex/ NOT "Generated with Claude Code"'},
-    "copilot": {"name": "Copilot", "maker": "GitHub", "q": "author:app/copilot-swe-agent"},
-    "devin": {"name": "Devin", "maker": "Cognition", "q": "author:app/devin-ai-integration"},
-    "cursor": {"name": "Cursor", "maker": "Anysphere", "q": "author:app/cursor"},
+    "claude": {"name": "Claude Code", "maker": "Anthropic",
+               "q": '("Generated with Claude Code" OR "noreply@anthropic.com" OR head:claude/)',
+               "traces": ["cc_footer", "cc_coauthor", "cc_branch"]},
+    "codex": {"name": "Codex", "maker": "OpenAI",
+              "q": 'head:codex/ NOT "Generated with Claude Code" NOT "noreply@anthropic.com"',
+              "traces": ["cx_branch"]},
+    "copilot": {"name": "Copilot", "maker": "GitHub", "q": "(author:app/copilot-swe-agent OR head:copilot/)",
+                "traces": ["cp_app", "cp_branch"]},
+    "cursor": {"name": "Cursor", "maker": "Anysphere", "q": '(author:app/cursor OR head:cursor/ OR "cursoragent@cursor.com")',
+               "traces": ["cu_app", "cu_branch", "cu_coauthor"]},
+    "devin": {"name": "Devin", "maker": "Cognition", "q": '(author:app/devin-ai-integration OR head:devin/ OR "app.devin.ai/sessions")',
+              "traces": ["dv_app", "dv_branch", "dv_body"]},
 }
+# Any AI-tool marker: the union of every detector above, one count per PR.
+AI_ANY = "(" + " OR ".join(['"Generated with Claude Code"', '"noreply@anthropic.com"', "head:claude/", "head:codex/",
+                            "author:app/copilot-swe-agent", "head:copilot/", "author:app/cursor", "head:cursor/",
+                            '"cursoragent@cursor.com"', "author:app/devin-ai-integration", "head:devin/",
+                            '"app.devin.ai/sessions"']) + ")"
 
 LANGS = ["TypeScript", "Python", "JavaScript", "Go", "Rust", "Java", "C#", "C++", "C",
          "PHP", "Ruby", "Swift", "Kotlin", "Dart", "Shell", "Zig", "Elixir", "HTML"]
@@ -77,8 +92,8 @@ VALIDATION = {
     "copilot": {
         "branch_vs_app": {"2026-03": [314145, 309097], "2026-06": [68255, 65634], "2026-10": [61091, 56950],
                           "2026-11": [38811, 15622]},
-        "note": "Copilot's copilot/ branches and its app agree through October 2026, so its decline is real. "
-                "In November about 23k copilot/ PRs did not come through its app, so November may be undercounted.",
+        "note": "Copilot is now counted by its app OR its copilot/ branches. The two agreed within 7% in the months checked "
+                "through Oct 2026, which rules out a broken query but not a shift to Copilot flows that leave neither trace.",
     },
 }
 
@@ -122,7 +137,8 @@ def search(kind: str, q: str) -> int:
     """total_count for one search; retries on rate limits."""
     endpoint = "search/issues" if kind == "issues" else "search/code"
     for attempt in range(8):
-        p = subprocess.run(["gh", "api", "-X", "GET", endpoint, "-f", f"q={q}", "-f", "per_page=1",
+        extra = ["-f", "advanced_search=true"] if kind == "issues" else []
+        p = subprocess.run(["gh", "api", "-X", "GET", endpoint, "-f", f"q={q}", "-f", "per_page=1", *extra,
                             "--jq", ".total_count"], capture_output=True, text=True)
         if p.returncode == 0 and p.stdout.strip().isdigit():
             return int(p.stdout.strip())
@@ -133,26 +149,35 @@ def search(kind: str, q: str) -> int:
     raise RuntimeError(f"search failed: {q}")
 
 
+def lang_months():
+    """Every other month from LANG_FROM, plus every month of the last quarter (pooled for the headline)."""
+    ms = {mkey(*x) for x in months(LANG_FROM, LAST_MONTH, LANG_STEP)}
+    y, m = LAST_MONTH
+    for k in range(3):
+        mm, yy = m - k, y
+        while mm < 1: mm, yy = mm + 12, yy - 1
+        ms.add(mkey(yy, mm))
+    return sorted(ms)
+
+
 def plan():
     """Every (cache key, kind, query) the build needs."""
     jobs = []
     for y, m in months(FIRST_MONTH, LAST_MONTH):
         r = mrange(y, m)
         jobs.append((f"all|{mkey(y, m)}", "issues", f"is:pr {r}"))
+        jobs.append((f"aiany|{mkey(y, m)}", "issues", f"is:pr {AI_ANY} {r}"))
         for a, spec in AGENTS.items():
-            jobs.append((f"agent|{a}|{mkey(y, m)}", "issues", f"is:pr {spec['q']} {r}"))
-    for y, m in months(LANG_FROM, LAST_MONTH, LANG_STEP):
-        r = mrange(y, m)
+            jobs.append((f"det|{a}|{mkey(y, m)}", "issues", f"is:pr {spec['q']} {r}"))
+    for mk in lang_months():
+        y, m = map(int, mk.split("-")); r = mrange(y, m)
         for lang in LANGS:
-            jobs.append((f"lang|all|{lang}|{mkey(y, m)}", "issues", f'is:pr language:"{lang}" {r}'))
-            jobs.append((f"lang|claude|{lang}|{mkey(y, m)}", "issues",
-                         f'is:pr {AGENTS["claude"]["q"]} language:"{lang}" {r}'))
+            jobs.append((f"lang|all|{lang}|{mk}", "issues", f'is:pr language:"{lang}" {r}'))
+            jobs.append((f"lang|aiany|{lang}|{mk}", "issues", f'is:pr {AI_ANY} language:"{lang}" {r}'))
     y, m = LAST_MONTH
     for a, spec in AGENTS.items():
-        if a == "claude":
-            continue
         for lang in LANGS:
-            jobs.append((f"lang|{a}|{lang}|{mkey(y, m)}", "issues",
+            jobs.append((f"dlang|{a}|{lang}|{mkey(y, m)}", "issues",
                          f'is:pr {spec["q"]} language:"{lang}" {mrange(y, m)}'))
     # Merge-rate queries were dropped 2026-12-16 with the merge section (cached results kept).
     for name, q in CONFIG_FILES.items():
@@ -174,7 +199,7 @@ def collect():
     def one(job):
         key, kind, q = job
         with gate:
-            wait = last[0] + (6.5 if kind == "code" else 2.1) - time.time()
+            wait = last[0] + (6.5 if kind == "code" else 4.5) - time.time()  # OR queries trip the secondary limit at 2s
             if wait > 0:
                 time.sleep(wait)
             last[0] = time.time()
@@ -196,28 +221,30 @@ def collect():
 def build():
     c = load_cache()
     ms = [mkey(*x) for x in months(FIRST_MONTH, LAST_MONTH)]
-    lms = [mkey(*x) for x in months(LANG_FROM, LAST_MONTH, LANG_STEP)]
+    lms = lang_months()
     last = mkey(*LAST_MONTH)
-    mm = mkey(*MERGE_MONTH)
+    traces = json.loads((ROOT / "data" / "traces" / "precision.json").read_text()) if (ROOT / "data" / "traces" / "precision.json").exists() else {}
+    tcounts = json.loads((ROOT / "data" / "traces" / "counts.json").read_text()) if (ROOT / "data" / "traces" / "counts.json").exists() else {}
     out = {
         "collected": c.get("_collected"),
         "months": ms,
         "lang_months": lms,
-        "agents": {a: {**{k: v for k, v in s.items() if k != "q"}, "query": s["q"], "break": BREAKS.get(a)}
+        "agents": {a: {"name": s["name"], "maker": s["maker"], "query": s["q"], "traces": s["traces"], "break": BREAKS.get(a)}
                    for a, s in AGENTS.items()},
+        "ai_any_query": AI_ANY,
         "langs": LANGS,
         "all_prs": [c.get(f"all|{m}") for m in ms],
-        "agent_prs": {a: [c.get(f"agent|{a}|{m}") for m in ms] for a in AGENTS},
+        "ai_any": [c.get(f"aiany|{m}") for m in ms],
+        "agent_prs": {a: [c.get(f"det|{a}|{m}") for m in ms] for a in AGENTS},
         "lang_all": {l: [c.get(f"lang|all|{l}|{m}") for m in lms] for l in LANGS},
-        "lang_claude": {l: [c.get(f"lang|claude|{l}|{m}") for m in lms] for l in LANGS},
-        "lang_by_agent_last": {a: {l: c.get(f"lang|{a}|{l}|{last}") for l in LANGS} for a in AGENTS},
+        "lang_ai": {l: [c.get(f"lang|aiany|{l}|{m}") for m in lms] for l in LANGS},
+        "lang_by_agent_last": {a: {l: c.get(f"dlang|{a}|{l}|{last}") for l in LANGS} for a in AGENTS},
         "config_files": {n: c.get(f"config|{n}") for n in CONFIG_FILES},
         "validation": VALIDATION,
+        "traces": {k: {**v, "count": tcounts.get(k)} for k, v in traces.items()},
+        "traces_month": "2026-11",
         "config_queries": CONFIG_FILES,
     }
-    for a in AGENTS:
-        out["lang_by_agent_last"][a] = out["lang_by_agent_last"][a] if a != "claude" else \
-            {l: c.get(f"lang|claude|{l}|{last}") for l in LANGS}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1))
     missing = sum(1 for k, _, _ in plan() if k not in c)

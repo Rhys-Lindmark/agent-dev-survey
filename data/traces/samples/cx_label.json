@@ -1,0 +1,611 @@
+[
+ {
+  "url": "https://github.com/banco-alimentar/alimentestaideia.pt/pull/929",
+  "repo": "banco-alimentar/alimentestaideia.pt",
+  "user": "tiagonmas",
+  "app": null,
+  "head": "codex/fix-mbway-phone-number",
+  "title": "Validate MB WAY phone numbers",
+  "body": "requires a documentation update\n\n## How Has This Been Tested?\n\nNot run.\n\n## Checklist:\n\n- [x] My code follows the style guidelines of this project\n- [x] I have performed a self-review of my own code\n- [x] I have commented my code, particularly in hard-to-understand areas\n- [x] I have made corresponding changes to the documentation\n- [ ] My changes generate no new warnings\n- [ ] I have added tests that prove my fix is effective or that my feature works\n- [ ] New and existing unit tests pass locally with my changes\n- [x] Any dependent changes have been merged and published in downstream modules\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Tiago Andrade e Silva <tiagonmas@hotmail.com>",
+   "tiagonmas"
+  ],
+  "trailers": [
+   "Co-authored-by: codex (0.163.0)"
+  ],
+  "msgs": [
+   "fix(payment): validate MB WAY phone numbers",
+   "fix(payment): satisfy StyleCop member ordering"
+  ],
+  "additions": 71,
+  "deletions": 12
+ },
+ {
+  "url": "https://github.com/terry90918/terry90918.github.io/pull/216",
+  "repo": "terry90918/terry90918.github.io",
+  "user": "terry90918",
+  "app": null,
+  "head": "content/openai-gpt62-chat-2026-11-24",
+  "title": "content: \u88dc\u5145 GPT-6.2 Chat \u5206\u9801\u958b\u653e\u7bc4\u570d",
+  "body": "** two-way\n\n\u53ef\u55ae\u7368\u56de\u9000\u6587\u5b57\u88dc\u5145\u3002\n\n**Blast Radius:** content\n\n\u50c5\u65e2\u6709\u55ae\u7bc7\u6587\u7ae0\u6b63\u6587\uff0c\u4e0d\u4fee\u6539\u64ad\u653e\u5668\u6216\u5171\u7528\u8a2d\u5b9a\u3002\n\n\n## Reviews\n\nCodex completed the original full review on 9f6d364 without findings. CodeRabbit automatically reported its free OSS review limit (next review in 53 minutes); it did not review this PR and is not marked Pass. Apply only that provider-confirmed limit exception under current JT policy; no retry or replacement requested. Original article sources, canonical metadata, OpenAI classification, and unchanged media references were author-audited; local rendered supplement and media scope note read back successfully.\n",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Terry Chen <zxtw17985321@gmail.com>",
+   "terry90918"
+  ],
+  "trailers": [],
+  "msgs": [
+   "content: clarify November 23 GPT-6.2 Chat rollout"
+  ],
+  "additions": 13,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/hackerai-tech/hackerai/pull/2482",
+  "repo": "hackerai-tech/hackerai",
+  "user": "ross0x01",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/daily-production-error-triage-2026-11-24-agent-closed-session",
+  "title": "Return a conflict for closed Agent approval sessions",
+  "body": ") \u00b7 [Pinned Trigger guard](https://github.com/triggerdotdev/trigger.dev/blob/v4.7.7/apps/webapp/app/routes/api.v1.sessions.ts)\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Agent start requests now return a `409` response when the approval session is closed, on both Agent endpoints.\n  * Other errors\u2014including matching errors that occur while triggering a task\u2014continue to follow their existing response behavior.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "HackerAI Server <144740362+ross0x01@users.noreply.github.com>",
+   "ross0x01"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Return a conflict for closed Agent approval sessions"
+  ],
+  "additions": 279,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/terry90918/terry90918.github.io/pull/215",
+  "repo": "terry90918/terry90918.github.io",
+  "user": "terry90918",
+  "app": null,
+  "head": "content/aisecret-nov19-20-media",
+  "title": "content: \u88dc\u9f4a 11/19 \u8207 11/20 AI \u65e5\u5831\u5f71\u97f3",
+  "body": "\u5728\u5169\u7bc7\u5df2\u767c\u5e03\u65e5\u5831\u52a0\u5165\u65e2\u6709 NotebookLM Podcast \u8207\u89e3\u8aaa\u5f71\u7247\u3002\u6b63\u6587\u8207\u5f15\u7528\u7dad\u6301\u4e0d\u8b8a\u3002\u5169\u652f\u5f71\u7247\u8207\u5c01\u9762\u5df2\u9a57\u8b49\u516c\u958b\u96dc\u6e4a\u3001MIME\u3001CORS \u8207 Range\u3002",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Terry Chen <zxtw17985321@gmail.com>",
+   "terry90918"
+  ],
+  "trailers": [],
+  "msgs": [
+   "content: add November 19 and 20 AI Daily media"
+  ],
+  "additions": 96,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/terry90918/terry90918.github.io/pull/214",
+  "repo": "terry90918/terry90918.github.io",
+  "user": "terry90918",
+  "app": null,
+  "head": "content/openai-space-2026-11-23",
+  "title": "content: \u767c\u5e03 ChatGPT Space Plus \u6307\u5357\u8207\u914d\u5c0d\u5f71\u97f3",
+  "body": "related daily media publication and the separately reviewed GPT-6.2 amendment. Manifest append conflict resolved by retaining every current-main asset entry byte-for-byte at the JSON-value level, then adding the unchanged Space entry. No manuscript or media bytes changed. Final target range: 4paths132changedLines15323patchBytes. Current-head normal hook full lint/typecheck125unit19integration PASS; current-head build and CI are tracked separately. Original reviewer head remains c684a58; base integration and restoration correction are author-verified deltas, not a claimed repeat reviewer pass.\n",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Terry Chen <zxtw17985321@gmail.com>",
+   "terry90918"
+  ],
+  "trailers": [],
+  "msgs": [
+   "content: draft ChatGPT Space Plus collaboration guide",
+   "Merge remote-tracking branch 'origin/main' into content/openai-space-2026-11-23",
+   "content: publish ChatGPT Space Plus guide with paired media",
+   "docs: record private recovery location for Space original video",
+   "Merge remote-tracking branch 'origin/main' into content/openai-space-2026-11-23"
+  ],
+  "additions": 131,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/sakaiproject/sakai/pull/15458",
+  "repo": "sakaiproject/sakai",
+  "user": "ottenhoff",
+  "app": null,
+  "head": "codex-SAK-53158-samigo-upload-limit",
+  "title": "SAK-53158 Samigo honor the displayed file upload limit",
+  "body": " is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - File-upload questions now apply the configured maximum file size consistently, preventing uploads that exceed the limit.\n  - Files at the 20 MiB limit can be uploaded successfully, and the uploaded file appears as a link.\n  - Multipart requests allow additional overhead, reducing the chance that files within the configured size limit are rejected because of other request data.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Sam Ottenhoff <ottenhoff@longsight.com>",
+   "ottenhoff"
+  ],
+  "trailers": [],
+  "msgs": [
+   "SAK-53158 Samigo honor the displayed file upload limit",
+   "SAK-53158 Samigo allow multipart room for JSF view state",
+   "SAK-53158 Kernel report the upload limit exceeded"
+  ],
+  "additions": 63,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/Drlinglong/Remis/pull/242",
+  "repo": "Drlinglong/Remis",
+  "user": "Drlinglong",
+  "app": null,
+  "head": "codex/main-shell-archive-integration-20261124",
+  "title": "fix(release): integrate Victoria 3 shell updates and archive isolation",
+  "body": "chive snapshots and validate the binding in preview and execution. Keep legacy unverified snapshots readable and preserve them while a new verified baseline is established.\n\n## Verification\n\n- Focused backend suite including Agent API, archive, shell retry and configuration: 142 passed, 5 skipped.\n- Python architecture guard, compileall and Git diff checks passed.\n- Offline fixtures cover same-day reruns, failed translation and archive writes, partial-file retry, invalid metadata, and SQLite rollback isolation.\n- Desktop and website dependency manifests and lockfiles are identical to main.\r\n\r\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Drlinglong",
+   "Drlinglong <80300206+Drlinglong@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore(recovery): preserve release checkout development changes",
+   "fix(incremental): preserve shell packages and write mod metadata",
+   "fix(archive): isolate shared SQLite operations",
+   "merge(release): integrate shell packaging and archive isolation",
+   "fix(release): validate shell capability and preserve partial results"
+  ],
+  "additions": 716,
+  "deletions": 116
+ },
+ {
+  "url": "https://github.com/uncscode/particula/pull/1726",
+  "repo": "uncscode/particula",
+  "user": "Gorkowski",
+  "app": null,
+  "head": "codex/docs-2026-11-24",
+  "title": "Explain the first CPU simulation from setup to growth and restart",
+  "body": "ulation using excerpts from the runnable tutorial.\n- Display the Particula-style growth figure in the guide. The script saves analysis and restart files with base dependencies and writes the graph when Matplotlib is available.\n\n## Validation\n\nRan the tutorial with the 0.3.5 and 0.3.6 PyPI wheels, both with plotting available and with the Matplotlib import blocked. Verified the restart snippet in a separate Python process, refreshed the CPU example and passed changed-example validation. The full website build passed. Checked the walkthrough, graph and script download through the local preview.\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Gorkowski",
+   "Kyle Gorkowski <Gorkowski@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "docs: connect CPU tutorial setup to a verified release and restart",
+   "docs: support optional growth plots across tutorial releases",
+   "docs: narrate the first CPU simulation from state to figure",
+   "docs: explain the configuration lookup in the CPU walkthrough",
+   "test: execute standalone CPU guide snippets by section"
+  ],
+  "additions": 242,
+  "deletions": 102
+ },
+ {
+  "url": "https://github.com/krotname/NppMarkdownTableEditor/pull/62",
+  "repo": "krotname/NppMarkdownTableEditor",
+  "user": "krotname",
+  "app": "chatgpt-codex-connector",
+  "head": "deps/resolve-dependabot-20261124",
+  "title": "Update CI Actions and restore PowerShell 5.1 ZIP extraction",
+  "body": "Combines Action pin updates from #55\u2013#59, keeping CodeQL init/analyze at the same version. Fixes compatibility-smoke archive extraction by using the two-argument ZipFile.ExtractToDirectory overload supported by Windows PowerShell 5.1 and PowerShell 7; the destination is already reset and path/reparse guards remain. Script parsing and a ZIP extraction fixture passed on Windows PowerShell 5.1, and the compatibility-smoke CI passed. Full Windows build/test matrix, CodeQL and existing runner/cache constraints are unchanged.",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Andrei Ovcharenko <a@krot.name>",
+   "krotname"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Update reviewed dependency and CI action versions",
+   "Use compatible ZIP extraction in Notepad++ smoke tests"
+  ],
+  "additions": 15,
+  "deletions": 13
+ },
+ {
+  "url": "https://github.com/krotname/VsCodeMarkdownTableEditor/pull/54",
+  "repo": "krotname/VsCodeMarkdownTableEditor",
+  "user": "krotname",
+  "app": "chatgpt-codex-connector",
+  "head": "deps/resolve-dependabot-20261124",
+  "title": "Update editor tooling and Actions with patched transitive glob dependencies",
+  "body": "al White/ARC fallback. Hosted jobs are isolated from shared ARC mounts; ARC cache checks and conditional package-cache settings are preserved.\n\nThis addresses verified infrastructure failures: a Windows admission block, repeated Linux runner shutdown before tests, and a VSIX install step that hit the unchanged 20-minute timeout with tar processes still active. The final selector-only delta preserves every step, all job dependencies, timeouts and unit/coverage/audit/Linux+Windows E2E/real VSIX-install checks. YAML structural comparisons and git diff --check pass; full final-head CI is required.",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Andrei Ovcharenko <a@krot.name>",
+   "Andrei.Ovcharenko <a@krot.name>",
+   "krotname"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Update reviewed dependency and CI action versions",
+   "Pin patched glob and minimatch transitive tooling dependencies",
+   "ci: allow the Windows E2E runner selector",
+   "ci: allow isolated VSIX packaging runner",
+   "ci: update CodeQL actions to 4.39.5"
+  ],
+  "additions": 137,
+  "deletions": 714
+ },
+ {
+  "url": "https://github.com/krotname/IdeaMarkdownTableEditor/pull/79",
+  "repo": "krotname/IdeaMarkdownTableEditor",
+  "user": "krotname",
+  "app": "chatgpt-codex-connector",
+  "head": "deps/resolve-dependabot-20261124",
+  "title": "\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c Gradle 9.8.2, IntelliJ Platform 2.20 \u0438 Actions",
+  "body": "\u041e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u044b Gradle wrapper \u0434\u043e 9.8.2, \u043f\u043b\u0430\u0433\u0438\u043d IntelliJ Platform \u0434\u043e 2.20 \u0438 Actions \u0438\u0437 #77 \u0438 #78. Wrapper JAR \u0432\u0437\u044f\u0442 \u0438\u0437 \u0438\u0441\u0445\u043e\u0434\u043d\u043e\u0433\u043e \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f Dependabot.\n\n\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 IDEA-\u043f\u043b\u0430\u0433\u0438\u043d\u0430 \u043d\u0430 Windows, CodeQL, dependency review \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 workflow \u0434\u043e\u043b\u0436\u043d\u044b \u043f\u0440\u043e\u0439\u0442\u0438 \u043f\u0435\u0440\u0435\u0434 \u0441\u043b\u0438\u044f\u043d\u0438\u0435\u043c.\n\nJAVA_TOOL_OPTIONS \u0442\u0435\u043f\u0435\u0440\u044c \u043f\u0435\u0440\u0435\u0434\u0430\u0451\u0442 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0434\u043e\u043c\u0430\u0448\u043d\u0435\u0433\u043e Java-\u043f\u0440\u043e\u043a\u0441\u0438 \u0442\u043e\u043b\u044c\u043a\u043e self-hosted Windows. \u0421\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u044b\u0439 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0439 \u043e\u0431\u043b\u0430\u0447\u043d\u044b\u0439 runner \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u043e\u0433\u043e \u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u044f \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u043f\u0440\u044f\u043c\u043e\u0435 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435; \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u0448\u0430\u0433\u0438, \u043a\u044d\u0448, timeout \u0438 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b. YAML \u0438 git diff --check \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u044b; CI \u0434\u043e\u043b\u0436\u0435\u043d \u043f\u0440\u043e\u0439\u0442\u0438 \u043d\u0430 \u043e\u043a\u043e\u043d\u0447\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u043c head.",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Andrei Ovcharenko <a@krot.name>",
+   "Andrei.Ovcharenko <a@krot.name>",
+   "krotname"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Update reviewed dependency and CI action versions",
+   "ci: scope the LAN Java proxy to self-hosted Windows"
+  ],
+  "additions": 35,
+  "deletions": 35
+ },
+ {
+  "url": "https://github.com/artichoke/roe/pull/267",
+  "repo": "artichoke/roe",
+  "user": "lopopolo",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/runner-image-windows-2025",
+  "title": "ci: migrate Windows runner to VS 2027",
+  "body": "ages/blob/main/README.md) lists `windows-2025` as a Windows Server 2025 label.\n- [GitHub-hosted runner docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) confirm the supported runner labels.\n\n## Validation\n\n- `git diff --check`: passed.\n- `mise run fmt:check:text`: could not complete because DNS/network access prevented downloading locked Prettier 3.9.10.\n- `actionlint`: not installed.\n- Latest Roe trunk CI and Audit runs (November 24) passed. PR CI will validate the updated Windows label.\n\nNo auto-merge enabled; the ruleset context needs maintainer action first.",
+  "labels": [
+   "A-build",
+   "C-automation",
+   "codex"
+  ],
+  "authors": [
+   "Ryan Lopopolo <rjl@hyperbo.la>",
+   "lopopolo"
+  ],
+  "trailers": [],
+  "msgs": [
+   "ci: migrate Windows runner to VS 2027"
+  ],
+  "additions": 2,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/Guillaume-Docquier/text-based-browser-game-1/pull/743",
+  "repo": "Guillaume-Docquier/text-based-browser-game-1",
+  "user": "Guillaume-Docquier",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/451-stream-turn-state",
+  "title": "gameplay: Stream turn state with server-sent events",
+  "body": "d verified that Chromium negotiated `h2` for turn state.\n- ADR-005's same-origin proxy let the SSE route use the existing Express and Clerk middleware. The test client needed an EventSource implementation because it runs in Node.\n- ADR-033's output validation still needs a wrapper that validates each yielded snapshot. The guidance could document this pattern for subscription procedures.\n- Meanwhile, `main` switched consumers to direct imports of shared domain types. GitHub withheld workflows until the conflicts were resolved. Type checks and the real browser scenarios verified the resolution.\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Guillaume Docquier <guillaumedocquier@hotmail.com>",
+   "Guillaume-Docquier"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Stream gameplay turn state over WebSocket",
+   "Simplify turn stream and refresh guards",
+   "Separate snapshot registration from delivery",
+   "Address turn stream review and cover listener recovery",
+   "Stream gameplay turn state with SSE over HTTP/2"
+  ],
+  "additions": 1885,
+  "deletions": 401
+ },
+ {
+  "url": "https://github.com/Guillaume-Docquier/text-based-browser-game-1/pull/742",
+  "repo": "Guillaume-Docquier/text-based-browser-game-1",
+  "user": "Guillaume-Docquier",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/738-oxlint-workspace-boundaries",
+  "title": "lint: enforce workspace project boundaries",
+  "body": "Agent: Codex gpt-6.2-sol high\n\n## Issue\n\n- fixes https://github.com/Guillaume-Docquier/text-based-browser-game-1/issues/738\n\n## Description\n\nEnforce workspace dependencies with `eslint-plugin-boundaries`. Both apps can use shared code. Frontend code can import named backend contracts with `import type` from `@api-types`.\n\nApply the workspace policies alongside the shared package's existing module policies. The lint regressions cover both scopes, and the architecture guide links to the workspace policies.\n\n## Screenshots\n\nN/A\n\n## Deployment\n\nN/A",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Guillaume Docquier <guillaumedocquier@hotmail.com>",
+   "Guillaume-Docquier"
+  ],
+  "trailers": [],
+  "msgs": [
+   "lint: enforce workspace project boundaries",
+   "lint: simplify workspace import checks",
+   "lint: use Boundaries for workspace dependencies",
+   "docs"
+  ],
+  "additions": 335,
+  "deletions": 28
+ },
+ {
+  "url": "https://github.com/Plasius-LTD/asset-sources/pull/28",
+  "repo": "Plasius-LTD/asset-sources",
+  "user": "zephod111r",
+  "app": null,
+  "head": "fix/recover-connector-validation-27",
+  "title": "fix: validate provider connector responses and checkpoints",
+  "body": "lt limits, validate acquisition/checkpoint identity and revision, and bind staging metadata to acquired content. Public signatures and disabled provider defaults remain unchanged.\n\nTen regression tests failed on current main before the fix. Validation passes on Node 24: tests and coverage (91.86% lines, 84.45% branches, both changed source files in LCOV), typecheck, lint, build, npm audit, privacy and package checks. README, changelog, ADR, design and TDR updated.\n\nRefs #27; parent Story Plasius-LTD/plasius-ltd-site#2013 and Feature #2012. Task stays open until main CI and approved CD succeed.",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Phillip Hounslow <development@plasius.co.uk>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix: validate provider connector responses and checkpoints"
+  ],
+  "additions": 414,
+  "deletions": 35
+ },
+ {
+  "url": "https://github.com/Guillaume-Docquier/text-based-browser-game-1/pull/741",
+  "repo": "Guillaume-Docquier/text-based-browser-game-1",
+  "user": "Guillaume-Docquier",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/739-shared-domain-type-imports",
+  "title": "api-types: import shared domain types directly and enforce import/export rules via oxlint",
+  "body": "d consumers to import those types from the shared modules that define them.\n- Enforce the project's import and export conventions in Oxlint. Reject barrel files, re-exports, namespace imports, default exports, and aliases on named imports.\n- Allow default exports for tooling configs, Railway, lint plugins, and Storybook. Keep specific exceptions for the tRPC router type, Drizzle schema, Storybook story namespaces, Base UI primitives, Playwright fixtures, and the promise timer.\n- Cover the lint rules across the root, backend, frontend, and shared scopes.\n\n## Screenshots\n\nN/A\n\n## Deployment\n\nN/A",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Guillaume Docquier <guillaumedocquier@hotmail.com>",
+   "Guillaume-Docquier"
+  ],
+  "trailers": [],
+  "msgs": [
+   "api-types: import shared domain types directly",
+   "docs: limit API type guidance to package boundaries",
+   "unnecessary diff",
+   "lint: prohibit barrel files and re-exports",
+   "lint: disallow namespace imports"
+  ],
+  "additions": 638,
+  "deletions": 358
+ },
+ {
+  "url": "https://github.com/Plasius-LTD/storage/pull/101",
+  "repo": "Plasius-LTD/storage",
+  "user": "zephod111r",
+  "app": null,
+  "head": "fix/recover-immutable-tag-reuse-100",
+  "title": "fix: avoid reusing immutable release tags from older commits",
+  "body": "current commit; otherwise normal version selection advances it.\n\nAdds shell-level regression cases for lightweight, annotated, absent and non-commit tags, completed releases and explicit no-bump requests. README, changelog and the publishing ADR document the rule.\n\nValidation: reproduced two failures before the fix; 26 focused tests pass; 321 Vitest tests and 39 privacy tests pass with coverage; lint, typecheck and pack:check pass on Node 24.\n\nRefs #100 (keep open until required main CI/CD verification). Parent Story Plasius-LTD/plasius-ltd-site#1626, Feature Plasius-LTD/plasius-ltd-site#1597.",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Phillip Hounslow <development@plasius.co.uk>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix: avoid reusing immutable release tags from older commits"
+  ],
+  "additions": 81,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/DJNxDx/alberta-music-watch/pull/78",
+  "repo": "DJNxDx/alberta-music-watch",
+  "user": "DJNxDx",
+  "app": "chatgpt-codex-connector",
+  "head": "nightly-audit-2026-11-24",
+  "title": "November 24 audit: document Edmonton studio workshop support",
+  "body": "ber 28 AFA opportunity listing](https://affta.ab.ca/news/studio-lab-lgnds-production-and-recording-workshop-music-creators) describe free access by advance registration with limited space. Delivery, participation, compensation, funding terms and outcomes remain unverified.\n\n## Checks\n\n- `bash scripts/validate-site-data.sh` passed with 110 sources and zero missing references.\n- `git diff --check` and the stale-count and email-intake scans passed.\n- Ran the combined JavaScript dataset and confirmed 84 briefs, version 1.6.66, the new source IDs and the November 24 metadata and HTML fallback date.",
+  "labels": [
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "DJNxDx",
+   "DJNxDx <196552257+DJNxDx@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Document Edmonton studio workshop support credits"
+  ],
+  "additions": 31,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/artichoke/focaccia/pull/317",
+  "repo": "artichoke/focaccia",
+  "user": "lopopolo",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/runner-image-windows-2025",
+  "title": "Move Windows CI to the maintained Windows 2025 image",
+  "body": "ages announcement says deprecation of `windows-2025-vs2026` began December 1, 2026 and recommends `windows-2025` for the Visual Studio 2027 image. It does not specify a retirement date. The Ubuntu and macOS labels remain supported.\n\n## Validation\n\n- Pull request CI passed on the replacement runner, including `Build (windows-latest)`.\n- `git diff --check` passed.\n- `mise run fmt:check:text` could not fetch Prettier 3.9.10 because npm registry DNS resolution failed.\n- `actionlint` is not installed.\n- The active ruleset still requires `Build (windows-latest)`; the workflow preserves that context.",
+  "labels": [
+   "A-build",
+   "C-automation",
+   "codex",
+   "codex-automation"
+  ],
+  "authors": [
+   "Ryan Lopopolo <rjl@hyperbo.la>",
+   "lopopolo"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Update Windows runner image"
+  ],
+  "additions": 1,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/Taan9448/Four/pull/2352",
+  "repo": "Taan9448/Four",
+  "user": "Taan9448",
+  "app": "chatgpt-codex-connector",
+  "head": "art/2302-veilak_walk",
+  "title": "art(veilak_walk, vein_golem_walk, wedge_walk, wolf_walk, wudang_warden_walk): \ud2c8 \uc5d0\uc14b",
+  "body": "\uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 4%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 24\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 24\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 24\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 24\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n\n### `wedge_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 6%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n```\n\n### `wolf_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 25%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n```\n\n### `wudang_warden_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 5%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 21\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Sell me <pon96056@gmail.com>",
+   "pon96056-cell"
+  ],
+  "trailers": [],
+  "msgs": [
+   "art(veilak_walk): add Teum asset batch"
+  ],
+  "additions": 265,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Taan9448/Four/pull/2351",
+  "repo": "Taan9448/Four",
+  "user": "Taan9448",
+  "app": "chatgpt-codex-connector",
+  "head": "art/2302-stair_archer_walk",
+  "title": "art(stair_archer_walk, stair_elder_walk, swamp_toad_walk, tomb_warrior_walk, vargas_walk): \ud2c8 \uc5d0\uc14b",
+  "body": "\ud574(\uaca9\uc790 \uc810\uc218 14%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 25\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 21\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n\n### `tomb_warrior_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 10%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 31\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 29\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 30\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 30\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n\n### `vargas_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 3%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 24\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 23\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 23\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Sell me <pon96056@gmail.com>",
+   "pon96056-cell"
+  ],
+  "trailers": [],
+  "msgs": [
+   "art(stair_archer_walk): add Teum asset batch"
+  ],
+  "additions": 265,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Taan9448/Four/pull/2350",
+  "repo": "Taan9448/Four",
+  "user": "Taan9448",
+  "app": "chatgpt-codex-connector",
+  "head": "art/2302-sa_mugyeol_walk",
+  "title": "art(sa_mugyeol_walk, shadow_assassin_walk, shadow_bridge_walk, shadow_fragment_walk, sleeping_sentry_walk): \ud2c8 \uc5d0\uc14b",
+  "body": "5%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n```\n\n### `shadow_bridge_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 5%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 21\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 23\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n\n### `shadow_fragment_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 25%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n```\n\n### `sleeping_sentry_walk`\n```text\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 13%) \uba85\uc138 \ubc30\uc728 4.0px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 23\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 21\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 3: 22\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 4: 20\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Sell me <pon96056@gmail.com>",
+   "pon96056-cell"
+  ],
+  "trailers": [],
+  "msgs": [
+   "art(sa_mugyeol_walk): add Teum asset batch"
+  ],
+  "additions": 266,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Taan9448/Four/pull/2349",
+  "repo": "Taan9448/Four",
+  "user": "Taan9448",
+  "app": "chatgpt-codex-connector",
+  "head": "art/2348-kyle_teum_ref",
+  "title": "art(kyle_teum_ref): \ud2c8 \uce74\uc77c \ubd89\uc740 \uac80\u00b7\uc67c\ud314 \ub208\uaf43 \ubc29\ud328 \uae30\uc900 \uc2dc\ud2b8",
+  "body": "e6adffd9c8be4fc2510d8f91/assets/sprites/kyle_teum_ref/_contact.png)\n![kyle_teum_ref \ubbf8\ub9ac\ubcf4\uae30](https://raw.githubusercontent.com/Taan9448/Four/2954592124a1b127e6adffd9c8be4fc2510d8f91/assets/sprites/kyle_teum_ref/_preview.gif)\n\n## \ubc1c\uacac\ud55c \ubb38\uc81c\n\n### `kyle_teum_ref`\n```text\n- \uacbd\uace0: \uc2dc\ud2b8 \ud06c\uae30 1254\u00d71254(\uaddc\uc815 1024\u00d71024) \u2014 \ub9ac\uc0ac\uc774\uc988 \uc5c6\uc774 \ube14\ub85d \ud06c\uae30\ub97c \uac10\uc9c0\ud574 \ucc98\ub9ac\n- \uacbd\uace0: \uace0\ub978 \ube14\ub85d \uaca9\uc790\ub97c \ucc3e\uc9c0 \ubabb\ud574(\uaca9\uc790 \uc810\uc218 19%) \uba85\uc138 \ubc30\uc728 4.9px\ub85c \ub9de\ucdb0 \uc798\ub790\ub2e4 \u2014 \ucf58\ud0dd\ud2b8 \uc2dc\ud2b8\ub85c \ub208 \ud655\uc778 \ud544\uc694\n- \uacbd\uace0: \ud504\ub808\uc784 1: 26\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n- \uacbd\uace0: \ud504\ub808\uc784 2: 25\uc0c9(\uad8c\uc7a5 16\uc0c9 \uc774\ud558)\n```\n\n## \ud6c4\uc18d \uc791\uc5c5\n`kyle_teum_idle`\u00b7`kyle_teum_walk`\u00b7`kyle_teum_death`\ub294 \uc774 \uae30\uc900 \uc2dc\ud2b8\uac00 main\uc5d0 \uba38\uc9c0\ub41c \ub4a4 \uc0c8 \uae30\uc900 \uc2dc\ud2b8\ub97c \ucca8\ubd80\ud574 \uac01\uac01 \ubcc4\ub3c4 PR\ub85c \uc9c4\ud589\ud569\ub2c8\ub2e4. \uae30\uc874 kyle/kyle_red \ud30c\uc77c\uc740 \ubcc0\uacbd\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4.\n",
+  "labels": [
+   "codex"
+  ],
+  "authors": [
+   "Sell me <pon96056@gmail.com>",
+   "pon96056-cell"
+  ],
+  "trailers": [],
+  "msgs": [
+   "art(kyle_teum_ref): add Teum asset batch"
+  ],
+  "additions": 51,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/usestring/gate-inbox/pull/764",
+  "repo": "usestring/gate-inbox",
+  "user": "EllAchE",
+  "app": null,
+  "head": "feat/objective-aware-session-status",
+  "title": "Report progress against the session objective",
+  "body": "ved session objective so the board keeps sessions with pending work visible when a turn ends.\n\nRelated changes share the generated MCP fixtures with #733, #734 and #737. #734 changes when to report status and #737 shortens tool text. Both touch internal/mcpserver/mcpserver.go, and #734 also touches internal/mcpreg/claudesteering.go and the generated launch fixture. #733 changes the read_session and list_sessions replies.\n\n## Verification\n\nPassed the MCP registry, MCP server and compatible fixture tests on macOS. The launch plan and generated launch file tests require the Linux sandbox fixture.",
+  "labels": [
+   "codex",
+   "merge:independent"
+  ],
+  "authors": [
+   "EllAchE",
+   "EllAchE <26192612+EllAchE@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Report progress against the session objective"
+  ],
+  "additions": 11,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/cuadrao-ai/argus/pull/2444",
+  "repo": "cuadrao-ai/argus",
+  "user": "lagarcess",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/registros-r6-status-cell",
+  "title": "feat(web): one status cell says what a record still needs (#2413)",
+  "body": "se. No overlap stop was required.\n\nPublished head: `f616961aaf7b39d2dd4645e5ba679aae1a66a66e`. The connected repository tools published the exact tested tree `a91e498cfd2f6e4ca1254f65b9c63cb3d1e3cf9a`; only commit metadata differs from local tested head `c73ef582462ce508b9f35a969f06038049e4621e`. The published merge retains the owner's previous head and integration base as parents. The branch update checked the expected previous head and did not force-push.\n\nThe existing PR remains ready for review. No merge or deployment. Any required landing-next or size-approved label remains for the lead.\n",
+  "labels": [
+   "codex",
+   "product:business",
+   "landing-next",
+   "type:feature",
+   "area:web",
+   "owner:codex"
+  ],
+  "authors": [
+   "Lucas Garces <56943455+lagarcess@users.noreply.github.com>",
+   "lagarcess",
+   "lagarcess <garceslg3@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(web): one status cell says what a record still needs (#2413)",
+   "Merge remote-tracking branch 'origin/codex/private-alpha-next' into codex/registros-r6-status-cell",
+   "fix(web): one missing reason keeps its tooltip, since the chip clips it (#2413)",
+   "fix(web): count record gaps and keep status focus on row controls (#2413)"
+  ],
+  "additions": 187,
+  "deletions": 90
+ }
+]

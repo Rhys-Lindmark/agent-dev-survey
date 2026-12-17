@@ -9,6 +9,16 @@
 <style>/*STYLE*/</style>
 </head>
 <body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <span class="hero-tab">Models say &middot; Data shows</span>
+      <h1 class="hero-title"><span class="hb hb-w">Agent Developer</span><span class="hb hb-c">Survey</span><span class="hb hb-w">2027</span></h1>
+      <p class="hero-cap" id="hero-cap">What AI coding models say about how they work, and what their pull requests on GitHub actually show.</p>
+    </div>
+    <svg class="hero-art" id="hero-art" viewBox="0 0 520 420" role="img" aria-label="Isometric bars: pull requests with an AI-tool marker per month"></svg>
+  </div>
+</header>
 <div class="layout">
   <nav class="toc" aria-label="Sections">
     <a href="#top" class="toc-title">Agent Developer Survey 2027</a>
@@ -16,7 +26,6 @@
   </nav>
   <main id="top">
     <header>
-      <h1>Agent Developer Survey 2027</h1>
       <p id="lede" class="lede">Loading…</p>
       <p class="note src"><a href="https://github.com/Rhys-Lindmark/agent-dev-survey">Source</a> · <a href="https://github.com/Rhys-Lindmark/agent-dev-survey/tree/main/data/answers">Data</a></p>
     </header>
@@ -26,13 +35,32 @@
       <ul id="key-list" class="key-list"></ul>
     </section>
 
+    <div class="part part-say">
+      <span class="part-tag">Asked</span>
+      <p class="part-h">What models say</p>
+      <p class="sub">The models’ own answers, about themselves and about made-up scenarios. These are stated choices, not measurements. The page sets three kinds of evidence side by side wherever they exist: <b>Asked</b> (what models say), <b>In PRs</b> (what AI-marked pull requests on GitHub show) and <b>Tested</b> (what happens when we run code they write). Where they disagree, that is the finding.</p>
+    </div>
+    <div id="survey-body"></div>
+
+    <div class="part part-show">
+      <span class="part-tag">In PRs</span> <span class="part-tag exh">Exhaust</span>
+      <p class="part-h">Exhaust: what the data shows</p>
+      <p class="sub">Trails AI coding leaves in the world: pull requests on GitHub, agent instruction files, SDK downloads, and reported business adoption and revenue. Each panel names its source and its limits.</p>
+    </div>
     <section id="github">
-      <h2>What agents ship</h2>
-      <p class="sub">Pull requests on GitHub that carry a coding agent's fingerprint. These are real counts, not survey answers.</p>
+      <h2>AI traces on GitHub</h2>
       <div id="github-body"></div>
     </section>
+    <section id="exhaust">
+      <h2>More exhaust</h2>
+      <div id="exhaust-body"></div>
+    </section>
 
-    <div id="survey-body"></div>
+    <section id="appendix">
+      <h2>Appendix: every scenario</h2>
+      <p class="sub">The per-scenario questions behind the summaries above. Each row shows the top picks; open it for the full question and every model’s answer.</p>
+      <div id="appendix-body"></div>
+    </section>
 
     <section id="method">
       <h2>Methodology</h2>

@@ -1,0 +1,574 @@
+[
+ {
+  "url": "https://github.com/DEXXUSSOFTWARE/dexxussoftware.github.io/pull/6",
+  "repo": "DEXXUSSOFTWARE/dexxussoftware.github.io",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076808-hero-planer",
+  "title": "Sicherheitsplaner: Hero mit Werbetext und Screenshot eines fertigen Plans",
+  "body": "1d1843778b41078c86fcab43?variant=devin\nRequested by: @DEXXUSSOFTWARE\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/dexxussoftware/dexxussoftware.github.io/pull/6)\n\n<a href=\"https://app.devin.ai/review/dexxussoftware/dexxussoftware.github.io/pull/6\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "DEXXUSSOFTWARE",
+   "info <info@avotec.ch>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Sicherheitsplaner: Hero mit Werbetext und Screenshot eines fertigen Plans im Planer Studio",
+   "Sicherheitsplaner: Gewerk-Etiketten im Hero entfernt",
+   "Sicherheitsplaner: Gewerke heissen jetzt Produktgruppen"
+  ],
+  "additions": 26,
+  "deletions": 20
+ },
+ {
+  "url": "https://github.com/kalebecruzk/radar-brasil/pull/11",
+  "repo": "kalebecruzk/radar-brasil",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076861-fix-review-pr7",
+  "title": "fix: corrige bugs do Devin Review/QA no PR #7",
+  "body": "ebecruzk\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/kalebecruzk/radar-brasil/pull/11) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/d0c2a25ad4894f9a8d8ed78c5534f753)\n\n<a href=\"https://app.devin.ai/review/kalebecruzk/radar-brasil/pull/11\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Kalebe Pereira da Cruz <kalebecruzk@gmail.com>",
+   "kalebecruzk"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix: corrige bugs apontados pelo Devin Review no PR #7"
+  ],
+  "additions": 486,
+  "deletions": 104
+ },
+ {
+  "url": "https://github.com/slolobdill44/tabletossin/pull/157",
+  "repo": "slolobdill44/tabletossin",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/135-whacker-idle-pulse",
+  "title": "Add idle pulse to the whacker sprite when ready to fire",
+  "body": "279bbd01da3961f453?variant=devin\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin fixed the [finding](https://app.devin.ai/review/slolobdill44/tabletossin/pull/157) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/32bd036c05094b279bbd01da3961f453)\n\n<a href=\"https://app.devin.ai/review/slolobdill44/tabletossin/pull/157\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: bot_apk <apk@cognition.ai>"
+  ],
+  "msgs": [
+   "Add idle pulse to the whacker sprite when ready to fire (#135)",
+   "Don't pulse the whacker when no tosses are left"
+  ],
+  "additions": 45,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/wk222/AgentGo/pull/25",
+  "repo": "wk222/AgentGo",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076902-nightly-eval-ci",
+  "title": "ci: nightly agent-loop eval workflow + eval docs",
+  "body": " 401\uff09\u3002\n\n**\u9ed8\u8ba4\u5173\u95ed**\uff1a\u8bc4\u6d4b\u6d88\u8017\u771f\u5b9e token\uff0c\u9700\u4ed3\u5e93\u8bbe\u7f6e secret `AGENTGO_EVAL_API_KEY` + variable `AGENTGO_EVAL_ENABLED=true` \u6fc0\u6d3b\uff08\u5426\u5219 job \u6570\u79d2\u5185\u8df3\u8fc7\u4fdd\u6301\u7eff\u8272\uff09\u3002\u6fc0\u6d3b\u6b65\u9aa4\u3001\u6210\u672c\u91cf\u7ea7\u3001\u7ed3\u679c\u89e3\u8bfb\u3001\u672c\u5730\u590d\u73b0\u65b9\u6cd5\u90fd\u5199\u5728 **`internal/evaluation/README.md`**\uff08\u65b0\u589e\uff1b`docs/` \u88ab gitignore \u6545\u653e\u5728\u5957\u4ef6\u65c1\u8fb9\uff09\u3002\n\n`eval_summary.py` \u628a `result.json` \u6e32\u67d3\u8fdb GitHub step summary\uff08\u901a\u8fc7\u7387\u3001\u5931\u8d25\u6848\u4f8b\u5217\u8868\uff09\uff0c\u4e0d\u7528\u4e0b\u8f7d artifact \u5c31\u80fd\u770b\u5230\u56de\u5f52\u4e86\u4ec0\u4e48\u3002\n\n\u6ce8\uff1aschedule \u89e6\u53d1\u53ea\u6709\u5408\u5165\u9ed8\u8ba4\u5206\u652f\u540e\u624d\u4f1a\u751f\u6548\uff1b\u5408\u5165\u524d\u53ef\u7528 workflow_dispatch \u624b\u52a8\u9a8c\u8bc1\uff08\u9700\u5148\u914d secret\uff09\u3002\n\nLink to Devin session: https://app.devin.ai/sessions/9ab10355cda94f2fb4a3aa414ce03c5c\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/9ab10355cda94f2fb4a3aa414ce03c5c?variant=devin\nRequested by: @wk222",
+  "labels": [],
+  "authors": [
+   "wk222",
+   "wzx20142014 <44768921+wk222@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "ci: nightly agent-loop eval workflow + eval docs"
+  ],
+  "additions": 271,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/nglmercer/ferrite-fw/pull/24",
+  "repo": "nglmercer/ferrite-fw",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076330-cjs-require-resolve",
+  "title": "Support static CommonJS require.resolve",
+  "body": "variant=devin\nRequested by: @nglmercer\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udc40 1 [finding](https://app.devin.ai/review/nglmercer/ferrite-fw/pull/24) for you to triage \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/d42991cd07e4495aaae72a0f4e665eab)\n\n<a href=\"https://app.devin.ai/review/nglmercer/ferrite-fw/pull/24\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "ngl mercer <nglmercer@gmail.com>",
+   "nglmercer"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Support static CommonJS require.resolve",
+   "Track require.resolve targets and preserve external ids"
+  ],
+  "additions": 134,
+  "deletions": 7
+ },
+ {
+  "url": "https://github.com/TMaleka/Kinetic/pull/20",
+  "repo": "TMaleka/Kinetic",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076463-trainer-home",
+  "title": "Trainer home redesign: hamburger menu, swipeable Today/Clients/This week screens, Insights page",
+  "body": "e4188f2e35ba2a9?variant=devin\nRequested by: @TMaleka\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin fixed the [finding](https://app.devin.ai/review/tmaleka/kinetic/pull/20) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/0051008060af43139e4188f2e35ba2a9)\n\n<a href=\"https://app.devin.ai/review/tmaleka/kinetic/pull/20\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tshepo Maleka <maleka_t@yahoo.com>"
+  ],
+  "msgs": [
+   "Trainer home: hamburger menu header, swipeable Today/Clients/This week screens, new Insights page"
+  ],
+  "additions": 811,
+  "deletions": 1092
+ },
+ {
+  "url": "https://github.com/COG-GTM/spring-boot-realworld-example-app/pull/1315",
+  "repo": "COG-GTM/spring-boot-realworld-example-app",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/task-255-comment-follow-indexes",
+  "title": "perf: index comments.article_id and follows(user_id, follow_id)",
+  "body": "evinenterprise.com/sessions/4ed41c7463df42fc84b972b8c226b45b\">Fix second slow path in spring-boot-realworld-example-app</a><br>\n<a href=\"https://devin-gtm.devinenterprise.com/review/COG-GTM/spring-boot-realworld-example-app/pull/1315\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://devin-gtm.devinenterprise.com/desktop/session/4ed41c7463df42fc84b972b8c226b45b?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->\n\n---\n\n> [!NOTE]\n> Devin errored when opening this Pull Request as botsdemocog.\n> As a fallback, Devin opened this PR as itself.",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: taylor.curran <taylorcurranagtc@gmail.com>"
+  ],
+  "msgs": [
+   "Index comments.article_id and follows(user_id, follow_id)",
+   "Make comment/follow indexes a repeatable migration so it cannot block #1279's V2",
+   "Drop V2 file accidentally added from #1279 local check"
+  ],
+  "additions": 2,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/fluorummm/schedule/pull/3",
+  "repo": "fluorummm/schedule",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076843-swipe-fix",
+  "title": "Fix: \u0441\u0432\u0430\u0439\u043f \u0434\u043d\u0435\u0439 \u0441\u0445\u043b\u043e\u043f\u044b\u0432\u0430\u043b \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0438 \u0438\u0437-\u0437\u0430 \u043a\u043e\u043d\u0444\u043b\u0438\u043a\u0442\u0430 \u043a\u043b\u0430\u0441\u0441\u0430 .sw",
+  "body": ": https://app.devin.ai/desktop/session/ee5c88b8c71046bdab6432648c10efd1?variant=devin\nRequested by: @fluorummm\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/fluorummm/schedule/pull/3)\n\n<a href=\"https://app.devin.ai/review/fluorummm/schedule/pull/3\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "fluorummm",
+   "martabahireva91 <martabahireva91@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix: \u0441\u0432\u0430\u0439\u043f \u0434\u043d\u0435\u0439 \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0435 \u0441\u0445\u043b\u043e\u043f\u044b\u0432\u0430\u0435\u0442 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0438 (\u043a\u043b\u0430\u0441\u0441 \u0430\u043d\u0438\u043c\u0430\u0446\u0438\u0438 sw \u2192 sh, \u043a\u043e\u043d\u0444\u043b\u0438\u043a\u0442 \u0441 .sw-\u0441\u0432\u043e\u0442\u0447\u0430\u043c\u0438)"
+  ],
+  "additions": 4,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55295",
+  "repo": "BerriAI/litellm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "litellm_gpt_6_2_ultrafast_promo_end",
+  "title": "fix(model-costs): move GPT-6.2 Astra and Sol Ultrafast to list pricing (hold until March 1, 2027)",
+  "body": "ard) after the Ultrafast promo ends **March 1, 2027** (Pacific).\n> \n> The PR description flags **do not merge before that date**, since live billing still uses the promotional 3\u00d7 rates until then; merging early would make `get_model_info` / cost calculators overstate Ultrafast spend. Bedrock variant rows are intentionally unchanged.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 43fd916f1940dbc7c5814b96b5dc49966e597190. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "kerry <kerry@berri.ai>",
+   "kerry-berri"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(model-costs): move GPT-6.2 Astra and Sol Ultrafast to list pricing after the promotion ends"
+  ],
+  "additions": 40,
+  "deletions": 40
+ },
+ {
+  "url": "https://github.com/kelihi/eulard/pull/64",
+  "repo": "kelihi/eulard",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796075894-v013-promotion",
+  "title": "Preserve connection styles across parallel edits and image exports",
+  "body": "2b6e0051e7b1be416?variant=devin\nRequested by: @amsuch\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin fixed all 3 [findings](https://app.devin.ai/review/kelihi/eulard/pull/64) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/eb5008aca78149a2b6e0051e7b1be416)\n\n<a href=\"https://app.devin.ai/review/kelihi/eulard/pull/64\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: S <sma.chu723@gmail.com>"
+  ],
+  "msgs": [
+   "Keep per-edge annotations on their original parallel connection",
+   "Hide preview and export markers when the effective stroke width is zero",
+   "Resolve preview edge annotations against parsed Mermaid topology",
+   "Document parallel link styling fixes for v0.1.3",
+   "fix: edit qualified unique link styles as one object"
+  ],
+  "additions": 459,
+  "deletions": 124
+ },
+ {
+  "url": "https://github.com/Carti404/DevTap/pull/3",
+  "repo": "Carti404/DevTap",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076503-deploy-workflow",
+  "title": "ci: validate develop and support pull deployments",
+  "body": "evin\nRequested by: @Carti404\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/carti404/devtap/pull/3) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/207df2e16f2d4c24afce639a6da66ec5)\n\n<a href=\"https://app.devin.ai/review/carti404/devtap/pull/3\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [],
+  "msgs": [
+   "ci: add develop deployment workflow",
+   "ci: pin deployment action revisions",
+   "ci: publish deployments atomically",
+   "ci: validate develop and add pull deploy script"
+  ],
+  "additions": 79,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/keycardai/gha-keycard-auth/pull/52",
+  "repo": "keycardai/gha-keycard-auth",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076634-config-errors-always-fail",
+  "title": "fix: fail on bad credential file settings even with allow-failure",
+  "body": "ed or weakened.\n\n## Verification\n- New tests against main's `src/`: 4 failed (with `false`, two unexpected fetch calls; with `true`, zero `setFailed` calls).\n- `npm test`: 14 files, 221 tests passed. `npm run typecheck` clean. `dist/` in sync with `src/`.\n- No new em or en dashes; the regenerated minified dist line carries two preexisting ones from unchanged runtime messages.\n\nLink to Devin session: https://app.devin.ai/sessions/28163d9f30c8407c847ad3bfa79eee51\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/28163d9f30c8407c847ad3bfa79eee51?variant=devin\nRequested by: @Larry-Osakwe",
+  "labels": [],
+  "authors": [
+   "devin-ai-keycard",
+   "devin-ai-keycard <devin-ai@keycard.ai>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix: fail on bad credential file settings even with allow-failure",
+   "docs: explain credential path validation safeguards"
+  ],
+  "additions": 68,
+  "deletions": 24
+ },
+ {
+  "url": "https://github.com/zt4ff/gokue/pull/101",
+  "repo": "zt4ff/gokue",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076648-pin-go122-deps",
+  "title": "build: restore Go 1.22-compatible deps in postgres, prometheus and otel modules",
+  "body": " version is raised.\n\n## Checklist\n\n- [x] `go vet ./...`, `staticcheck ./...` and `go test -race ./...` pass locally (with Go 1.22.12 in all three modules)\n- [ ] Tests added or updated for the change (no code changes)\n- [ ] Public API changes are documented (Godoc, README) and noted under `Unreleased` in CHANGELOG.md (no API changes)\n- [x] Breaking changes are called out above (none)\n\nLink to Devin session: https://app.devin.ai/sessions/81348ace7b47474cb4a56e47a877a0df\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/81348ace7b47474cb4a56e47a877a0df?variant=devin\nRequested by: @zt4ff",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Oluwasegun Kayode <segunkayode00@gmail.com>"
+  ],
+  "msgs": [
+   "build: restore Go 1.22-compatible deps in postgres, prometheus and otel modules"
+  ],
+  "additions": 94,
+  "deletions": 77
+ },
+ {
+  "url": "https://github.com/kelwinxd/aesthetic-app/pull/2",
+  "repo": "kelwinxd/aesthetic-app",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "setup/ci",
+  "title": "CI: GitHub Actions (lint, typecheck, testes, build) + EAS Build preview",
+  "body": "://app.devin.ai/desktop/session/1ced8f2243ab42c495da6d1972c555fc?variant=devin\nRequested by: @kelwinxd\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/kelwinxd/aesthetic-app/pull/2)\n\n<a href=\"https://app.devin.ai/review/kelwinxd/aesthetic-app/pull/2\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Kelwin Esechiel <90807426+kelwinxd@users.noreply.github.com>",
+   "Kelwin Esechiel <kelwin_esechiel@hotmail.com>",
+   "kelwinxd"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "ci: GitHub Actions (format, lint, typecheck, test, build) + EAS preview e testes",
+   "chore: for\u00e7a LF com .gitattributes",
+   "ci: EAS preview s\u00f3 manual ou por etiqueta, Android por padr\u00e3o"
+  ],
+  "additions": 3380,
+  "deletions": 79
+ },
+ {
+  "url": "https://github.com/abOOd-Hj-DeV/therapy-dashboard/pull/24",
+  "repo": "abOOd-Hj-DeV/therapy-dashboard",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076269-block6-content-entry",
+  "title": "Block 6: show the live content library in Additional Content",
+  "body": "p/session/2a35465abaa54dc1a82e8ea5ce4dd4ec?variant=devin\nRequested by: @abOOd-Hj-DeV\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/abood-hj-dev/therapy-dashboard/pull/24)\n\n<a href=\"https://app.devin.ai/review/abood-hj-dev/therapy-dashboard/pull/24\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "adeeb.obedo.2008 <adeeb.obedo.2008@gmail.com>",
+   "kaitokid9"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Show the live therapist content library in Additional Content"
+  ],
+  "additions": 149,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1369",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076900-lazy-imports",
+  "title": "analyst tools: lazy numpy/sqlglot proxies \u2014 cold python_tools import ~21% faster",
+  "body": "hared.query`, `shared.tools.count_evidence` and `shared.tools.prediction` were already lazy (not in the startup chain) and are untouched.\n\n## Tests\n\n`test_sql_hint_corrections.py` 27/27 green; sanitize path verified byte-identical for `np.float64`/`np.int64`/`np.bool_`/`np.ndarray` and plain values; `sqlglot.parse_one` exercised through the lazy proxy. `no_comments.py` passes.\n\nLink to Devin session: https://app.devin.ai/sessions/39fecb7fadf847ebb9c10bccd48e3ba7\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/39fecb7fadf847ebb9c10bccd48e3ba7?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "analyst tools: lazy numpy/sqlglot proxies \u2014 cold python_tools import ~21% faster"
+  ],
+  "additions": 21,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1368",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076400-picks-heldby-curve",
+  "title": "seeders: canonical pick holders (own=ORIG_TEAM, forfeited=NULL) + value-curve coverage-gap exclusion",
+  "body": "ble is absent. Generational suffixes deliberately NOT stripped from matching \u2014 'Gary Payton II' and 'Gary Payton' are different players.\n\nTests: own-pick holder fill, forfeited NULL holder, traded-empty NULL, curve coverage-gap exclusion vs genuine zeros, hist-table-absent fallback. Suites: 20/20 draft_capital + seed, 144/144 abbreviation-contracts + refresh. no_comments PASS.\n\nLink to Devin session: https://app.devin.ai/sessions/35cba87a312b42e082a1b3cae2eccd37\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/35cba87a312b42e082a1b3cae2eccd37?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "seeders: own-pick holders carry ORIG_TEAM, forfeited picks carry NULL holder, value curve excludes r"
+  ],
+  "additions": 89,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/baigojahanzaib/servo/pull/236",
+  "repo": "baigojahanzaib/servo",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/sct-metrics",
+  "title": "layout: stacking-context-tree rebuild telemetry + env-var caching (rank-2 measure-first)",
+  "body": "display-list instead; >50% \u2192 the decoupling rewrite is justified and this becomes its before/after instrument. Scoping analysis: `docs/agy/rank2-scoping-verdict.md` on `agy-audit-2`.\n\nTesting: *cargo check green on the full feather tree; telemetry is inert unless SERVO_SCRIPTPROF is set. Measurement run on the YouTube scroll-wave rig follows.*\nFixes: *n/a \u2014 instrumentation*\n\nLink to Devin session: https://app.devin.ai/sessions/d3790f631f184a44862d36d5fb5f39e4\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/d3790f631f184a44862d36d5fb5f39e4?variant=devin\nRequested by: @baigojahanzaib",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Jahanzaib Baigo <Baigojahanzaib@gmail.com>"
+  ],
+  "msgs": [
+   "layout: stacking-context-tree rebuild telemetry + env-var caching",
+   "Merge branch 'feather-engine' of https://git-manager.devin.ai/proxy/github.com/baigojahanzaib/servo "
+  ],
+  "additions": 42,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/zt4ff/gokue/pull/100",
+  "repo": "zt4ff/gokue",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076425-changelog-2.4.0",
+  "title": "chore: CHANGELOG for 2.4.0",
+  "body": " proxy from a fresh module.\n\n## Checklist\n\n- [x] `go vet ./...`, `staticcheck ./...` and `go test -race ./...` pass locally (no code change; CI on `main` at ba583ca passed)\n- [ ] Tests added or updated for the change (n/a, docs only)\n- [x] Public API changes are documented (Godoc, README) and noted under `Unreleased` in CHANGELOG.md\n- [x] Breaking changes are called out above (none)\n\nLink to Devin session: https://app.devin.ai/sessions/81348ace7b47474cb4a56e47a877a0df\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/81348ace7b47474cb4a56e47a877a0df?variant=devin\nRequested by: @zt4ff",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Oluwasegun Kayode <segunkayode00@gmail.com>"
+  ],
+  "msgs": [
+   "chore: CHANGELOG for 2.4.0"
+  ],
+  "additions": 4,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55293",
+  "repo": "BerriAI/litellm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "litellm_gpt_5_6_sol_promo_end",
+  "title": "fix(model-costs): restore GPT-5.6 Sol list pricing after the promotion ends (hold until promo ends)",
+  "body": " batch, and **>272k long-context** tiers.\n> \n> **Unit tests** in `test_openai_service_tier_long_context_pricing.py` are updated with the new priority long-context literals and a short note that list prices are inferred from OpenAI\u2019s stated 20% input and 33% output promo cuts. Reseller/provider-specific rows are **not** in this diff.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit a4f1acb5fc0e2fae7df091c259af1aaecc259b84. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "kerry <kerry@berri.ai>",
+   "kerry-berri"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(model-costs): restore GPT-5.6 Sol list pricing after the promotion ends",
+   "test: cite the source and date for the GPT-5.6 Sol list price literals",
+   "Merge remote-tracking branch 'origin/main' into litellm_gpt_5_6_sol_promo_end",
+   "test: cite OpenAI's pricing page for the GPT-5.6 Sol list price literals"
+  ],
+  "additions": 3,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1367",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076600-combine-cache",
+  "title": "nba_stats.combine: in-process TTL cache on the live fetch \u2014 repeat lookups skip the 2.5s roundtrip",
+  "body": "e the TTL window; warehouse-first behavior is untouched.\n\n## Tests\n\n`backend/tests/test_combine_cache.py` (5 tests): TTL hit serves one fetch, expiry refetches, failures uncached, per-season cache independence, and `get_combine` reads warehouse-seeded rows with the live fetch monkeypatched to explode (pinning the pre-existing warehouse-first behavior). `no_comments.py` passes.\n\nLink to Devin session: https://app.devin.ai/sessions/39fecb7fadf847ebb9c10bccd48e3ba7\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/39fecb7fadf847ebb9c10bccd48e3ba7?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "nba_stats.combine: in-process TTL cache on the live fetch \u2014 repeat combine lookups skip the 2.5s nba"
+  ],
+  "additions": 140,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1366",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076306-simprop",
+  "title": "hypothesis: elo/simulation/series property suites \u2014 probability bounds, zero-sum conservation, seed determinism",
+  "body": "eries** \u2014 winner is always one of the two sides, deterministic under fixed seed, equal-strength no-crash, 400-point gap produces the stronger team winning >40/60 seeded series\n\n## Results\nAll 21 pass first run \u2014 **no counterexamples**; the ELO math is exactly zero-sum and the simulation seeding is properly deterministic. Existing elo/prediction suites green; no_comments clean.\n\nLink to Devin session: https://app.devin.ai/sessions/f3ff0b4db74e478b82858e2584889faf\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/f3ff0b4db74e478b82858e2584889faf?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "hypothesis: elo/simulation/series property suites \u2014 probability bounds, zero-sum conservation, seed "
+  ],
+  "additions": 204,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Cognition-Partner-Workshops/otterworks/pull/3565",
+  "repo": "Cognition-Partner-Workshops/otterworks",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796076167-kan-257-stuck-upload-guidance",
+  "title": "KAN-257: Show next steps for stuck or failed uploads in Files",
+  "body": "5\">App Dev Bot</a> opened this PR for Backend</strong><br>\nImplemented in session <a href=\"https://partner-workshops.devinenterprise.com/sessions/6ca383fc23a24c57a4429315ca62c879\">Rank upload backlog by user impact and start top issue</a><br>\n<a href=\"https://partner-workshops.devinenterprise.com/review/Cognition-Partner-Workshops/otterworks/pull/3565\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://partner-workshops.devinenterprise.com/desktop/session/6ca383fc23a24c57a4429315ca62c879?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [],
+  "msgs": [
+   "KAN-257: Show next steps for stuck uploads",
+   "Merge remote-tracking branch 'origin/demo-appdev' into devin/1796076167-kan-257-stuck-upload-guidanc"
+  ],
+  "additions": 276,
+  "deletions": 48
+ },
+ {
+  "url": "https://github.com/Knihalani/Eden/pull/632",
+  "repo": "Knihalani/Eden",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/windows-installer",
+  "title": "release: add a checksum-verified Windows installer",
+  "body": "n\nRequested by: @Knihalani\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/knihalani/eden/pull/632) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/d015665392f74d2ba256e90d533c8cca)\n\n<a href=\"https://app.devin.ai/review/knihalani/eden/pull/632\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Kaiav Nihalani <kaiav.nihalani@gmail.com>",
+   "Knihalani"
+  ],
+  "trailers": [],
+  "msgs": [
+   "release: add a checksum-verified Windows installer",
+   "release: bootstrap TLS before downloading the installer",
+   "release: read the Windows OS architecture",
+   "release: treat installer paths literally",
+   "release: use native tar under WOW64"
+  ],
+  "additions": 84,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/Floorp-Projects/Floorp/pull/3236",
+  "repo": "Floorp-Projects/Floorp",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796068067-tabbar-startup-delay",
+  "title": "fix(tabbar): hide horizontal tab bar before first paint",
+  "body": "on used a runtime whose `omni.ja` was expanded into the Resources tree as an environment workaround; it is not a pristine production package.\n- The stage environment can expose a localhost settings-page RPC artifact (`Could not load settings`); the settings integration tests pass in the normal test environment, and this artifact is not known to be related to the tabbar change.\n\nLink to Devin session: https://app.devin.ai/sessions/98a89a7ac3854dcab30ae4f2028f32ea\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/98a89a7ac3854dcab30ae4f2028f32ea?variant=devin\nRequested by: @CutterKnife",
+  "labels": [],
+  "authors": [
+   "Cutter <cutter@floorp.app>",
+   "CutterKnife",
+   "Ryosuke-Asano",
+   "surapunoyousei <s1f102400011@iniad.org>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(tabbar): apply tab bar layout immediately at startup",
+   "fix(tabbar): apply position styles before first paint",
+   "fix(tabbar): keep vertical window controls visible",
+   "Merge remote-tracking branch 'origin/main' into HEAD"
+  ],
+  "additions": 259,
+  "deletions": 83
+ }
+]

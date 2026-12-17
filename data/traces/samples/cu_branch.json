@@ -1,0 +1,577 @@
+[
+ {
+  "url": "https://github.com/bkarciauskas/marsbank/pull/58",
+  "repo": "bkarciauskas/marsbank",
+  "user": "bkarciauskas",
+  "app": "cursor",
+  "head": "cursor/credit-utilisation-c296",
+  "title": "feat(accounts): show Expedition Credit utilisation from Figma design (MARS-29)",
+  "body": "/cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n<!-- CURSOR_SUMMARY -->\n---\n\n> [!NOTE]\n> **Low Risk**\n> UI-only feature plus a pure ledger helper; no transfer, auth, or persistence changes.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 1fe849bd543ffcb4dfae04e8ce18e7be7f9e7989. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: bkarciauskas <bkarciauskas@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(accounts): show Expedition Credit utilisation from Figma design (MARS-29)"
+  ],
+  "additions": 224,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/akashnaren/berrymind/pull/129",
+  "repo": "akashnaren/berrymind",
+  "user": "akashnaren",
+  "app": "cursor",
+  "head": "cursor/simple-api-docs-738e",
+  "title": "BerryMind: simple API docs, spacing, favicon, smarter intent routing",
+  "body": "`pair/turn/intent.py` (no extra model or embed pass). Greetings, thanks, general knowledge, tool tasks, and follow-ups stay local even when Search is on. An explicit \u201csearch for \u2026\u201d still searches when Search is off. Auto stays Flash.\n- Tighten action-row and sources-pill spacing, and ship the new berry favicon on the page, docs, and downtime banner.\n- Point repo links at `akashnaren/berrymind`.\n- Fix the downtime rollback note so it also disables `berrymind-downtime-apply.service`.\n\n`pi-pair/`, `pi-pair.service`, and `PI_PAIR_*` are unchanged. `make check` was green on the branch (`e20d647e`).",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Akash Premkumar <akashnaren@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Simplify API docs, gate chat search, and point links at berrymind"
+  ],
+  "additions": 714,
+  "deletions": 285
+ },
+ {
+  "url": "https://github.com/PatzzZ6655/oro-services/pull/125",
+  "repo": "PatzzZ6655/oro-services",
+  "user": "PatzzZ6655",
+  "app": "cursor",
+  "head": "cursor/intro-24h-wording-7dd4",
+  "title": "Ask for a day's notice to change a booked time",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-e797d16c-6296-5b35-ae9a-06670a967dd4&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: PatzzZ6655 <PatzzZ6655@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Ask for 24 hours' notice when a booked repair time changes."
+  ],
+  "additions": 13,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/carlosvin/tanstack-fullstack-ai-template/pull/71",
+  "repo": "carlosvin/tanstack-fullstack-ai-template",
+  "user": "carlosvin",
+  "app": "cursor",
+  "head": "cursor/fix-agentic-mobile-menu-theme-7449",
+  "title": "fix: mobile User Menu and theme toggle for agentic UX",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-c933001d-4d47-43e9-a299-19c4fbad7449&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Carlos <carlosvin@gmail.com>"
+  ],
+  "msgs": [
+   "fix: stabilize mobile User Menu and theme toggle",
+   "fix: build before e2e and use real tap/click sequences",
+   "fix: drop trailing blank line in playwright.config.ts"
+  ],
+  "additions": 350,
+  "deletions": 38
+ },
+ {
+  "url": "https://github.com/livingmybestlifenow/livingmybestlifenow.github.io/pull/18",
+  "repo": "livingmybestlifenow/livingmybestlifenow.github.io",
+  "user": "livingmybestlifenow",
+  "app": "cursor",
+  "head": "cursor/milezjot-active-trip-01c2",
+  "title": "Keep vehicles, settings, and an open trip after the app closes",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-401b4fe8-5282-5d16-99cc-d0021ad401c2&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: livingmybestlifenow <livingmybestlifenow@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Keep vehicles, settings, and an open trip across a restart."
+  ],
+  "additions": 458,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/bkarciauskas/marsbank/pull/57",
+  "repo": "bkarciauskas/marsbank",
+  "user": "bkarciauskas",
+  "app": "cursor",
+  "head": "cursor/design-sync-infra-c296",
+  "title": "feat(design-sync): add Figma map, drift check, and design-sync skill",
+  "body": "sor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n<!-- CURSOR_SUMMARY -->\n---\n\n> [!NOTE]\n> **Low Risk**\n> Adds documentation, JSON manifest, Node scripts, and a non-blocking CI job; no changes to banking UI, auth, or data paths.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit ee4fed119ff9af470c25b938de4e6cbebcf1780c. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: bkarciauskas <bkarciauskas@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(design-sync): add Figma map, drift check, and design-sync skill",
+   "Fix design-drift scoped route groups and duplicate PR summaries"
+  ],
+  "additions": 814,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/jonjander/Skogsstig/pull/2",
+  "repo": "jonjander/Skogsstig",
+  "user": "jonjander",
+  "app": "cursor",
+  "head": "cursor/iphone-forest-93b3",
+  "title": "G\u00f6r skogen l\u00e4sbar p\u00e5 en telefon",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-29376154-0c4e-5f8b-8904-e974d6f993b3&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Jon Jander <jonjander@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Make the forest readable on a phone."
+  ],
+  "additions": 938,
+  "deletions": 152
+ },
+ {
+  "url": "https://github.com/xhu703981/vibeTrade/pull/2",
+  "repo": "xhu703981/vibeTrade",
+  "user": "xhu703981",
+  "app": "cursor",
+  "head": "cursor/readme-phase1-rewrite-4d02",
+  "title": "README: rewrite for Phase 1 state",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-6a4d98fe-381b-510d-916a-6cc3ed8e4d02&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Robin Hu <xhu703981@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Rewrite the README for the Phase 1 desk"
+  ],
+  "additions": 70,
+  "deletions": 44
+ },
+ {
+  "url": "https://github.com/shaurya202/openspy/pull/1",
+  "repo": "shaurya202/openspy",
+  "user": "shaurya202",
+  "app": "cursor",
+  "head": "cursor/fix-publik-signin-b9b8",
+  "title": "Fix Publik sign-in for new visitors and phones",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-f1ce1afa-d950-5778-9295-6cc6c03eb9b8&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Shaurya Singh <shaurya202@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix Publik sign-in for new visitors and phones."
+  ],
+  "additions": 528,
+  "deletions": 63
+ },
+ {
+  "url": "https://github.com/KrystsiaK/synarava-jewelry/pull/515",
+  "repo": "KrystsiaK/synarava-jewelry",
+  "user": "KrystsiaK",
+  "app": "cursor",
+  "head": "cursor/rules-tech-cleanup",
+  "title": "chore: trim foreign-tech .cursor/rules (do not merge)",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-414d3adc-daf6-5179-a974-8c37435f8150&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: KrystsiaK <KrystsiaK@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "chore: remove foreign-tech ECC rule files from .cursor/rules"
+  ],
+  "additions": 0,
+  "deletions": 6675
+ },
+ {
+  "url": "https://github.com/jerrydjin/cauchy/pull/75",
+  "repo": "jerrydjin/cauchy",
+  "user": "jerrydjin",
+  "app": "cursor",
+  "head": "cursor/main-thread-stalls-817f",
+  "title": "Move structure, bibliography, and thumbnail work off the main thread",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-4d0f0c0c-e01e-5a8b-b59a-fd87f86e817f&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Jerry Jin <jerrydjin@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Move structure, bibliography, and thumbnail work off the main thread.",
+   "Keep the stall harness building and finish failed audit runs.",
+   "Fix the preparation job types and PDF data properties.",
+   "Call PDFDocument.dataRepresentation as a method.",
+   "Drop the perf-audit harness from the stall fix."
+  ],
+  "additions": 595,
+  "deletions": 33
+ },
+ {
+  "url": "https://github.com/xudaniel/ai-harness/pull/4",
+  "repo": "xudaniel/ai-harness",
+  "user": "xudaniel",
+  "app": "cursor",
+  "head": "cursor/visual-report-6714",
+  "title": "Add an offline visual report for harness sessions",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-6864ae1f-75a6-5b60-b423-a02dca856714&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Daniel Xu <xudaniel@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add an offline HTML report for harness sessions."
+  ],
+  "additions": 2497,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/Ryvexuz/crash-sim/pull/19",
+  "repo": "Ryvexuz/crash-sim",
+  "user": "Ryvexuz",
+  "app": "cursor",
+  "head": "cursor/tearing-cutting-fracture-7ae4",
+  "title": "Add opt-in tearing, cutting, and fracture",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-a09251f2-af94-5323-833c-230d5e837ae4&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Ryvexuz <Ryvexuz@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add opt-in fracture, spot-weld tear, and blade cutting."
+  ],
+  "additions": 1887,
+  "deletions": 100
+ },
+ {
+  "url": "https://github.com/thevc3477/futuresports-demos/pull/1",
+  "repo": "thevc3477/futuresports-demos",
+  "user": "thevc3477",
+  "app": "cursor",
+  "head": "cursor/futuresports-concept-demos-8931",
+  "title": "Concept demos for the FutureSports application",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-da90ce79-92b7-59e5-9414-1fe1220d8931&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: thevc3477 <thevc3477@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add six FutureSports concept demos as a static site"
+  ],
+  "additions": 6931,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/Modding-VK/OpenStarbound/pull/100",
+  "repo": "Modding-VK/OpenStarbound",
+  "user": "ViniKoerich",
+  "app": "cursor",
+  "head": "cursor/a2-r1-wallclock-probe-013c",
+  "title": "A2 R1 wall-clock probe (MISS_NO_PROBE \u2192 Desktop ACEITA path)",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-6a46561e-749a-5b12-ae10-99c368a2013c&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: ViniKoerich <ViniKoerich@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add A2 R1 wall-clock probe for residual Desktop ACEITA.",
+   "Fix R1 wallclock probe: include LookupSources definition.",
+   "Fix R1 wallclock probe: complete MaterialDatabase/Assets types."
+  ],
+  "additions": 346,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/KDB1223/fin-qa-eval/pull/11",
+  "repo": "KDB1223/fin-qa-eval",
+  "user": "KDB1223",
+  "app": "cursor",
+  "head": "cursor/list-references-824a",
+  "title": "Add list-references for a gold-set reference inventory",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-38bad8e7-e489-5263-9b3e-abff2850824a&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: DeBruyne <KDB1223@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add list-references for a gold-set reference inventory"
+  ],
+  "additions": 1823,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/BogdanovJ/vkget/pull/56",
+  "repo": "BogdanovJ/vkget",
+  "user": "BogdanovJ",
+  "app": "cursor",
+  "head": "cursor/fix-ghcr-gc-7adb",
+  "title": "Fix GHCR cleanup: don't let attestations evict Flux digests",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-c180b389-ccb9-4657-be82-fa8e1ae37adb&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Jay <BogdanovJ@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix GHCR cleanup so attestation versions do not evict pinned digests."
+  ],
+  "additions": 39,
+  "deletions": 21
+ },
+ {
+  "url": "https://github.com/songweian/money-site/pull/41",
+  "repo": "songweian/money-site",
+  "user": "songweian",
+  "app": "cursor",
+  "head": "cursor/add-cursor-grok-build-guide-4919",
+  "title": "\u6dfb\u52a0 cursor-grok-build-guide\uff1a2026-11-30 Cursor \u66f4\u540d\u4e3a Grok Build",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-4a644f1a-3d7c-5604-b6db-508f294c4919&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: weian404 <weian404@gmail.com>"
+  ],
+  "msgs": [
+   "posts: add cursor-grok-build-guide (ai-tools, 2026-12-01)"
+  ],
+  "additions": 164,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/ashritamahadevu/draw-bridge/pull/20",
+  "repo": "ashritamahadevu/draw-bridge",
+  "user": "ashritamahadevu",
+  "app": "cursor",
+  "head": "cursor/agent-edit-detection-71e1",
+  "title": "Let the debug question run when generated code is held out of the file",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-99e4538d-9e98-599b-b8ac-edd3883471e1&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: ashritamahadevu <ashritamahadevu@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Let a debug question run after the generated code is held out of the file."
+  ],
+  "additions": 103,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/omar-fathalla/TashilRealEstate/pull/195",
+  "repo": "omar-fathalla/TashilRealEstate",
+  "user": "omar-fathalla",
+  "app": "cursor",
+  "head": "cursor/taq-270-live-marketplace",
+  "title": "[TAQ-270] Marketplace follows published listings live; new listings not featured locally",
+  "body": "ed after publishing had `isFeatured: true` and the owner's private draft photo URLs. It's now `isFeatured: false`; the server only keeps an existing feature flag.\n- The server copy, with its public photo links, replaces the local one as soon as the listener delivers it. If photos are still missing after this, it's a separate image-sync issue and will be tracked on TAQ-282.\n\n**Tests:**\n- Hide, then show.\n- Pending local listing replaced by the server copy with 3 photos.\n- Error ends loading.\n- Demo samples kept.\n\nData risk: none (read-only listener on the same query as before, no rules change).",
+  "labels": [],
+  "authors": [
+   "Omar Fathalla <omar.ahmed.hassan.fathalla@gmail.com>",
+   "omar-fathalla"
+  ],
+  "trailers": [],
+  "msgs": [
+   "TAQ-270: marketplace follows published listings live; new listings are not featured locally"
+  ],
+  "additions": 167,
+  "deletions": 20
+ },
+ {
+  "url": "https://github.com/jerrydjin/cauchy/pull/74",
+  "repo": "jerrydjin/cauchy",
+  "user": "jerrydjin",
+  "app": "cursor",
+  "head": "cursor/defer-lexical-embeddings-704b",
+  "title": "Start the hybrid index on ask intent, not on open",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-31d8a0c8-38ca-5e29-b4e0-9146d473704b&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Jerry Jin <jerrydjin@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Build lexical embeddings on the first ask.",
+   "Keep lexical cache counters off shared static vars.",
+   "Start the hybrid index when an ask is likely.",
+   "Match the intent build's start as a non-optional result.",
+   "Drop the perf-audit harness from the branch."
+  ],
+  "additions": 1040,
+  "deletions": 66
+ },
+ {
+  "url": "https://github.com/GhostTG/HearthWrite/pull/208",
+  "repo": "GhostTG/HearthWrite",
+  "user": "GhostTG",
+  "app": "cursor",
+  "head": "cursor/collections-layout-kit-f74d",
+  "title": "Collections PR1: cinematic layout kit (1344, rank tabs, CapStats)",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-91b188b4-3935-5aa2-9840-3c943a5bf74d&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "GhostTG",
+   "GhostTG <vladiator644@gmail.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: GhostTG <GhostTG@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(explore): A-style search tokens and full URL sync (PR2)",
+   "fix(explore): restore query from URL on browser back/forward",
+   "fix(explore): ignore nocache in URL filter hydration",
+   "feat(explore): filter panel + count_only live match (PR3)",
+   "fix(explore): clear PR3 eslint/buildup ratchets"
+  ],
+  "additions": 421,
+  "deletions": 1612
+ },
+ {
+  "url": "https://github.com/Byteverse-Innovations/byteverse-ui/pull/12",
+  "repo": "Byteverse-Innovations/byteverse-ui",
+  "user": "domfelix9",
+  "app": "cursor",
+  "head": "cursor/services-polish-addon-picker-6b0b",
+  "title": "Feature: Add-on picker with dynamic totals and Contact form integration",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-f54fe3b9-4e95-5420-a57d-ae7a42dc6b0b&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Dominique Felix <domfelix@byteverseinnov.com>"
+  ],
+  "msgs": [
+   "feat: polish /services with smart rate badges and add-on actions",
+   "feat: add full add-on picker with running total and query params",
+   "fix: convert renderServiceCard to React component, add addons/total query params, fix totals calcula",
+   "fix: pass addon names to Contact form instead of IDs"
+  ],
+  "additions": 286,
+  "deletions": 102
+ },
+ {
+  "url": "https://github.com/BaccaRod24/linesmart/pull/135",
+  "repo": "BaccaRod24/linesmart",
+  "user": "BaccaRod24",
+  "app": "cursor",
+  "head": "cursor/last5-chips-ba45",
+  "title": "Fixed last-5 chips and a flame on Hot",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-82bc55f6-f9c6-5334-bebd-dc5b13f8ba45&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "BaccaRod24",
+   "BaccaRod24 <copenhaverrodney24@yahoo.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: BaccaRod24 <BaccaRod24@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Make every last-5 chip one fixed size and add a flame to Hot.",
+   "Take the glow off last-5 chips and redraw the Hot flame."
+  ],
+  "additions": 52,
+  "deletions": 45
+ },
+ {
+  "url": "https://github.com/wolf359-ai/idev/pull/102",
+  "repo": "wolf359-ai/idev",
+  "user": "wolf359-ai",
+  "app": "cursor",
+  "head": "cursor/branding-settings-b313",
+  "title": "Club branding settings and Admin Branding page (step 1 of 4)",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-123e12b9-20cb-40a2-a3ca-0f0c56fbb313&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent",
+   "wolf359-ai",
+   "wolf359-ai <tharrop@cisco.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: wolf359-ai <wolf359-ai@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Club branding settings: name, logo, icon, three colors and background, with Admin Branding page",
+   "TODO: forgot password on the login page",
+   "Brand colors across the app and a light background mode",
+   "TODO: gather admin settings into Site Admin",
+   "Rename Branding to Site Admin and move it above Help"
+  ],
+  "additions": 1797,
+  "deletions": 124
+ }
+]

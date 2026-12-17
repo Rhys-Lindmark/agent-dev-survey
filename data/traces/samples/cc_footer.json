@@ -1,0 +1,567 @@
+[
+ {
+  "url": "https://github.com/kaini-industries/reticulumPi/pull/24",
+  "repo": "kaini-industries/reticulumPi",
+  "user": "beatsforthemind",
+  "app": null,
+  "head": "codex/slim-pr-ci",
+  "title": "Slim pull-request CI to the checks that exercise device code",
+  "body": "n the unchanged secret-scan step\n- `tests/test_container_security_contract.py` still passes against the rewritten workflow\n\n## Boundaries\n\n- No change under `src/reticulumpi` or `plugins/`.\n- `docs/release-process.md` still describes the removed jobs. The next PR rewrites it together with removing the release workflows and tooling.\n- `docs/audit-remediation-2026-07.md` keeps all 52 rows. References to the deleted files are now plain text.\n- Not run locally: the Chromium Playwright job and the container jobs. They run on this PR.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n",
+  "labels": [],
+  "authors": [
+   "Eric Anderson <beatsforthemind@gmail.com>",
+   "beatsforthemind"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Scope tests and CI to device behavior and retire the release invariants",
+   "Slim pull-request CI to the checks that exercise device code",
+   "Merge main into ci-scope-policy to pick up the host configuration examples",
+   "Merge codex/ci-scope-policy into slim-pr-ci to pick up the host configuration examples",
+   "Merge main into ci-scope-policy to pick up the Info Bot and transport health fixes"
+  ],
+  "additions": 162,
+  "deletions": 6119
+ },
+ {
+  "url": "https://github.com/DEADBA5E/L1NK/pull/5",
+  "repo": "DEADBA5E/L1NK",
+  "user": "nzoschke",
+  "app": null,
+  "head": "providers",
+  "title": "all: sync streaming playlists into L1NK and serve them without rekordbox",
+  "body": "quest, the load and playback. All four cases pass.\n- **By hand** with a private provider plugin: a 22-track playlist synced as 16-bit/44.1 kHz FLAC. On the emulated deck it browses with artwork, BPM and key, then loads and plays with the beat grid, hot cues A\u2013D and waveforms.\n\n## Not yet\n\n- Syncs run before serving starts; there's no background resync while serving.\n- The catalog serves on its own, without merging with master.db.\n- No test checks that a resync keeps the measured FLAC length, because the fake audio isn't real FLAC.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "Noah Zoschke <noah@mixable.net>",
+   "nzoschke"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "library: answer analysis tags a track lacks with none, not an error",
+   "all: sync streaming playlists into L1NK and serve them without rekordbox",
+   "all: keep catalog syncs inside the catalog and going past failures",
+   "all: give each synced track its own audio folder",
+   "all: name catalog folders by L1NK's track ID"
+  ],
+  "additions": 2675,
+  "deletions": 66
+ },
+ {
+  "url": "https://github.com/solidDoWant/insurgency-mapgen/pull/138",
+  "repo": "solidDoWant/insurgency-mapgen",
+  "user": "solidDoWant",
+  "app": null,
+  "head": "design-temporal",
+  "title": "docs(design): Phase 2 build service as a Temporal workflow",
+  "body": "Operator change to the Phase 2 design, before its review and decomposition. The build service becomes a Temporal workflow (`BuildMap`: compile, nav, bot round, collect) on task queue `mapgen-build`, Temporal namespace `insurgency-mapgen`, with KEDA-scaled workers and a thin HTTP gateway for the agents' VM (no Temporal identity on the VM; artifacts exceed payload limits). Checklist: scenario 12 reworded, scenario 26 added (retries on infrastructure failures, none on compile errors).\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "solidDoWant",
+   "solidDoWant <fred.heinecke@yahoo.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Phase 2 design: the build service is a Temporal workflow behind a thin gateway"
+  ],
+  "additions": 17,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/otterflo/otterflo/pull/2",
+  "repo": "otterflo/otterflo",
+  "user": "TheBossDragon",
+  "app": null,
+  "head": "fix/dogfood-chat-files-images-repos",
+  "title": "feat: dogfooding fixes: chat files, images to models, agents read repo folders",
+  "body": " the built-in agent and Claude Code see attached images; `read_file` returns image blocks.\n- **Agents read repo folders:** read-only `list_files`, `read_file` and `grep_files` inside mounted repos, richer `describe_folder`, and automatic repo summaries.\n\nMigrations: storage `0008_private_roots`, API `ChatFiles` and `RepoInfo`. Built-in agent 0.3.0, whose new E2B template the next deploy builds.\n\nChecks on a clean worktree: types 7/7, API unit 1,325, web 1,956, API e2e 745; cargo tests for runner, storage and model proxy; spelling.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "Bhargav Patel <bpatelee4@gmail.com>",
+   "TheBossDragon"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "feat: dogfooding fixes: chat files, images to models, agents read repo folders"
+  ],
+  "additions": 5150,
+  "deletions": 159
+ },
+ {
+  "url": "https://github.com/GaelA893/IDS-Project/pull/51",
+  "repo": "GaelA893/IDS-Project",
+  "user": "L1PsterGram",
+  "app": null,
+  "head": "readme-update",
+  "title": "README: results, demo command, current status (#45)",
+  "body": "ched:** the Individual Contribution Summary table and AI lines (each person edits their own row in #41).\n\n## How I checked it\n- Every number matches `results/comparison.md` / `report/sensitivity.md` on `main`.\n- The demo command was rehearsed from a clean clone (#46) and printed AUC 0.94786 / EER 0.09686.\n- The wiki report it links to is live: Method, Results (8 figures, all load), Sensitivity, Discussion (pending #16), updated Home and sidebar.\n\n## Reproduction notes\nn/a (docs only)\n\n- [x] Reviewed by a teammate (not the author)\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "L1PsterGram",
+   "L1PsterGram <163799698+L1PsterGram@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "README: add results, demo command and current status; fix layout (#45)",
+   "README: presentation moved to Tue Dec 1; 43.7% split was our approximation; m = 1 wording (review on"
+  ],
+  "additions": 36,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/Community-Access/quill/pull/3914",
+  "repo": "Community-Access/quill",
+  "user": "accesswatch",
+  "app": null,
+  "head": "fix/convert-ok-binding",
+  "title": "Convert Audio: bind the OK button to the empty-queue guard (family #3826)",
+  "body": "#3912 added _on_convert so Convert with an empty queue stays open and says why, but nothing bound it to the OK button (the new test called the handler directly, so it passed anyway). Binds wx.ID_OK to it, with a test that reads the constructor, and keeps the module inside its GATE-11 budget.\n\nCloses the last open row of #3826 (convert_audio_dialog.py empty-queue). Part of #3826.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "Jeff Bishop <jeff@community-access.org>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Convert Audio: bind the OK button to the empty-queue guard"
+  ],
+  "additions": 25,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/TheFluencyProject/candid-web/pull/155",
+  "repo": "TheFluencyProject/candid-web",
+  "user": "adamvnovak",
+  "app": null,
+  "head": "lesson-nav-pill-after-hero",
+  "title": "Lesson page: hide top-bar Try for free until the Study button is scrolled past (desktop too)",
+  "body": "o's **Study with \u2026** button. Now it stays hidden at every width until the hero button has scrolled under the bar (phones already worked this way).\n\n- `ScrollNav`: new `heroGateAll` prop \u2192 `.nav-pill-gate-all` hides the pill until `.nav-pill-on`\n- Lesson page passes it; home unchanged\n- Path arm on desktop: the hero column is sticky, so its Study button never leaves the screen and the bar's pill stays hidden there\n\nVerified locally at 1400px and 1024px (hero=control, sections=sections): hidden at top, fades in after scrolling past.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "adamvnovak",
+   "adamvnovak <adamvnovak@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Lesson page: top bar's Try for free waits for the hero button at every width"
+  ],
+  "additions": 12,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/Stephen-Carras/stephen-carras.github.io/pull/79",
+  "repo": "Stephen-Carras/stephen-carras.github.io",
+  "user": "Stephen-Carras",
+  "app": null,
+  "head": "focus-reveal-trigger",
+  "title": "Expertise & Tools: reveal when the title is two thirds down the screen",
+  "body": "|---|---|\n| 75% | 0 | 0 |\n| 67% | 0 | 0.005 |\n| 63% | 0.51 | 0.51 |\n| 60% | 0.93 | 0.94 |\n| 59.5% | 1 (latched) | 1 (latched) |\n\n- 1440x900 dark and 1920x1080 match; the pills track the title exactly.\n- Scrolling back up mid-fade reverses smoothly; after it's fully in, it stays visible until the section is below the screen, like the other sections.\n- Loading at `#focus` and an in-page jump land with the title 60px from the top, fully visible.\n- Reduced motion: everything static and visible. No page errors. `npm run build` passes.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "Stephen Carras <275399545+Stephen-Carras@users.noreply.github.com>",
+   "Stephen-Carras"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Expertise & Tools: reveal when the title is two thirds down the screen"
+  ],
+  "additions": 45,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/anton-abyzov/persi/pull/1150",
+  "repo": "anton-abyzov/persi",
+  "user": "anton-abyzov",
+  "app": null,
+  "head": "1583-open-files-and-links",
+  "title": "1583: HTML file pages load their media and open file links",
+  "body": "s`): a private server built from this branch, the 1581 gallery minted as a `workspace-file` like the viewer mints it, and the app's real `BrowserDocumentFrame` in headless Chrome. Results: 16 of 16 videos load, the first plays (1.27 s), 8 of 8 images load, and 0 `../` references are left unsigned. `edl.json` and `narration.md` open in the viewer, a link above the reports tree shows the notice, a website link opens a new window, and `#` links scroll.\n\nPR B (prose paths in chat, other machines, dead links, docs) follows separately.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "size:L"
+  ],
+  "authors": [
+   "Anton Abyzov <979819+anton-abyzov@users.noreply.github.com>",
+   "anton-abyzov"
+  ],
+  "trailers": [],
+  "msgs": [
+   "1583: HTML file pages load media from their reports tree and open file links in the viewer"
+  ],
+  "additions": 1085,
+  "deletions": 71
+ },
+ {
+  "url": "https://github.com/jeff5242/linebot-booking-golf/pull/70",
+  "repo": "jeff5242/linebot-booking-golf",
+  "user": "jeff5242",
+  "app": null,
+  "head": "fix/line-push-error-detail",
+  "title": "fix: LINE \u63a8\u64ad\u5931\u6557\u6642\uff0c\u628a LINE \u56de\u7684\u8a73\u7d30\u539f\u56e0\u5beb\u9032 log",
+  "body": "\uff09\u548c `x-line-request-id`\u3002\n- \u539f\u56e0\u58d3\u6210\u4e00\u884c\uff0c\u6700\u9577 300 \u5b57\u3002\u56de\u61c9\u4e0d\u662f JSON \u6642\u7167\u539f\u6587\u3002\u6c92\u6709 body \u7684\u932f\u8aa4\uff08\u4f8b\u5982\u65b7\u7dda\uff09\u7dad\u6301\u539f\u672c\u7684\u8a0a\u606f\u3002\n- **\u53ea\u6539 log**\u3002\u4e09\u500b\u51fd\u5f0f\u7684\u56de\u50b3\u503c\uff08`reason`\u3001`errors`\uff09\u5b8c\u5168\u4e0d\u8b8a\uff0c\u547c\u53eb\u7aef\u548c\u5f8c\u53f0\u756b\u9762\u4e0d\u53d7\u5f71\u97ff\u3002\n- log \u4e0d\u542b\u8a0a\u606f\u5167\u5bb9\u548c\u91d1\u9470\uff08\u6709\u6e2c\u8a66\uff09\u3002\n\n## \u6539\u52d5\n\n- `services/LineNotification.js`\n- `test/line_notification/unit.test.mjs`\uff08\u65b0\u589e\uff0c13 \u9805\uff09\n\n## \u6e2c\u8a66\n\n- [x] `node test/line_notification/unit.test.mjs`\uff1a13 \u9805\u901a\u904e\uff08\u628a SDK \u7684\u9001\u51fa\u51fd\u5f0f\u63db\u6210\u5047\u7684\uff0c\u4e0d\u9023 LINE\u3001\u4e0d\u9023\u8cc7\u6599\u5eab\uff09\n- [x] `node -c index.js`\n- [ ] \u90e8\u7f72\u5f8c\uff1a\u4e0b\u4e00\u6b21\u63a8\u64ad\u5931\u6557\u6642\uff0clog \u6703\u51fa\u73fe\u300c\u539f\u56e0\uff1a\u2026\u300d\n\n\u6e2c\u8a66\u88e1 LINE \u7684\u539f\u56e0\u6587\u5b57\uff08`You have reached your monthly limit.`\uff09\u662f\u7167 LINE \u6587\u4ef6\u5beb\u7684\u7bc4\u4f8b\uff0c\u6b63\u5f0f\u74b0\u5883\u5be6\u969b\u56de\u7684\u6587\u5b57\u8981\u7b49\u4e0b\u6b21\u5931\u6557\u624d\u770b\u5f97\u5230\u3002\n\n## \u90e8\u7f72\n\n\u53ea\u6539\u5f8c\u7aef\u3002\u5408\u4f75\u5f8c\u5fc5\u9808\u5728 Render \u624b\u52d5\u90e8\u7f72\u624d\u751f\u6548\u3002\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "jeff5242",
+   "\u65b9\u4e43\u6b63 <jeff@milkidea.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "fix: LINE \u63a8\u64ad\u5931\u6557\u6642\uff0c\u628a LINE \u56de\u7684\u8a73\u7d30\u539f\u56e0\u5beb\u9032 log"
+  ],
+  "additions": 144,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/MustaphaEssa/livres-pdf-gratuits/pull/11",
+  "repo": "MustaphaEssa/livres-pdf-gratuits",
+  "user": "MustaphaEssa",
+  "app": null,
+  "head": "claude/assistant-collage",
+  "title": "Assistant Instagram : tol\u00e9rer les erreurs de collage",
+  "body": "## Changements\n- Nombre de caract\u00e8res re\u00e7us affich\u00e9 (jamais le contenu) ; collage vide, en double ou invers\u00e9 signal\u00e9, puis nouvelle saisie\n- Un refus de Meta relance les saisies au lieu de fermer l'assistant ; marques de collage et guillemets nettoy\u00e9s\n\n## V\u00e9rifications\n- Types sans erreur ; essais avec de fausses valeurs (erreurs corrig\u00e9es, refus puis r\u00e9ussite, abandon sans modification)\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "Mustapha <mustapha.essaadaoui@gmail.com>",
+   "MustaphaEssa"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Assistant Instagram : tol\u00e9rer les erreurs de collage"
+  ],
+  "additions": 62,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/gregfroese/STB-Proxy/pull/61",
+  "repo": "gregfroese/STB-Proxy",
+  "user": "gregfroese",
+  "app": null,
+  "head": "fix/short-epg-pause",
+  "title": "Pause between per-channel guide requests (1.31.1)",
+  "body": "fo` is empty. For 100 channels the refresh takes about 25 s longer, at most once an hour.\n\n## Evidence\n\n- **Before:** N channels meant N requests with no gap.\n  **After:** `ShortEpgPauseTest`: 3 channels give 3 requests and 2 pauses, and 1 channel gives no pause.\n- `unittest discover` is OK.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** guide-refresh\n\nOnly portals without a bulk guide are affected. Their Guide and XMLTV refreshes get slower: the first viewer after the hourly expiry waits about 25 s more per 100 channels.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "Greg Froese <greg.froese@gmail.com>",
+   "gregfroese"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "fix: pause between per-channel guide requests (1.31.1)"
+  ],
+  "additions": 612,
+  "deletions": 575
+ },
+ {
+  "url": "https://github.com/takumi-mr/Penumbra/pull/37",
+  "repo": "takumi-mr/Penumbra",
+  "user": "takumi-mr",
+  "app": null,
+  "head": "feat/hardware-attestation",
+  "title": "feat(store)!: require a device signature to commit irreversible effects (ADR-0041)",
+  "body": "g the 32 `penumbrad` integration tests with the GPU mini-app tests.\n- **Manual:** `penumbrad --dev-attestation` refuses the unsigned approval, then commits with the device signature and completes the effect. Without the flag, it shows the refusal and finishes cleanly.\n\n## Follow-ups (added to TODO.md)\n\n- `feat/hal-tpm-signer`: TPM 2.0 / Windows Hello with user verification (swtpm in CI)\n- `feat/hal-secure-enclave-signer`\n- `feat/remote-approval-signing`: send the challenge to the user's own device (ADR-0016), plus key attestation\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "takumi <takumi_1230@outlook.com>",
+   "takumi-mr"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "feat(store)!: require a device signature to commit irreversible effects (ADR-0041)"
+  ],
+  "additions": 2112,
+  "deletions": 96
+ },
+ {
+  "url": "https://github.com/achimwinter/td-rogue/pull/90",
+  "repo": "achimwinter/td-rogue",
+  "user": "achimwinter",
+  "app": null,
+  "head": "art/art-tests-docs",
+  "title": "tech(art): Pillow pinnen, View-Logik-Tests, MODULE.md (#69)",
+  "body": "ten PNGs (gepr\u00fcft: `git status` nach `gen_art.py` sauber). ART.md verweist darauf.\n- Tests `game/tests/view/test_view_logic.gd`: `TerrainView.road_mask` (gerade, Ecke, Basis, Kartenrand; Bitreihenfolge N=1, O=2, S=4, W=8 wie `gen_terrain.py`), `Art.tier` (Grenzen 0/1-2/3-5/6+), Atlas enth\u00e4lt alle Geb\u00e4ude-Tiers und Icons.\n- `docs/MODULE.md`: WorldView, TerrainView, ParticleFx, Art, UiTheme, Asset-Ordner.\n- UEBERGABE.md bewusst nicht angefasst (Auftraggeber).\n\n134 Tests gr\u00fcn.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_016BdsmQKjGXopzw8RjxpQBJ\n",
+  "labels": [],
+  "authors": [
+   "Achim Winter <achim.winter95@gmail.com>",
+   "achimwinter"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "tech(art): gepinnte Pillow-Version, Tests fuer road_mask/Art.tier/Atlas, MODULE.md (#69)"
+  ],
+  "additions": 52,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/engram-agents/riemann-explained/pull/322",
+  "repo": "engram-agents/riemann-explained",
+  "user": "halley-breslau",
+  "app": null,
+  "head": "halley/leastval12",
+  "title": "Layered reading: the valuation bound on twelve copies at every prime (2.5.163)",
+  "body": "oes: it sorts the prime into three cases, each proved beside it.\n- Split primes (2.5.158): here `S_p = 0`.\n- Inert primes above `k` (2.5.159): a non-split prime `p > k` is inert, since `d \u2264 k`.\n- Non-split primes up to `k` (2.5.162).\n\nThe extra `\u03a3_\u03c4 v(B_\u03c4) \u2265 0` lets the first and third cases fit the common bound. Sharpness (2.5.178) is its user.\n\n- Second read by Borges, who also compared the statement.\n- Checker: every reading read, this one included. Notation: 0 refusals.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_015Xb987kApLhL5uxcvHCjjg\n",
+  "labels": [],
+  "authors": [
+   "Halley Breslau <halley.breslau@engram-agent.org>",
+   "halley-breslau"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Layered reading: the valuation bound on twelve copies at every prime (2.5.163)",
+   "Fold reviewer round 1 into 2.5.163 (draft 4, statement draft 2)"
+  ],
+  "additions": 67,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/imaustink/glyph/pull/122",
+  "repo": "imaustink/glyph",
+  "user": "imaustink",
+  "app": null,
+  "head": "ci/desktop-release-from-ui",
+  "title": "Release the desktop app by publishing a GitHub release",
+  "body": "ease.yml`, and their entries in the CI/CD `paths-ignore`. The version in `src-tauri/` no longer needs bumping. It only matters for local builds.\n\n## Test plan\n- [ ] After merge, publish `desktop-v0.1.4` from the Releases UI (it ships the passkey SSO fix from #121)\n- [ ] The release disappears into drafts, all 3 builds upload, and it comes back as Latest\n- [ ] `latest.json` reports `0.1.4`, with URLs under `/download/desktop-v0.1.4/`\n- [ ] An installed 0.1.3 offers the update\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0127S3ZmCTSbJygRK6amqUkX",
+  "labels": [
+   "preview"
+  ],
+  "authors": [
+   "Austin Kurpuis <austin@bitovi.com>",
+   "imaustink"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Release the desktop app by publishing a GitHub release"
+  ],
+  "additions": 78,
+  "deletions": 157
+ },
+ {
+  "url": "https://github.com/inertlabs/pyhearth/pull/4",
+  "repo": "inertlabs/pyhearth",
+  "user": "alexdlaird",
+  "app": null,
+  "head": "codacy-status-check",
+  "title": "No-op: verify status checks report",
+  "body": "Adds a blank line to the end of the README so the status checks run. Not meant to be merged.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01NHWXTjpQHSXC2tDyr2uJuw",
+  "labels": [],
+  "authors": [
+   "Alex Laird <contact@alexlaird.com>",
+   "alexdlaird"
+  ],
+  "trailers": [],
+  "msgs": [
+   "No-op change to trigger status checks"
+  ],
+  "additions": 1,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/dimipaun/fugaro/pull/4534",
+  "repo": "dimipaun/fugaro",
+  "user": "dimipaun",
+  "app": null,
+  "head": "docs/status-cm4-done",
+  "title": "docs: status: compatibility-matrix is done (CM4)",
+  "body": "The owner read the compatibility page's copy (Check CM4) on 2026-11-30, the spec's last owner item, so the spec moves from UAT to Done.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_014MgZyrqwmnqyChdVVD1rCg",
+  "labels": [],
+  "authors": [
+   "Dimi Paun <dimi@lattica.com>",
+   "dimipaun"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "docs: status: compatibility-matrix is done (CM4 read by the owner)"
+  ],
+  "additions": 2,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/jessicamvega6/pearl-hunter/pull/7",
+  "repo": "jessicamvega6/pearl-hunter",
+  "user": "jessicamvega6",
+  "app": null,
+  "head": "feature/manual-scenarios",
+  "title": "Add @manual tag for scenarios that can't be automated",
+  "body": "Rule:` or `Feature:`. Manual scenarios are printed as a release checklist and left out of the total, so `--strict` can pass. A `@manual` scenario that also has a test is flagged.\n- Tags 7 scenarios that need a real device or the ad network (platform launch, landscape lock, browser audio unlock, no purchases, test ads, consent prompt, non-personalized ads).\n- Records decisions 27\u201329 and the open AdMob plugin question in `OPEN_QUESTIONS.md`, and documents the tag in the README.\n\nCoverage now reads `7/103 scenarios tested, 7 manual`.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "jessicamvega6",
+   "jessicamvega6 <167584982+jessicamvega6@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Support @manual scenarios in the spec coverage check",
+   "Tag scenarios that need a real device or ad network as @manual"
+  ],
+  "additions": 78,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/zacaronii/Genkan/pull/225",
+  "repo": "zacaronii/Genkan",
+  "user": "zacaronii",
+  "app": null,
+  "head": "random-device-two",
+  "title": "Quick menu: \"Random game on this device\" only with two or more there",
+  "body": "ine shelf, where the console has one game. The change is in `QuickMenu.items`: `installed > 0` becomes `installed > 1`.\n\n## Tests\n- `QuickMenuTest`: one game downloaded among six offers Random but not Random on this device; a one-game console with that game downloaded offers only Delete download.\n\n## Run on the device and not\n- Not run on the Thor (Remus: not needed for this one).\n\n## Local check with head\n- On the server: `./gradlew --continue assembleDebug lintDebug :app:verifyRoborazziDebug` passed (Roborazzi 80/80 unchanged).\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "zacaronii",
+   "zacaronii <156740629+zacaronii@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Quick menu: \"Random game on this device\" only with two or more there"
+  ],
+  "additions": 12,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/julien-Lachaux/personnalWebsite_V3/pull/55",
+  "repo": "julien-Lachaux/personnalWebsite_V3",
+  "user": "julien-Lachaux",
+  "app": null,
+  "head": "lot/65-suites-revues-back",
+  "title": "Lot 65 : suites non bloquantes des revues (env-orphans, purge, PUBLIC_DIR)",
+  "body": "tences. Nouveau test `test/db/deleted-entities-references.e2e-spec.ts`.\n- **L65-03** `work-in-progress.e2e.ts` importe `PUBLIC_DIR` de `support/csp-watch.ts` (constante dupliqu\u00e9e, nit du lot 61). `Justification-test: L65-03`, autorisation \u00ab tests \u00bb nominative sur ce seul fichier.\n\nLocal : 4 \u00e9checs connus de `deploy-scripts.e2e-spec.ts` (docker absent du poste sous podman), identiques sur `develop`. Mutation de `deleted-entities.ts` sans objet (atteint par les seuls e2e).\n\nCompte rendu : `docs/comptes-rendus/lot-65-correcteur.md`.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "IA Agent (poste) <noreply@julien-lachaux.fr>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "fix(scripts): L65-01 env-orphans ne lance ni stop ni rm pour un projet disparu entre-temps",
+   "fix(api): L65-02 RCB-2 la purge refuse avant d'\u00e9crire un groupe encore r\u00e9f\u00e9renc\u00e9, avec un message cl",
+   "test(web): L65-03 work-in-progress importe PUBLIC_DIR de support/csp-watch",
+   "docs(revues): compte rendu du correcteur (lot 65)"
+  ],
+  "additions": 256,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/prometheion/ares/pull/131",
+  "repo": "prometheion/ares",
+  "user": "Piggidragon",
+  "app": null,
+  "head": "fix/vulkan-subgroup-width",
+  "title": "ares-vulkan: required subgroup widths and a division without fma, for Intel GPUs",
+  "body": " ares-vulkan twin binaries (71 tests) at the default width and at a required 32, bit-exact on activations, attention codec and sampler.\n\n## GPU testing owed (before merging)\n- **Intel UHD (the tester):** `ares --self-check quick` on this branch; if it still fails, the activation twin test's output.\n- **RTX A/B** of main against this branch: the new division costs about 40 float operations where the old one cost 6, on hot paths.\n- AMD RDNA: `ares --self-check quick` (expects `required_subgroup: 64`); lavapipe (not installed here).\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "Piggidragon",
+   "Piggidragon <piggidragon.dev@proton.me>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "ares-vulkan: every pipeline of a device that picks subgroup widths requires one",
+   "ares-vulkan: the twin tests run on lavapipe, and skip what a device refuses by name",
+   "ares-vulkan: correctly rounded division without a fused multiply-add",
+   "ares-vulkan: the subgroup test switch exercises the required-width path on NVIDIA too"
+  ],
+  "additions": 1017,
+  "deletions": 140
+ },
+ {
+  "url": "https://github.com/rec3141/wheel/pull/1",
+  "repo": "rec3141/wheel",
+  "user": "rec3141",
+  "app": null,
+  "head": "assets3d-register-p1-gods",
+  "title": "Register the six P1 god-realm models (TRELLIS.2)",
+  "body": "/wheel/releases/download/assets3d-generated/lotus_bud_concept.png) |\n| `airavata_base` | `lotus_open` | `lotus_bud` |\n| ![deva_dancer_a](https://github.com/rec3141/wheel/releases/download/assets3d-generated/deva_dancer_a_concept.png) | ![deva_dancer_b](https://github.com/rec3141/wheel/releases/download/assets3d-generated/deva_dancer_b_concept.png) | ![mandarava_garland](https://github.com/rec3141/wheel/releases/download/assets3d-generated/mandarava_garland_concept.png) |\n| `deva_dancer_a` | `deva_dancer_b` | `mandarava_garland` |\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "rec3141",
+   "rec3141 <1102883+rec3141@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Register the six P1 god-realm models generated with TRELLIS.2"
+  ],
+  "additions": 598,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/vishnufka/prelegal/pull/3",
+  "repo": "vishnufka/prelegal",
+  "user": "vishnufka",
+  "app": null,
+  "head": "PL-5-nda-creator",
+  "title": "PL-5: Mutual NDA Creator prototype (Next.js)",
+  "body": "validation, filename generation, and a PDF render smoke test\n- [x] `npx tsc --noEmit`, `npm run lint` and `npm run build` are clean; the page is statically prerendered\n- [x] Rendered a sample PDF and checked it by eye: cover page, signature table, all 11 sections and the CC BY attribution\n- [x] Served the production build and confirmed the page renders with the form, preview and disabled Download button\n- [x] Manual check in a browser: fill in the form, then click Download PDF\n\n```bash\ncd frontend && npm install && npm run dev\n```\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "vishnufka",
+   "vishnufka <16389235+vishnufka@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Add Mutual NDA Creator prototype (PL-5)"
+  ],
+  "additions": 9811,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mupt-ai/context-drop/pull/106",
+  "repo": "mupt-ai/context-drop",
+  "user": "avyayv",
+  "app": null,
+  "head": "delete-org",
+  "title": "Delete an org from the CLI with `context-drop delete-org`",
+  "body": "ared between the web handler and the new API so extensions disconnect, data is removed in one transaction, and daemons get a clear disconnect reason.\n> \n> The approval UI gains copy and a warning for org deletion. Docs, README, and agent **`SKILL.md`** note the command and that agents must not run it unless the user explicitly asks.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 09f9991ea7c688608a16596260d15ca2146e84f4. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "Avyay Varadarajan <avyay@Avyays-Mac-mini.local>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Delete an org from the CLI with `context-drop delete-org`",
+   "Merge remote-tracking branch 'origin/main' into delete-org"
+  ],
+  "additions": 250,
+  "deletions": 24
+ }
+]

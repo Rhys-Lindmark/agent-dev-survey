@@ -1,0 +1,662 @@
+[
+ {
+  "url": "https://github.com/chronicle/content-hub/pull/1503",
+  "repo": "chronicle/content-hub",
+  "user": "jayapradha-p",
+  "app": null,
+  "head": "vulnerability_fix",
+  "title": "[Buganizer ID: 590791332] [CodeQL] Power-Ups / Email Utilities - Fix ReDoS (#14825) and Incomplete URL Substring Sanitiz",
+  "body": "le or description (e.g., \"Internal Buganizer ID: 123456789\" or \"Related Buganizer: go/buganizer/123456789\").\n- [x] I have ensured that all internal discussions and PII related to this work remain in Buganizer.\n- [x] I have tagged the PR with one or more labels that reflect the pull request purpose.\n\n---\n\n## Screenshots (If Applicable)\n\nIf your changes involve UI or visual elements, please include screenshots or GIFs here.\nEnsure any sensitive data is redacted or generalized.\n\n---\n\n## Further Comments / Questions\n\nAny additional comments, questions, or areas where you'd like specific feedback.\n",
+  "labels": [
+   "power-up"
+  ],
+  "authors": [
+   "Sahithya1357",
+   "Sahithya1357 <marthasahithya@google.com>",
+   "jayapradha-p",
+   "jayapradha-p <jayapradhap@google.com>",
+   "jayapradhap <jayapradhap@google.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[CodeQL] Power-Ups / Email Utilities - Fix ReDoS (#14825) and Incomplete URL Substring Sanitization",
+   "Merge branch 'main' into vulnerability_fix",
+   "Reolved PR comments",
+   "Merge branch 'main' into vulnerability_fix",
+   "Merge branch 'main' into vulnerability_fix"
+  ],
+  "additions": 151,
+  "deletions": 25
+ },
+ {
+  "url": "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/253",
+  "repo": "prgrms-be-devcourse/NBE12-14-final-sour",
+  "user": "hunhee99",
+  "app": null,
+  "head": "feat/payment-in-progress-resolve",
+  "title": "feat: IN_PROGRESS\ub85c \ub0a8\uc740 \uacb0\uc81c\ub97c \ud1a0\uc2a4 \uacb0\uc81c \ud0a4 \uc870\ud68c\ub85c \ud655\uc815\ud558\ub294 \uc2a4\ucf00\uc904\ub7ec \ucd94\uac00",
+  "body": " (`application.yaml`). \ud14c\uc2a4\ud2b8 \uc124\uc815\uc740 `scheduling.enabled: false`\ub77c \ucd94\uac00\ud558\uc9c0 \uc54a\uc74c\n- \uc2b9\uc778 \ud638\ucd9c\uc758 \ub3d9\uc791 \ubcc0\uacbd 2\uac1c\n  - 404 `NOT_FOUND_MERCHANT`: \uc9c0\uae08\uae4c\uc9c0\ub294 400 \uac70\uc808\ub85c \uc751\ub2f5\ud588\uace0, \uc774\uc81c \ud0a4 \uc624\ub958\ub85c 500 \uc751\ub2f5 (\uc8fc\ubb38\uc740 \ub458 \ub2e4 ABORTED)\n  - 403 `FORBIDDEN_CONSECUTIVE_REQUEST`: \uc9c0\uae08\uae4c\uc9c0\ub294 \uc8fc\ubb38\uc744 ABORTED\ub85c \ub2eb\uace0 400 \uc751\ub2f5, \uc774\uc81c IN_PROGRESS\ub85c \ub450\uace0 202 \uc751\ub2f5 \ud6c4 \uc774 \uc2a4\ucf00\uc904\ub7ec\uac00 \ud655\uc815\n- \ud655\uc815 \uac74\uc218\ub294 \"\ud655\uc815\uc744 \uc2dc\ub3c4\ud55c \uac74\uc218\"\uc5d0 \uac00\uae4c\uc6c0. \uc694\uccad \uc2a4\ub808\ub4dc\uac00 \uba3c\uc800 \ud655\uc815\ud574 \uc870\uac74\ubd80 UPDATE\uac00 0\ud589\uc774\uc5b4\ub3c4 1\ub85c \uc148 (\ub85c\uadf8\uc6a9)\n- \ud6c4\uc18d \uc774\uc288\ub85c \ub0a8\uae38 \uac83: \ud1a0\uc2a4 `failure.message`\ub294 \ucd5c\ub300 510\uc790\uc778\ub370 `payment.fail_message`\ub294 `VARCHAR(255)`. \ub118\uc73c\uba74 `abortConfirm`\uc774 \uc2e4\ud328\ud558\uace0 \uadf8 \uc8fc\ubb38\uc740 \ub9e4 \ud68c\ucc28 \uc7ac\uc2dc\ub3c4\ud558\uba70 \uacc4\uc18d \uc2e4\ud328\ud568 (\uc2b9\uc778 \uacbd\ub85c\uc5d0\ub3c4 \uc788\ub294 \uae30\uc874 \ubb38\uc81c)\n- \ud1a0\uc2a4 \uc7a5\uc560\ub85c IN_PROGRESS\uac00 \ub9ce\uc774 \uc313\uc774\uba74 \uc870\ud68c\ub97c \ud55c\uaebc\ubc88\uc5d0 \ubcf4\ub0b4\ubbc0\ub85c \ubc18\ubcf5 \uc694\uccad \ucc28\ub2e8\uc744 \ubc1b\uc744 \uc218 \uc788\uc74c. \ucc28\ub2e8\ub41c \uc8fc\ubb38\uc740 \uacb0\uacfc \ubaa8\ub984\uc73c\ub85c \ub450\uace0 \ub2e4\uc74c \ud68c\ucc28\uc5d0 \uc7ac\uc2dc\ub3c4\n ",
+  "labels": [],
+  "authors": [
+   "HunheeChoi <67158609+hunhee99@users.noreply.github.com>",
+   "hunhee99"
+  ],
+  "trailers": [],
+  "msgs": [
+   "test: \uc0c1\uc810 \uc815\ubcf4 \uc5c6\uc74c(NOT_FOUND_MERCHANT) \uc751\ub2f5\uc744 \ud0a4 \uc624\ub958\ub85c \ubd84\ub958\ud558\ub294\uc9c0 \ud655\uc778\ud558\ub294 \ud14c\uc2a4\ud2b8 \ucd94\uac00",
+   "fix: \ud1a0\uc2a4 NOT_FOUND_MERCHANT \uc751\ub2f5\uc744 \uac70\uc808\uc774 \uc544\ub2cc \ud0a4 \uc624\ub958\ub85c \ubd84\ub958",
+   "test: \uacb0\uc81c \ud0a4 \uc870\ud68c \uacb0\uacfc\uac00 DONE\uc774\uba74 APPROVED\ub97c \ubc18\ud658\ud558\ub294\uc9c0 \ud655\uc778\ud558\ub294 \ud14c\uc2a4\ud2b8 \ucd94\uac00",
+   "feat: \uacb0\uc81c \ud0a4\ub85c \ud1a0\uc2a4 \uacb0\uc81c\ub97c \uc870\ud68c\ud558\ub294 lookup \uba54\uc11c\ub4dc \ucd94\uac00",
+   "test: \uacb0\uc81c \ud0a4 \uc870\ud68c \uacb0\uacfc\uac00 ABORTED\uba74 \ud1a0\uc2a4 \uc2e4\ud328 \ucf54\ub4dc\u00b7\uba54\uc2dc\uc9c0\ub85c REJECTED\ub97c \ubc18\ud658\ud558\ub294\uc9c0 \ud655\uc778\ud558\ub294 \ud14c\uc2a4\ud2b8 \ucd94\uac00"
+  ],
+  "additions": 518,
+  "deletions": 35
+ },
+ {
+  "url": "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/251",
+  "repo": "prgrms-be-devcourse/NBE12-14-final-sour",
+  "user": "PHH1123",
+  "app": null,
+  "head": "feat/monitoring-server",
+  "title": "[feat] \ubaa8\ub2c8\ud130\ub9c1 \uc11c\ubc84 \uad6c\ucd95",
+  "body": " \u2192 200, 8080 `/actuator/prometheus` \u2192 404\n  - Prometheus \ub300\uc0c1 `app`\u00b7`prometheus` \ubaa8\ub450 up\n  - \ub300\uc2dc\ubcf4\ub4dc \ud328\ub110 \ucffc\ub9ac \uc804\ubd80 \uc2e4\ud589, \uc694\uccad\uc744 \ubcf4\ub0b8 \ub4a4 \ucd08\ub2f9 \uc694\uccad\u00b7p95\u00b7\ud799 \uc0ac\uc6a9\ub960\uc774 \ud654\uba74\uc5d0 \ucc0d\ud788\ub294 \uac83 \ud655\uc778\n\n## \ud83d\udc40 \ub9ac\ubdf0 \ud3ec\uc778\ud2b8\n- `/actuator/health`\ub3c4 \uc774\uc81c 8081\uc5d0\uc11c\ub9cc \uc751\ub2f5\ud55c\ub2e4. 8080\uc758 health\ub97c \uc4f0\ub294 \uacf3\uc740 \uc800\uc7a5\uc18c\u00b7\ud14c\ub77c\ud3fc\uc5d0\uc11c \ucc3e\uc9c0 \ubabb\ud588\ub2e4\n- \uad00\ub9ac \ud3ec\ud2b8\uc5d0\ub3c4 Spring Security \ud544\ud130\uac00 \uac78\ub824\uc11c `/actuator/prometheus`\ub97c permitAll\uc5d0 \ub123\uc5c8\ub2e4. 8080\uc5d0\uc11c\ub294 actuator\uac00 \uc544\uc608 \uc5c6\ub2e4 (404)\n- `ContainerImageVersionTest`\ub294 \ub8e8\ud2b8 `compose.yaml`\uc758 `services`\ub9cc \ube44\uad50\ud558\ubbc0\ub85c `include`\ud55c \ubaa8\ub2c8\ud130\ub9c1 \uc11c\ube44\uc2a4\uc640 \ubb34\uad00\ud558\ub2e4\n\n## \u26a0\ufe0f \ucc38\uace0\n- \ud658\uacbd \ubcc0\uc218: `MANAGEMENT_SERVER_PORT` (\uc120\ud0dd, \uae30\ubcf8 8081)\n- \ud5a5\ud6c4 \ud574\uc57c \ud560 \uc77c\n  - \uc54c\ub9bc: \uc54c\ub9bc \uaddc\uce59\uc744 \uc815\ud558\uace0 Slack\uc5d0 \uc5f0\ub3d9\n  - \ud300\uc6d0 Grafana \uacc4\uc815\n  - \ucee4\uc2a4\ud140 \uc9c0\ud45c: \ud074\ub9ad \ubc30\uce58 \ucc98\ub9ac \uc2dc\uac04, Lua \uc2a4\ud06c\ub9bd\ud2b8 \uc9c0\uc5f0 \uac19\uc740 \ube44\uc988\ub2c8\uc2a4 \uc9c0\ud45c \ucd94\uac00",
+  "labels": [],
+  "authors": [
+   "PHH1123",
+   "PHH1123 <gsjh2001@koreatech.ac.kr>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat: \ub85c\uceec \ubaa8\ub2c8\ud130\ub9c1 \uc11c\ubc84 \ucd94\uac00",
+   "chore: README Terraform Link \ucd94\uac00",
+   "Merge branch 'dev' of https://github.com/prgrms-be-devcourse/NBE12-14-final-sour into feat/monitorin",
+   "fix: Gemini \ucf54\ub4dc \ub9ac\ubdf0 \uc218\uc815"
+  ],
+  "additions": 885,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/GoogleCloudPlatform/gcs-analytics-core/pull/526",
+  "repo": "GoogleCloudPlatform/gcs-analytics-core",
+  "user": "dheerajsngh",
+  "app": null,
+  "head": "feat/gcs-fs-rename",
+  "title": "feat(client): implement rename in GcsFileSystem and NamespaceStrategy",
+  "body": "hat improves performance\n- [ ] `test`: Adding missing tests or correcting existing tests\n- [ ] `chore`: Changes to the build process or auxiliary tools and libraries such as documentation generation\n\n## Description\n\n### What?\n[Describe the changes made in this PR]\n\n### Why?\n[Explain the rationale behind these changes]\n\n## Checklist\n\n- [ ] PR title follows [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat(core): ...`)\n- [ ] All files include the Apache License 2.0 header\n- [ ] Documentation has been updated to reflect changes\n\n---\n*Generated/Assisted by Agent? [Yes/No]*\n",
+  "labels": [],
+  "authors": [
+   "Dheeraj Singh <dheerajsinghh@google.com>",
+   "dheerajsngh"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(client): implement delete in GcsFileSystem and NamespaceStrategy",
+   "feat(client): batch object deletes over HTTP as hadoop-connectors does",
+   "feat(client): implement rename in GcsFileSystem and NamespaceStrategy"
+  ],
+  "additions": 5644,
+  "deletions": 78
+ },
+ {
+  "url": "https://github.com/GoogleCloudPlatform/gcs-analytics-core/pull/525",
+  "repo": "GoogleCloudPlatform/gcs-analytics-core",
+  "user": "dheerajsngh",
+  "app": null,
+  "head": "feat/gcs-fs-delete",
+  "title": "feat(client): implement delete in GcsFileSystem and NamespaceStrategy",
+  "body": "hat improves performance\n- [ ] `test`: Adding missing tests or correcting existing tests\n- [ ] `chore`: Changes to the build process or auxiliary tools and libraries such as documentation generation\n\n## Description\n\n### What?\n[Describe the changes made in this PR]\n\n### Why?\n[Explain the rationale behind these changes]\n\n## Checklist\n\n- [ ] PR title follows [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat(core): ...`)\n- [ ] All files include the Apache License 2.0 header\n- [ ] Documentation has been updated to reflect changes\n\n---\n*Generated/Assisted by Agent? [Yes/No]*\n",
+  "labels": [],
+  "authors": [
+   "Dheeraj Singh <dheerajsinghh@google.com>",
+   "dheerajsngh"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(client): implement delete in GcsFileSystem and NamespaceStrategy",
+   "feat(client): batch object deletes over HTTP as hadoop-connectors does",
+   "docs(client): correct the names of the batch options",
+   "fix(client): harden batched object delete retries, validation, and interrupts"
+  ],
+  "additions": 3163,
+  "deletions": 71
+ },
+ {
+  "url": "https://github.com/cognitedata/cognite-grafana-datasource/pull/736",
+  "repo": "cognitedata/cognite-grafana-datasource",
+  "user": "evertoncolling",
+  "app": null,
+  "head": "backend/08-datapoint-frames",
+  "title": "Convert backend datapoints to Grafana frames",
+  "body": "ins aggregate buckets that overlap the dashboard window. Limit and calculation warnings appear as Grafana notices, including when there are no state series to display.\n\n## Verification\n\n- Compared complete Go SDK frames in tests, including timestamps, field types, nullable values, mappings, labels, units, notices, and query reference IDs.\n- Ran Go vet and the full Go test suite three times with the race detector in Docker.\n\nThis step implements frame conversion. Protobuf decoding follows in the next PR. Live CDF and browser comparisons follow when a backend query handler calls the converter.\r\n",
+  "labels": [],
+  "authors": [
+   "Everton Colling <evertoncolling@gmail.com>",
+   "evertoncolling"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Convert backend datapoints to Grafana frames",
+   "Preserve numeric fallbacks and index state buckets during frame conversion"
+  ],
+  "additions": 558,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/flutter/flutter/pull/197584",
+  "repo": "flutter/flutter",
+  "user": "walley892",
+  "app": null,
+  "head": "sdf-batch-stats",
+  "title": "instancing test",
+  "body": "s://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md#features-we-expect-every-widget-to-implement\n[CLA]: https://cla.developers.google.com/\n[flutter/tests]: https://github.com/flutter/tests\n[flutter/website]: https://github.com/flutter/website\n[breaking change policy]: https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#handling-breaking-changes\n[Discord]: https://github.com/flutter/flutter/blob/main/docs/contributing/Chat.md\n[Data Driven Fixes]: https://github.com/flutter/flutter/blob/main/docs/contributing/Data-driven-Fixes.md\n",
+  "labels": [
+   "engine",
+   "e: impeller",
+   "CICD"
+  ],
+  "authors": [
+   "Evan Walley <evanwall@buffalo.edu>",
+   "walley892"
+  ],
+  "trailers": [],
+  "msgs": [
+   "instancing test"
+  ],
+  "additions": 1285,
+  "deletions": 67
+ },
+ {
+  "url": "https://github.com/GoogleCloudPlatform/DataflowTemplates/pull/4652",
+  "repo": "GoogleCloudPlatform/DataflowTemplates",
+  "user": "aasthabharill",
+  "app": null,
+  "head": "fix/tall-table-lt-timeout",
+  "title": "LT: raise DataStreamToSpannerTallTableLT timeout from 7h to 9h temporarily",
+  "body": " 1h20m of headroom. The scheduled runs since then show more spread than that suggested:\r\n\r\n| Scheduled run | Result | End to end test time |\r\n|---|---|---|\r\n| 2026-11-10 | pass | 5h27m |\r\n| 2026-11-17 | timeout | 7h limit reached |\r\n| 2026-11-24 | pass | 6h28m |\r\n\r\nThe Dataflow job for the 11-17 run logged retryable Spanner write errors and no permanent ones, which points to a slow run and not to lost rows. \r\n\r\nNote:\r\n- It does not address why the runtime varies. This is just a TEMPORARY solution to keep the LT suite from failing while I investigate the real underlying issue for this failure\r\n",
+  "labels": [
+   "size/XS",
+   "bug-fix"
+  ],
+  "authors": [
+   "aasthabharill",
+   "aasthabharill <77983396+aasthabharill@users.noreply.github.com>",
+   "aasthabharill <aasthabharill4@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "test: raise DataStreamToSpannerTallTableLT timeout from 7h to 9h",
+   "Update DataStreamToSpannerTallTableLT.java"
+  ],
+  "additions": 1,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/GoogleCloudPlatform/DataflowTemplates/pull/4651",
+  "repo": "GoogleCloudPlatform/DataflowTemplates",
+  "user": "aasthabharill",
+  "app": null,
+  "head": "test/datastream-lt-log-row-counts",
+  "title": "test(lt): log Spanner row counts while Datastream to Spanner LTs wait",
+  "body": "eamToSpannerLTBase` now logs one summary line every time it polls (every 5 minutes):\n\n```\n3 of 10 tables have the expected row count in Spanner. Not yet met (rows/expected): person4=6123456/6500000, ...\n```\n\nThe line names at most 10 tables that are short, then says how many more there are. This keeps it to one line per poll for `DataStreamToSpanner5kTablesLT`, which has 5,000 tables.\n\nThe row count queries were already being run on each poll, and the pass/fail logic is unchanged.\n\n## Testing\n\nCompiles with `mvn test-compile -pl v2/datastream-to-spanner -am`. Not exercised in a load test run.\n",
+  "labels": [
+   "size/M",
+   "improvement"
+  ],
+  "authors": [
+   "aasthabharill",
+   "aasthabharill <aasthabharill4@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "test: log Spanner row counts while Datastream load tests wait"
+  ],
+  "additions": 37,
+  "deletions": 18
+ },
+ {
+  "url": "https://github.com/GoogleCloudPlatform/DataflowTemplates/pull/4650",
+  "repo": "GoogleCloudPlatform/DataflowTemplates",
+  "user": "aasthabharill",
+  "app": null,
+  "head": "fix/lt-monitoring-retry",
+  "title": "fix(it): retry transient Cloud Monitoring errors when reading load test metrics",
+  "body": "TED` and `ABORTED` are left out on purpose: a quota error may not clear within the backoff window, and `ABORTED` is not expected from a read-only call.\n\nThe 1s to 32s range comes from the guide. The guide does not give a retry count or a jitter amount, so 6 retries (enough for the last wait to reach 32s) and 25% jitter are our choice. Only `INTERNAL` has been seen in a real run so far.\n\n## Testing\n\nNew `MonitoringClientTest` covers: retry then success, an error while paging, no retry on `RESOURCE_EXHAUSTED`, and giving up after 6 retries.\n\nThe change has not been exercised in a load test run.\n",
+  "labels": [
+   "size/L",
+   "bug-fix"
+  ],
+  "authors": [
+   "aasthabharill",
+   "aasthabharill <aasthabharill4@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "test: retry transient Cloud Monitoring errors when reading load test metrics",
+   "fix(it): use the Cloud Monitoring guide's backoff for metric read retries",
+   "fix(it): trim the retry backoff comment",
+   "fix(it): log transient Monitoring errors without the stack trace",
+   "fix(it): cap total retry time for Monitoring reads and import Duration"
+  ],
+  "additions": 245,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/openconfig/featureprofiles/pull/6356",
+  "repo": "openconfig/featureprofiles",
+  "user": "AmrNJ",
+  "app": null,
+  "head": "dut-testbed-standalone-nongreen",
+  "title": "Update 15 DUT-only tests from TESTBED_DUT_ATE_2LINKS to to TESTBED_DUT",
+  "body": "gAuthenFailMulti`, `AccountingAuthenFailUni`, `AccountingPrivEscalation`, `RecordSubscribeIdleTimeout`, `RecordSubscribeIdleTimeoutDoA`)\n- 6 `feature/gnsi/certz/tests/*` (`baseline`, `client_certificates`, `server_certificate_rotation`, `server_certificates`, `trust_bundle`, `trust_bundle_rotation`)\n- 2 `feature/security/attestz/tests/*` (`enrollz_tpm12`, `enrollz_tpm20_hmac`)\n- 1 `feature/gnoi/os/tests/osinstall` (configures `dut.Port(\"port1\")` and checks `gnmi.LookupConfig` without awaiting `OperStatus == UP` or using an ATE)\nUpdating `metadata.textproto` to `TESTBED_DUT`\n\nRefs: b/583393045.",
+  "labels": [
+   "waiting-on-author"
+  ],
+  "authors": [
+   "AMRNJ <amrithanj@google.com>",
+   "AmrNJ"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Update 15 standalone/non-green DUT-only tests from TESTBED_DUT_ATE_2LINKS to TESTBED_DUT"
+  ],
+  "additions": 15,
+  "deletions": 15
+ },
+ {
+  "url": "https://github.com/GoogleCloudPlatform/cluster-toolkit/pull/6779",
+  "repo": "GoogleCloudPlatform/cluster-toolkit",
+  "user": "vikramvs-gg",
+  "app": null,
+  "head": "multinic-a4x",
+  "title": "feat(managed-lustre): Multi-NIC support for A4X and A4X Max Slurm blueprints, plus boot-time reliability fixes",
+  "body": "lob/develop/examples/machine-learning/a4x-highgpu-4g/a4xhigh-slurm-blueprint.yaml#L36) (aci-gpu-u2404-slurm-2605-cuda-132-nvidia-595-arm64) limits Lustre read throughput because its kernel uses 4 KiB memory pages. On the same node, with the same Lustre client and storage, booting the 64 KiB page kernel (`7.0.0-1017-gcp-64k`) raised reads by 35\u201340%, from about 19 to about 27\u201331 GB/s. A4X-Max already uses the 64 KiB page kernel and doesn't have this limit.\r\n\r\nWe will wait for a 64 KiB-page image. When it's available, only `instance_image` in the A4X blueprint needs to change.\r\n\r\nCloud-Docs: none",
+  "labels": [
+   "release-module-improvements",
+   "release-breaking-changes"
+  ],
+  "authors": [
+   "Vivek Vikram Singh <vikramvs@google.com>",
+   "vikramvs-gg"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(managed-lustre): Multi-NIC support for A4X and A4X Max Slurm blueprints, plus boot-time reliabi",
+   "Merge branch 'develop' into multinic-a4x",
+   "fix(managed-lustre): address review comments on A4X Max LNet",
+   "Merge branch 'develop' into multinic-a4x",
+   "addressing review comments"
+  ],
+  "additions": 442,
+  "deletions": 179
+ },
+ {
+  "url": "https://github.com/cognitedata/toolkit/pull/3666",
+  "repo": "cognitedata/toolkit",
+  "user": "doctrino",
+  "app": null,
+  "head": "warning-sidecare-files",
+  "title": "[CDF-29013] \ud83d\udc1b Warning sidecar files",
+  "body": "# Description\n\n### Before\n<img width=\"1432\" height=\"896\" alt=\"image\" src=\"https://github.com/user-attachments/assets/41ab5953-ff3f-4f65-8c61-9ac23e619ea3\" />\n\n### After\n<img width=\"1069\" height=\"502\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d12da72e-3a61-4553-b8ff-1ea31ff65638\" />\n\n## Bump\n\n- [x] Patch\n- [ ] Skip\n\n## Changelog\n\n### Fixed\n\n- When running `cdf build`, Toolkit no longer gives a warning for sidecar files. For example, if you have Agent tools split into separate tool files.\n",
+  "labels": [],
+  "authors": [
+   "anders-albert <anders0albert@gmail.com>",
+   "doctrino"
+  ],
+  "trailers": [],
+  "msgs": [
+   "docs; improved docstrings",
+   "fix: do not warn about sidecar files",
+   "tests: added test",
+   "Address review comments"
+  ],
+  "additions": 48,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/vllm-project/vllm-ascend/pull/23871",
+  "repo": "vllm-project/vllm-ascend",
+  "user": "TimeFunny",
+  "app": null,
+  "head": "fp32-rmsnorm-fastpath-main",
+  "title": "[Feature] FP32 RMSNormCast with dtype-aware coexistence controls",
+  "body": "x] **Meaningful & reliable tests**: both forced directions are asserted elementwise against an FP64 golden, not just against tolerances; the exact operator arguments are asserted per route; the kernel-route choice has an assertion of its own.\n- [x] **Performance impact**: operator-level A/B re-run on this exact revision on A3 (cards 0-1) covering all 30 shape \u00d7 dtype cells and every applicable route, both speed and FP64-golden accuracy, two runs; raw JSON attached. Forced `tiled=1` was measured in a separate probe and is labelled as such in the validation record. Maintainer CI still required.\n",
+  "labels": [
+   "module:tests",
+   "module:ops",
+   "module:core",
+   "ci-run"
+  ],
+  "authors": [
+   "TimeFunny",
+   "TimeFunny <yangtao0823@live.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[Feature] FP32 compute support for the vllm-ascend RMSNorm operator"
+  ],
+  "additions": 1786,
+  "deletions": 87
+ },
+ {
+  "url": "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/250",
+  "repo": "prgrms-be-devcourse/NBE12-14-final-sour",
+  "user": "Lemnoideae",
+  "app": null,
+  "head": "dev",
+  "title": "main <- dev \ubcd1\ud569",
+  "body": "",
+  "labels": [],
+  "authors": [
+   "HunheeChoi <67158609+hunhee99@users.noreply.github.com>",
+   "Jaechoul Kim <aquan5584j@gmail.com>",
+   "Lemnoideae",
+   "Lemnoideae <aquan5584j@gmail.com>",
+   "PHH1123",
+   "PHH1123 <gsjh2001@koreatech.ac.kr>",
+   "hunhee99",
+   "lion1230",
+   "lion1230 <skgmldnjs8080@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "chore: Readme \uc2dc\uc2a4\ud15c \uc544\ud0a4\ud14d\ucc98 \uc218\uc815",
+   "test: \ud074\ub9ad \uc751\ub2f5 \uacc4\uc57d \uc13c\uc11c fixture\uc5d0 \uacf5\uaca9\u00b7\uc9c0\uc6d0 \ucd08 \ub2e8\uc704 \ud544\ub4dc \ubc18\uc601",
+   "feat: \ud65c\uc131 \ud6a8\uacfc\u00b7\uc0c1\uc810\u00b7\ubc29\uba85\ub85d\u00b7\ucc44\ud305\uc5d0\uc11c \uc548\ub0b4 \ubb38\uad6c\uc640 \uc218\ub3d9 \uc0c8\ub85c \uace0\uce68 \uc81c\uac70",
+   "feat: \ud074\ub9ac\ucee4 \ub808\ubca8\ud45c \uac01 \ub808\ubca8 \uc67c\ucabd\uc5d0 \ud074\ub9ac\ucee4 \uadf8\ub9bc \ud45c\uc2dc",
+   "feat: \ucea0\ud37c\uc2a4 \uc131\uc7a5 \ub85c\ub4dc\ub9f5\uc744 \uc0c1\uc138 \uc2a4\ud0ef \ucea0\ud37c\uc2a4 \uce78\uc758 \ud3bc\uce68\uc73c\ub85c \uc774\ub3d9"
+  ],
+  "additions": 2286,
+  "deletions": 795
+ },
+ {
+  "url": "https://github.com/randomizedcoder/flutter/pull/10",
+  "repo": "randomizedcoder/flutter",
+  "user": "randomizedcoder",
+  "app": null,
+  "head": "linux-preedit-cursor",
+  "title": "[linux] Convert the preedit cursor to UTF-16",
+  "body": "/github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md#features-we-expect-every-widget-to-implement\n[CLA]: https://cla.developers.google.com/\n[flutter/tests]: https://github.com/flutter/tests\n[flutter/website]: https://github.com/flutter/website\n[breaking change policy]: https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#handling-breaking-changes\n[Discord]: https://github.com/flutter/flutter/blob/main/docs/contributing/Chat.md\n[Data Driven Fixes]: https://github.com/flutter/flutter/blob/main/docs/contributing/Data-driven-Fixes.md\n\n\n\n",
+  "labels": [],
+  "authors": [
+   "randomizedcoder",
+   "randomizedcoder <dave.seddon.ca@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[linux] Add test: preedit cursor with non-BMP characters",
+   "[linux] Convert preedit cursor offset to UTF-16",
+   "[linux] Add test row: preedit cursor before the start"
+  ],
+  "additions": 256,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/randomizedcoder/flutter/pull/9",
+  "repo": "randomizedcoder/flutter",
+  "user": "randomizedcoder",
+  "app": null,
+  "head": "standard-codec-empty-list-alignment",
+  "title": "[engine] Write alignment for empty typed lists in StandardCodecSerializer",
+  "body": "://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md#features-we-expect-every-widget-to-implement\n[CLA]: https://cla.developers.google.com/\n[flutter/tests]: https://github.com/flutter/tests\n[flutter/website]: https://github.com/flutter/website\n[breaking change policy]: https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#handling-breaking-changes\n[Discord]: https://github.com/flutter/flutter/blob/main/docs/contributing/Chat.md\n[Data Driven Fixes]: https://github.com/flutter/flutter/blob/main/docs/contributing/Data-driven-Fixes.md\n\n",
+  "labels": [],
+  "authors": [
+   "Harry Terkelsen <1961493+harryterkelsen@users.noreply.github.com>",
+   "Joelle Mahfoud <joelle_mahfoud@live.com>",
+   "Kishan Rathore <34465683+rkishan516@users.noreply.github.com>",
+   "LouiseHsu",
+   "LouiseHsu <louisehsu@google.com>",
+   "Prasad  Navale <matoshri1420@gmail.com>",
+   "Ronit Rameja <120367427+master-wayne7@users.noreply.github.com>",
+   "Tom Anderson <tom.anderson@canonical.com>",
+   "andogq",
+   "engine-flutter-autoroll",
+   "engine-flutter-autoroll <engine-flutter-autoroll@skia.org>",
+   "flutter-pub-roller-bot",
+   "flutter-pub-roller-bot <137456488+flutter-pub-roller-bot@users.noreply.github.com>",
+   "flutteractionsbot",
+   "flutteractionsbot <154381524+flutteractionsbot@users.noreply.github.com>",
+   "harryterkelsen",
+   "joellemd",
+   "master-wayne7",
+   "prasad2512",
+   "rkishan516"
+  ],
+  "trailers": [
+   "Co-authored-by: Camille Simon <43054281+camsim99@users.noreply.github.com>",
+   "Co-authored-by: Harry Terkelsen <1961493+harryterkelsen@users.noreply.github.com>",
+   "Co-authored-by: LongCatIsLooong <31859944+LongCatIsLooong@users.noreply.github.com>",
+   "Co-authored-by: Reid Baker <1063596+reidbaker@users.noreply.github.com>",
+   "Co-authored-by: Reid Baker <reidbaker@google.com>",
+   "Co-authored-by: reidbaker-agent <269567208+reidbaker-agent@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "[Impeller] Round SurfaceTexture trampoline size to avoid reallocation (#197801)",
+   "[linux] Update parent surface on top level `map-event` (#197829)",
+   "Roll Skia from 3028787bbe88 to ee9a4efe0f33 (3 revisions) (#198190)",
+   "Revert: [flutter_tools] Add screenshot support to DeviceService (#198196)",
+   "[web] Reject empty CkSurface sizes instead of demoting WebGL to software (#198162)"
+  ],
+  "additions": 2760,
+  "deletions": 1890
+ },
+ {
+  "url": "https://github.com/randomizedcoder/flutter/pull/8",
+  "repo": "randomizedcoder/flutter",
+  "user": "randomizedcoder",
+  "app": null,
+  "head": "standard-codec-error-types",
+  "title": "[engine] Check types in StandardMethodCodec error envelope decode",
+  "body": "ps://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md#features-we-expect-every-widget-to-implement\n[CLA]: https://cla.developers.google.com/\n[flutter/tests]: https://github.com/flutter/tests\n[flutter/website]: https://github.com/flutter/website\n[breaking change policy]: https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#handling-breaking-changes\n[Discord]: https://github.com/flutter/flutter/blob/main/docs/contributing/Chat.md\n[Data Driven Fixes]: https://github.com/flutter/flutter/blob/main/docs/contributing/Data-driven-Fixes.md",
+  "labels": [],
+  "authors": [
+   "Harry Terkelsen <1961493+harryterkelsen@users.noreply.github.com>",
+   "Joelle Mahfoud <joelle_mahfoud@live.com>",
+   "Kishan Rathore <34465683+rkishan516@users.noreply.github.com>",
+   "LouiseHsu",
+   "LouiseHsu <louisehsu@google.com>",
+   "Prasad  Navale <matoshri1420@gmail.com>",
+   "Ronit Rameja <120367427+master-wayne7@users.noreply.github.com>",
+   "Tom Anderson <tom.anderson@canonical.com>",
+   "andogq",
+   "engine-flutter-autoroll",
+   "engine-flutter-autoroll <engine-flutter-autoroll@skia.org>",
+   "flutter-pub-roller-bot",
+   "flutter-pub-roller-bot <137456488+flutter-pub-roller-bot@users.noreply.github.com>",
+   "flutteractionsbot",
+   "flutteractionsbot <154381524+flutteractionsbot@users.noreply.github.com>",
+   "harryterkelsen",
+   "joellemd",
+   "master-wayne7",
+   "prasad2512",
+   "randomizedcoder",
+   "randomizedcoder <dave.seddon.ca@gmail.com>",
+   "rkishan516"
+  ],
+  "trailers": [
+   "Co-authored-by: Camille Simon <43054281+camsim99@users.noreply.github.com>",
+   "Co-authored-by: Harry Terkelsen <1961493+harryterkelsen@users.noreply.github.com>",
+   "Co-authored-by: LongCatIsLooong <31859944+LongCatIsLooong@users.noreply.github.com>",
+   "Co-authored-by: Reid Baker <1063596+reidbaker@users.noreply.github.com>",
+   "Co-authored-by: Reid Baker <reidbaker@google.com>",
+   "Co-authored-by: reidbaker-agent <269567208+reidbaker-agent@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "[engine] Add test: StandardMethodCodec error envelope with wrong types",
+   "[engine] Check types in StandardMethodCodec error envelope decode",
+   "[engine] Use \\n and avoid a string copy in error envelope decode",
+   "[Impeller] Round SurfaceTexture trampoline size to avoid reallocation (#197801)",
+   "[linux] Update parent surface on top level `map-event` (#197829)"
+  ],
+  "additions": 9931,
+  "deletions": 2560
+ },
+ {
+  "url": "https://github.com/randomizedcoder/flutter/pull/7",
+  "repo": "randomizedcoder/flutter",
+  "user": "randomizedcoder",
+  "app": null,
+  "head": "ascii-trie-match",
+  "title": "[fml] Match whole entries in AsciiTrie",
+  "body": "//github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md#features-we-expect-every-widget-to-implement\n[CLA]: https://cla.developers.google.com/\n[flutter/tests]: https://github.com/flutter/tests\n[flutter/website]: https://github.com/flutter/website\n[breaking change policy]: https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#handling-breaking-changes\n[Discord]: https://github.com/flutter/flutter/blob/main/docs/contributing/Chat.md\n[Data Driven Fixes]: https://github.com/flutter/flutter/blob/main/docs/contributing/Data-driven-Fixes.md\n\n\n",
+  "labels": [],
+  "authors": [
+   "randomizedcoder",
+   "randomizedcoder <dave.seddon.ca@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[engine] Add test: AsciiTrie match on whole entry",
+   "[engine] Fix AsciiTrie to require the whole entry as a prefix",
+   "[engine] Adjust AsciiTrie test: entry is prefix of another entry"
+  ],
+  "additions": 83,
+  "deletions": 17
+ },
+ {
+  "url": "https://github.com/randomizedcoder/flutter/pull/6",
+  "repo": "randomizedcoder/flutter",
+  "user": "randomizedcoder",
+  "app": null,
+  "head": "json-method-codec-types",
+  "title": "[engine] Check JSON types in JsonMethodCodec decode",
+  "body": "://github.com/flutter/flutter/blob/main/docs/contributing/Style-guide-for-Flutter-repo.md#features-we-expect-every-widget-to-implement\n[CLA]: https://cla.developers.google.com/\n[flutter/tests]: https://github.com/flutter/tests\n[flutter/website]: https://github.com/flutter/website\n[breaking change policy]: https://github.com/flutter/flutter/blob/main/docs/contributing/Tree-hygiene.md#handling-breaking-changes\n[Discord]: https://github.com/flutter/flutter/blob/main/docs/contributing/Chat.md\n[Data Driven Fixes]: https://github.com/flutter/flutter/blob/main/docs/contributing/Data-driven-Fixes.md\n\n",
+  "labels": [],
+  "authors": [
+   "randomizedcoder",
+   "randomizedcoder <dave.seddon.ca@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[engine] Add test: JsonMethodCodec decode with wrong JSON types",
+   "[engine] Check JSON types in JsonMethodCodec decode"
+  ],
+  "additions": 80,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/flutter/packages/pull/13813",
+  "repo": "flutter/packages",
+  "user": "dkbharti-glitch",
+  "app": null,
+  "head": "menu-anchor-reserved-padding",
+  "title": "[material_ui] Keep MenuAnchor menus inside the safe area inset by reservedPadding",
+  "body": "ast one issue that this PR fixes]: https://github.com/flutter/flutter/blob/master/docs/contributing/Tree-hygiene.md#overview\r\n[the version and CHANGELOG instructions]: https://github.com/flutter/flutter/blob/master/docs/ecosystem/contributing/README.md#version-and-changelog-updates\r\n[semantic versioning]: https://dart.dev/tools/pub/versioning#semantic-versions\r\n[repository CHANGELOG style]: https://github.com/flutter/flutter/blob/master/docs/ecosystem/contributing/README.md#changelog-style\r\n[test exemption]: https://github.com/flutter/flutter/blob/master/docs/contributing/Tree-hygiene.md#tests",
+  "labels": [
+   "p: material_ui",
+   "CICD",
+   "triage-design",
+   "P2"
+  ],
+  "authors": [
+   "Deepak Kumar Bharti <dkbharti@google.com>",
+   "dkbharti-glitch"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[material_ui] Keep MenuAnchor menus inside the safe area inset by reservedPadding",
+   "Address review feedback on MenuAnchor reservedPadding"
+  ],
+  "additions": 370,
+  "deletions": 43
+ },
+ {
+  "url": "https://github.com/flutter/packages/pull/13812",
+  "repo": "flutter/packages",
+  "user": "zhukeev",
+  "app": null,
+  "head": "torch-umbrella",
+  "title": "[camera] Expose torch strength level APIs on CameraController",
+  "body": " indicate which documented exception this PR falls under[^1].\n- [x] I updated/added any relevant documentation (doc comments with `///`).\n- [x] I added new tests to check the change I am making, or I have commented below to indicate which [test exemption] this PR falls under[^1].\n- [x] All existing and new tests are passing.\n\nThis PR was developed with AI assistance (Devin); all changes were reviewed and tested locally by the author.\n\n[^1]: Regular contributors who have demonstrated familiarity with the repository guidelines only need to comment if the PR is not auto-exempted by repo tooling.\n",
+  "labels": [
+   "p: camera",
+   "platform-web",
+   "platform-windows"
+  ],
+  "authors": [
+   "Argen Zhukeev <djukeevar@gmail.com>",
+   "zhukeev"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[camera/camera_web/camera_windows] Add torch strength level APIs"
+  ],
+  "additions": 270,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/flutter/packages/pull/13811",
+  "repo": "flutter/packages",
+  "user": "zhukeev",
+  "app": null,
+  "head": "torch-camerax",
+  "title": "[camera_android_camerax] Add torch strength level support",
+  "body": " indicate which documented exception this PR falls under[^1].\n- [x] I updated/added any relevant documentation (doc comments with `///`).\n- [x] I added new tests to check the change I am making, or I have commented below to indicate which [test exemption] this PR falls under[^1].\n- [x] All existing and new tests are passing.\n\nThis PR was developed with AI assistance (Devin); all changes were reviewed and tested locally by the author.\n\n[^1]: Regular contributors who have demonstrated familiarity with the repository guidelines only need to comment if the PR is not auto-exempted by repo tooling.\n",
+  "labels": [
+   "p: camera",
+   "platform-android"
+  ],
+  "authors": [
+   "Argen Zhukeev <djukeevar@gmail.com>",
+   "zhukeev"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[camera_android_camerax] Add torch strength level APIs"
+  ],
+  "additions": 4310,
+  "deletions": 4403
+ },
+ {
+  "url": "https://github.com/flutter/packages/pull/13810",
+  "repo": "flutter/packages",
+  "user": "zhukeev",
+  "app": null,
+  "head": "torch-avfoundation",
+  "title": "[camera_avfoundation] Add torch strength level support",
+  "body": " indicate which documented exception this PR falls under[^1].\n- [x] I updated/added any relevant documentation (doc comments with `///`).\n- [x] I added new tests to check the change I am making, or I have commented below to indicate which [test exemption] this PR falls under[^1].\n- [x] All existing and new tests are passing.\n\nThis PR was developed with AI assistance (Devin); all changes were reviewed and tested locally by the author.\n\n[^1]: Regular contributors who have demonstrated familiarity with the repository guidelines only need to comment if the PR is not auto-exempted by repo tooling.\n",
+  "labels": [
+   "p: camera",
+   "platform-ios",
+   "platform-macos"
+  ],
+  "authors": [
+   "Argen Zhukeev <djukeevar@gmail.com>",
+   "zhukeev"
+  ],
+  "trailers": [],
+  "msgs": [
+   "[camera_avfoundation] Add torch strength level APIs"
+  ],
+  "additions": 1099,
+  "deletions": 507
+ },
+ {
+  "url": "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/249",
+  "repo": "prgrms-be-devcourse/NBE12-14-final-sour",
+  "user": "Lemnoideae",
+  "app": null,
+  "head": "feat/fe-additional-changes",
+  "title": "[feat] \ud504\ub860\ud2b8\uc5d4\ub4dc - \uc11c\ube44\uc2a4 \ud654\uba74 \ucd94\uac00 \uac1c\uc120 (\ub3c4\uc11c\uad00 \ubcf4\ub108\uc2a4\u00b7\ubc29\ubb38 \ud654\uba74 \ubc84\ud2bc\u00b7\uc9c0\ub3c4 TOP 3\u00b7\ubb38\uad6c \uc815\ub9ac)",
+  "body": "och}`\ub77c \ubcd1\ud569 \ud6c4 \ud0c0\uc785 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4. \uc774\ub984\ub9cc \ubc14\uafd4 `libraryResult`\uac00 \ud604\uc7ac \uc704\uce58\uc5d0 \uc720\ud6a8\ud55c \uc11c\ubc84 \ud310\uc815(`{libraryBonus, multiplier}`)\uc774 \ub418\uac8c \ud588\uc2b5\ub2c8\ub2e4. \ub3d9\uc791\uc740 \uac19\uc2b5\ub2c8\ub2e4.\n  - \uac19\uc740 \uc704\uce58\uc5d0 \ucd94\uac00\ub41c \ud14c\uc2a4\ud2b8\ub294 \ud30c\uc77c \ub05d\uc73c\ub85c \uc62e\uae30\uace0, \uac19\uc740 fixture \uc218\uc815\uc740 #247\uacfc \uac19\uc740 \uc904\ub85c \ub9de\ucdc4\uc2b5\ub2c8\ub2e4.\n  - \ucd5c\uc2e0 dev(`4d586c3`, #247 \ud3ec\ud568)\uc640 \ud569\uce5c \uacb0\uacfc\uc5d0\uc11c lint\u00b7build \ud1b5\uacfc, \ub2e8\uc704 \ud14c\uc2a4\ud2b8 1234 pass\uc785\ub2c8\ub2e4(#247 \ud14c\uc2a4\ud2b8 \ud3ec\ud568).\n- **\ud655\uc778\ud558\uc9c0 \ubabb\ud55c \uac83**: \uc2e4\uc81c \ubc31\uc5d4\ub4dc \ud750\ub984, \uc2e4\uc81c iOS\u00b7Android \uae30\uae30(\uc704\uce58 \uad8c\ud55c\u00b7\ub450 \ubc88 \ud0ed), \uc2a4\ud06c\ub9b0\ub9ac\ub354 \uc74c\uc131\uc740 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4.\n- **API\u00b7DB\u00b7\ud658\uacbd \ubcc0\uc218**: \ubcc0\uacbd \uc5c6\uc74c\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n[SCRUM-362]: https://gsjh200173.atlassian.net/browse/SCRUM-362?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",
+  "labels": [],
+  "authors": [
+   "Jaechoul Kim <aquan5584j@gmail.com>",
+   "Lemnoideae",
+   "Lemnoideae <aquan5584j@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "test: \ud074\ub9ad \uc751\ub2f5 \uacc4\uc57d \uc13c\uc11c fixture\uc5d0 \uacf5\uaca9\u00b7\uc9c0\uc6d0 \ucd08 \ub2e8\uc704 \ud544\ub4dc \ubc18\uc601",
+   "feat: \ud65c\uc131 \ud6a8\uacfc\u00b7\uc0c1\uc810\u00b7\ubc29\uba85\ub85d\u00b7\ucc44\ud305\uc5d0\uc11c \uc548\ub0b4 \ubb38\uad6c\uc640 \uc218\ub3d9 \uc0c8\ub85c \uace0\uce68 \uc81c\uac70",
+   "feat: \ud074\ub9ac\ucee4 \ub808\ubca8\ud45c \uac01 \ub808\ubca8 \uc67c\ucabd\uc5d0 \ud074\ub9ac\ucee4 \uadf8\ub9bc \ud45c\uc2dc",
+   "feat: \ucea0\ud37c\uc2a4 \uc131\uc7a5 \ub85c\ub4dc\ub9f5\uc744 \uc0c1\uc138 \uc2a4\ud0ef \ucea0\ud37c\uc2a4 \uce78\uc758 \ud3bc\uce68\uc73c\ub85c \uc774\ub3d9",
+   "feat: \ub0b4 \ucea0\ud37c\uc2a4 \uc0c1\uc138 \uc2a4\ud0ef \ud45c\uc9c0\ud310\uc744 \uc5c6\uc560\uace0 \ubaa8\ubc14\uc77c\uc5d0 \ud074\ub9ac\ucee4 \uc694\uc57d \ubc14 \ucd94\uac00"
+  ],
+  "additions": 1328,
+  "deletions": 723
+ }
+]

@@ -79,6 +79,64 @@ function topRows(shares, n = 8, { other = true } = {}) {
   return rows;
 }
 
+// One tile per maker, newest model first, with each model as a chip. Monogram badges, no logos.
+function roster(ms, headSet) {
+  const byMaker = {};
+  for (const m of ms) (byMaker[m.maker] ||= []).push(m);
+  const makers = Object.keys(byMaker).sort((a, b) => byMaker[b].reduce((x, m) => (m.released > x ? m.released : x), '').localeCompare(byMaker[a].reduce((x, m) => (m.released > x ? m.released : x), '')));
+  const mono = (name) => name.replace(/[^A-Za-z0-9 .]/g, '').split(/[\s.]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || name.slice(0, 2);
+  return el('div', { class: 'roster' }, makers.map((mk, i) => {
+    const list = byMaker[mk].sort((a, b) => b.released.localeCompare(a.released));
+    return el('div', { class: 'maker' },
+      el('div', { class: 'maker-head' }, el('span', { class: 'badge', style: `background:${color(i)}`, 'aria-hidden': 'true', text: mono(mk) }), el('b', { text: mk }), el('span', { class: 'q-meta', text: `${list.reduce((s, m) => s + m.n, 0)} respondents` })),
+      el('div', { class: 'chips' }, list.map((m) => el('span', { class: `mchip${m.set === headSet ? ' head' : ''}`, title: `${m.name}, released ${m.released}, ${m.n} respondents${m.set === headSet ? ', headline set' : m.set === 'lineage' ? ', older generation' : `, ${m.set}`}` },
+        m.name, el('small', { text: ` ${m.released} · ${m.n}` }), m.set === headSet ? el('i', { text: 'headline' }) : null))));
+  }));
+}
+
+// 95% Wilson interval for k of n.
+function wilson(k, n, z = 1.96) {
+  if (!n) return [0, 1];
+  const ph = k / n, d = 1 + z * z / n, c = ph + z * z / (2 * n), w = z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n));
+  return [(c - w) / d, (c + w) / d];
+}
+
+// Ratio dot plot on a log scale centred on 1.0x. rows: [{label, value, tip?, faded?}]
+function indexDots(rows, { lo = 0.25, hi = 4 } = {}) {
+  const box = el('div', { class: 'idx', role: 'table' });
+  const L = Math.log2, span = L(hi) - L(lo), x = (v) => (100 * (L(Math.min(hi, Math.max(lo, v))) - L(lo))) / span;
+  box.append(el('div', { class: 'lab' }), el('div', { class: 'idx-axis' }, ...[0.25, 0.5, 1, 2, 4].filter((t) => t >= lo && t <= hi).map((t) => el('span', { style: `left:${x(t)}%`, text: `${t}×` }))), el('div'));
+  for (const r of rows) {
+    const a = x(1), b = x(r.value);
+    const track = el('div', { class: `idx-track${r.faded ? ' faded' : ''}`, 'aria-hidden': 'true' },
+      el('i', { class: 'one', style: `left:${a}%` }),
+      el('span', { class: r.value >= 1 ? 'over' : 'under', style: `left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%` }),
+      el('b', { class: r.value >= 1 ? 'over' : 'under', style: `left:${b}%` }));
+    hoverTip(track, `<b>${esc(r.label)}</b><br>${r.tip || `${r.value.toFixed(2)}×`}`);
+    box.append(el('div', { class: 'lab', role: 'cell', text: r.label }), track, el('div', { class: 'val', role: 'cell', text: r.faded ? '–' : `${r.value.toFixed(r.value < 10 ? 1 : 0)}×` }));
+  }
+  return box;
+}
+
+// Grouped bars: one row per category, one bar per series. series: [{name, color, values: {cat: share}}]
+function groupedBars(cats, series, { fmt = pct } = {}) {
+  const m = Math.max(...series.flatMap((s) => cats.map((c) => s.values[c] || 0)), 1e-9);
+  const w = el('div');
+  w.append(legend(series.map((s) => ({ name: s.name, color: s.color }))));
+  const box = el('div', { class: 'gbars' });
+  for (const c of cats) {
+    const group = el('div', { class: 'gb-bars' }, series.map((s) => {
+      const v = s.values[c] || 0;
+      const row = el('div', { class: 'gb-row' }, el('div', { class: 'track' }, el('div', { class: 'fill', style: `width:${(100 * v) / m}%;background:${s.color}` })), el('span', { class: 'val', text: fmt(v) }));
+      hoverTip(row, `<b>${esc(c)}</b><br>${esc(s.name)}: ${fmt(v)}`);
+      return row;
+    }));
+    box.append(el('div', { class: 'lab', text: c }), group);
+  }
+  w.append(box);
+  return w;
+}
+
 // Left/right bars around a label column.
 function diverging(rows, leftName, rightName) {
   // Headroom so the value label beside the longest bar stays inside the column.
@@ -100,7 +158,7 @@ function diverging(rows, leftName, rightName) {
 }
 
 // Multi-series line chart with a crosshair tooltip. series: [{name, color, values}]
-function lineChart(container, { labels, series, fmt = big, height = 260, tipLabels }) {
+function lineChart(container, { labels, series, fmt = big, height = 260, tipLabels, ref }) {
   const draw = () => {
     container.innerHTML = '';
     const W = Math.max(300, container.clientWidth);
@@ -108,7 +166,7 @@ function lineChart(container, { labels, series, fmt = big, height = 260, tipLabe
     const M = { l: 48, r: endLabels ? 128 : 12, t: 10, b: 26 };
     const w = W - M.l - M.r, h = height - M.t - M.b;
     const all = series.flatMap((s) => s.values).filter((v) => v != null);
-    const top = niceMax(Math.max(...all, 1e-9));
+    const top = niceMax(Math.max(...all, ref ?? 0, 1e-9));
     const x = (i) => M.l + (labels.length === 1 ? w / 2 : (i * w) / (labels.length - 1));
     const y = (v) => M.t + h - (v / top) * h;
     const ns = 'http://www.w3.org/2000/svg';
@@ -124,6 +182,7 @@ function lineChart(container, { labels, series, fmt = big, height = 260, tipLabe
     const every = Math.ceil(labels.length / Math.max(2, Math.floor(w / 64)));
     labels.forEach((lab, i) => { if (i % every === 0 || i === labels.length - 1) g += `<text x="${x(i)}" y="${height - 6}" text-anchor="middle">${monthLabel(lab)}</text>`; });
     g += `</g>`;
+    if (ref != null) g += `<line class="ref" x1="${M.l}" x2="${M.l + w}" y1="${y(ref)}" y2="${y(ref)}"/><text class="ref-label" x="${M.l + 4}" y="${y(ref) - 5}">${fmt(ref)}</text>`;
     for (const s of series) {
       let d = '', pen = false;
       s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
@@ -215,33 +274,40 @@ function renderGithub(g) {
   const ms = g.months, last = ms.length - 1;
   root.append(el('p', { class: 'sub', html: `<b>Snapshot:</b> these numbers run through ${monthLong(ms[last])} (collected ${g.collected}) and will not be updated.` }));
   const agents = Object.keys(g.agents);
-  // After a fingerprint break the counts measure a template change, not usage: drop them.
-  for (const a of agents) {
-    const b = g.agents[a].break;
-    if (b) g.agent_prs[a] = g.agent_prs[a].map((v, i) => (ms[i] > b ? null : v));
-  }
-  const agentTotal = ms.map((_, i) => agents.reduce((s, a) => s + (g.agent_prs[a][i] || 0), 0));
-  const breakNote = agents.filter((a) => g.agents[a].break).map((a) => `${g.agents[a].name}’s line ends in ${monthLong(g.agents[a].break)}: after that its PRs stopped carrying the fingerprint (checked by reading sampled PRs).`).join(' ');
+  const agentTotal = g.ai_any || ms.map((_, i) => agents.reduce((s, a) => s + (g.agent_prs[a][i] || 0), 0));
+  const share = agentTotal.map((v, i) => (g.all_prs[i] ? v / g.all_prs[i] : null));
 
-  // 1. Volume by agent
-  root.append(viewBlock('Agent pull requests per month', `GitHub search, ${monthLong(ms[0])} to ${monthLong(ms[last])}`, [
-    { name: 'Count', render: () => { const w = el('div'), c1 = el('div', { class: 'chart' }); w.append(legend(agents.map((a) => ({ name: g.agents[a].name, color: color(AGENT_SLOT[a]) }))), c1); setTimeout(() => lineChart(c1, { labels: ms, series: agents.map((a) => ({ name: g.agents[a].name, color: color(AGENT_SLOT[a]), values: g.agent_prs[a] })) })); return w; } },
-    { name: 'Share of all PRs', render: () => { const c = el('div', { class: 'chart' }); setTimeout(() => lineChart(c, { labels: ms, fmt: (v) => pct(v, v < 0.1 ? 1 : 0), series: [{ name: 'All agents', color: color(0), values: agentTotal.map((v, i) => v / g.all_prs[i]) }] })); return c; } },
-    { name: 'All PRs on GitHub', render: () => { const c = el('div', { class: 'chart' }); setTimeout(() => lineChart(c, { labels: ms, series: [{ name: 'All PRs', color: 'var(--gray)', values: g.all_prs }, { name: 'Agent PRs', color: color(0), values: agentTotal }] })); return c; } },
-    { name: 'Table', render: () => table(['Month', ...agents.map((a) => g.agents[a].name), 'All PRs'], ms.map((m, i) => [monthLong(m), ...agents.map((a) => big(g.agent_prs[a][i])), big(g.all_prs[i])]).reverse(), agents.map((_, i) => i + 1).concat(agents.length + 1)) },
-  ], `${breakNote} ${fingerprintNote(g)}`));
+  // 1. PRs with an AI-tool marker
+  root.append(viewBlock('Pull requests with an AI-tool marker', `GitHub search, ${monthLong(ms[0])} to ${monthLong(ms[last])}`, [
+    { name: 'Share of all PRs', render: () => { const c = el('div', { class: 'chart' }); setTimeout(() => lineChart(c, { labels: ms, fmt: (v) => pct(v, v < 0.1 ? 1 : 0), series: [{ name: 'Any AI-tool marker', color: color(0), values: share }] })); return c; } },
+    { name: 'By tool', render: () => { const w = el('div'), c1 = el('div', { class: 'chart' }); w.append(legend(agents.map((a) => ({ name: g.agents[a].name, color: color(AGENT_SLOT[a]) }))), c1); setTimeout(() => lineChart(c1, { labels: ms, series: agents.map((a) => ({ name: g.agents[a].name, color: color(AGENT_SLOT[a]), values: g.agent_prs[a] })) })); return w; } },
+    { name: 'All PRs on GitHub', render: () => { const c = el('div', { class: 'chart' }); setTimeout(() => lineChart(c, { labels: ms, series: [{ name: 'All PRs', color: 'var(--gray)', values: g.all_prs }, { name: 'With an AI-tool marker', color: color(0), values: agentTotal }] })); return c; } },
+    { name: 'Table', render: () => table(['Month', ...agents.map((a) => g.agents[a].name), 'Any marker', 'All PRs'], ms.map((m, i) => [monthLabel(m), ...agents.map((a) => big(g.agent_prs[a][i])), big(agentTotal[i]), big(g.all_prs[i])]).reverse(), agents.map((_, i) => i + 1).concat(agents.length + 1, agents.length + 2)) },
+  ], `A marker means an AI tool wrote at least part of the PR, usually with a person driving it, not that no human was involved. These counts are a lower bound: tools whose markers are off, local use that leaves none, and AI code pasted by hand are not counted, so the other ${pct(1 - share[last])} of ${monthLong(ms[last])}’s PRs are “no AI marker”, not “human”. Per-tool lines can overlap slightly; “Any marker” counts each PR once. How each tool is detected is in the next box.`));
 
-  // 2. Is X getting more used? Agent share of each language's PRs, over time.
-  const lms = g.lang_months;
-  const pen = (l) => g.lang_claude[l].map((v, i) => (v != null && g.lang_all[l][i] ? v / g.lang_all[l][i] : null));
-  const mixOf = (src, i) => { const tot = g.langs.reduce((s, l) => s + (src[l][i] || 0), 0); return Object.fromEntries(g.langs.map((l) => [l, (src[l][i] || 0) / tot])); };
-  const picked = ['Rust', 'Go', 'TypeScript', 'Python'];
+  // 2. How we detect AI PRs
+  if (g.traces && Object.keys(g.traces).length) root.append(detectBox(g));
+
+  // 3. Which languages AI over-writes: share of AI-marked PRs / share of unmarked PRs, by repo language.
+  if (!g.lang_ai) return { agentTotal, share, ranked: [], byLang: {}, pooled: null, qLabel: '', MIN_AI: 1000 };
+  const lms = g.lang_months, LM = lms.length;
+  const MIN_AI = 1000;
+  const counts = (idx) => {
+    const ai = {}, un = {};
+    for (const l of g.langs) { ai[l] = idx.reduce((s, i) => s + (g.lang_ai[l][i] || 0), 0); un[l] = idx.reduce((s, i) => s + Math.max(0, (g.lang_all[l][i] || 0) - (g.lang_ai[l][i] || 0)), 0); }
+    const A = Object.values(ai).reduce((a, b) => a + b, 0), U = Object.values(un).reduce((a, b) => a + b, 0);
+    return Object.fromEntries(g.langs.map((l) => [l, { ai: ai[l], un: un[l], aiShare: ai[l] / A, unShare: un[l] / U, idx: un[l] ? (ai[l] / A) / (un[l] / U) : null }]));
+  };
+  const q3 = [LM - 3, LM - 2, LM - 1].filter((i) => i >= 0);
+  const pooled = counts(q3);
+  const top = [...g.langs].sort((a, b) => (pooled[b].ai + pooled[b].un) - (pooled[a].ai + pooled[a].un)).slice(0, 15);
+  const qLabel = `${monthLong(lms[q3[0]])} to ${monthLong(lms[q3.at(-1)])}`;
+  const series = Object.fromEntries(g.langs.map((l) => [l, lms.map((_, i) => { const c = counts([i])[l]; return c.ai >= MIN_AI ? c.idx : null; })]));
+  const picked = ['Rust', 'Swift', 'TypeScript', 'Java'].filter((l) => g.langs.includes(l));
   const slotOf = Object.fromEntries(picked.map((l, i) => [l, i]));
-  const penBlock = () => {
-    const w = el('div');
-    const chart = el('div', { class: 'chart' });
-    const chips = el('div', { class: 'controls' }, 'Compare:');
-    const redraw = () => lineChart(chart, { labels: lms, fmt: (v) => pct(v, v < 0.1 ? 1 : 0), series: picked.map((l) => ({ name: l, color: color(slotOf[l]), values: pen(l) })) });
+  const overTime = () => {
+    const w = el('div'), chart = el('div', { class: 'chart' }), chips = el('div', { class: 'controls' }, 'Compare:');
+    const redraw = () => lineChart(chart, { labels: lms, fmt: (v) => `${v.toFixed(1)}×`, ref: 1, series: picked.map((l) => ({ name: l, color: color(slotOf[l]), values: series[l] })) });
     const sel = el('select', { 'aria-label': 'Add a language' }, el('option', { value: '', text: 'add language…' }), g.langs.map((l) => el('option', { value: l, text: l })));
     const drawChips = () => {
       chips.querySelectorAll('.chip').forEach((c) => c.remove());
@@ -252,51 +318,122 @@ function renderGithub(g) {
       if (!l || picked.includes(l)) return;
       if (picked.length >= 6) { const gone = picked.shift(); delete slotOf[gone]; }
       const used = new Set(Object.values(slotOf));
-      slotOf[l] = [0, 1, 2, 3, 4, 5].find((s) => !used.has(s));
+      slotOf[l] = [0, 1, 2, 3, 4, 5].find((x) => !used.has(x));
       picked.push(l); drawChips(); redraw();
     });
-    chips.append(sel); drawChips();
-    w.append(chips, chart);
-    setTimeout(redraw);
+    chips.append(sel); drawChips(); w.append(chips, chart); setTimeout(redraw);
     return w;
   };
-  const iL = lms.length - 1;
-  const mixNow = mixOf(g.lang_claude, iL), mixAll = mixOf(g.lang_all, iL), mixThen = mixOf(g.lang_claude, 0);
-  root.append(viewBlock('Is Rust getting more used? Agent share of each language’s pull requests', `Claude Code PRs ÷ all PRs, by repo language`, [
-    { name: 'Over time', render: penBlock },
-    { name: `Ranked, ${monthLong(lms[iL])}`, render: () => bars(g.langs.map((l) => ({ label: l, value: pen(l)[iL] ?? 0, tip: `${big(g.lang_claude[l][iL])} of ${big(g.lang_all[l][iL])} PRs` })).sort((a, b) => b.value - a.value), { fmt: pct1 }) },
-    { name: 'Language mix', render: () => {
-      const rows = g.langs.map((l) => ({ l, now: mixNow[l], all: mixAll[l], then: mixThen[l] })).sort((a, b) => b.now - a.now);
-      return el('div', {},
-        el('p', { class: 'sub', text: `Share of Claude Code PRs in each language, compared with all PRs. Over 1.0× means agents write that language more than people do.` }),
-        table(['Language', `Agent PRs, ${monthLong(lms[0])}`, `Agent PRs, ${monthLong(lms[iL])}`, `All PRs, ${monthLong(lms[iL])}`, 'Agent vs all'],
-          rows.map((r) => [r.l, pct1(r.then), pct1(r.now), pct1(r.all), `${(r.now / r.all).toFixed(2)}×`]), [1, 2, 3, 4]));
-    } },
-  ], `Of all pull requests opened in repositories of each language, the share that say they were generated with Claude Code. Claude Code is used here because it opened ${pct(g.agent_prs.claude[last] / agentTotal[last])} of fingerprinted agent PRs in ${monthLong(ms[last])}; the other agents are compared below.`));
+  const ranked = top.map((l) => ({ l, ...pooled[l] })).sort((a, b) => b.idx - a.idx);
+  root.append(viewBlock('Which languages AI over-writes', `AI-marked vs unmarked PRs, by repo language, ${qLabel}`, [
+    { name: 'Ranked', render: () => indexDots(ranked.map((r) => ({ label: r.l, value: r.idx, faded: r.ai < MIN_AI, tip: `${r.idx.toFixed(2)}×<br>${pct1(r.aiShare)} of AI-marked PRs (${big(r.ai)})<br>${pct1(r.unShare)} of unmarked PRs (${big(r.un)})` }))) },
+    { name: 'Over time', render: overTime },
+    { name: 'Shares', render: () => table(['Language', 'AI-marked PRs', 'Unmarked PRs', 'Index'], ranked.map((r) => [r.l, pct1(r.aiShare), pct1(r.unShare), `${r.idx.toFixed(2)}×`]), [1, 2, 3]) },
+  ], `Index = a language’s share of AI-marked PRs ÷ its share of PRs with no AI marker. 1.0× means AI tools write it at the same rate as everyone else; right of 1.0× they over-write it. Shares are within these ${g.langs.length} languages, by each repository’s primary language (a TypeScript change in a mostly-Python repo counts as Python). Unmarked PRs still include unmarked AI work, so the index understates any gap. Months with fewer than ${big(MIN_AI)} AI-marked PRs in a language are left out.${g.concentration ? ' ' + g.concentration.note : ''}`));
 
-  // 3. Which languages each agent writes
-  root.append(viewBlock(`Languages by agent, ${monthLong(ms[last])}`, 'share of each agent’s PRs in these 18 languages', [
+  // 4. Which languages each tool writes
+  root.append(viewBlock(`Languages by tool, ${monthLong(ms[last])}`, `share of each tool’s PRs in these ${g.langs.length} languages`, [
     { name: 'Small multiples', render: () => el('div', { class: 'multiples' }, agents.map((a) => {
-      const src = g.lang_by_agent_last[a]; const tot = g.langs.reduce((s, l) => s + (src[l] || 0), 0);
-      if (!tot || (g.agents[a].break && g.agents[a].break < ms[last])) return null; // fingerprint gone
+      const src = g.lang_by_agent_last[a] || {}; const tot = g.langs.reduce((s, l) => s + (src[l] || 0), 0);
+      if (!tot) return null;
       return el('div', {}, el('h4', { text: `${g.agents[a].name} (${big(tot)})` }), bars(topRows(Object.fromEntries(g.langs.map((l) => [l, (src[l] || 0) / tot])), 6)));
     })) },
-    { name: 'Table', render: () => table(['Language', ...agents.map((a) => g.agents[a].name)], g.langs.map((l) => [l, ...agents.map((a) => big(g.lang_by_agent_last[a][l]))]), agents.map((_, i) => i + 1)) },
+    { name: 'Table', render: () => table(['Language', ...agents.map((a) => g.agents[a].name)], g.langs.map((l) => [l, ...agents.map((a) => big((g.lang_by_agent_last[a] || {})[l]))]), agents.map((_, i) => i + 1)) },
   ]));
 
-  // 5. Agent context files
-  const cf = Object.entries(g.config_files || {}).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
-  if (cf.length) root.append(viewBlock('Instruction files for agents in public repos', 'GitHub code search, files', [
-    { name: 'Files', render: () => bars(cf.map(([k, v]) => ({ label: k, value: v })), { fmt: big }) },
-    { name: 'Query', render: () => table(['File', 'Search', 'Files'], cf.map(([k, v]) => [k, el('code', { text: g.config_queries[k] }), big(v)]), [2]) },
-  ], 'Code search counts are approximate and include forks and copies.'));
+  const byLang = Object.fromEntries(ranked.map((r) => [r.l, r]));
+  return { agentTotal, share, ranked, byLang, pooled, qLabel, MIN_AI };
+}
 
-  return { agentTotal, pen, mixNow, mixAll, mixThen, lms, iL };
+// Other exhaust: agent instruction files, SDK downloads, reported adoption and revenue.
+function renderExhaust(ex, g) {
+  const root = $('#exhaust-body');
+  const ms = ex.months;
+  const panel = (title, meta, take, views, note) => {
+    const b = viewBlock(title, meta, views, note);
+    if (take) b.insertBefore(el('p', { class: 'panel-take', html: take }), b.children[1]);
+    root.append(b);
+  };
+  const lastIdx = (arr) => { let i = arr.length - 1; while (i > 0 && arr[i] == null) i--; return i; };
+  const lines = (labels, obj, fmt = big) => () => {
+    const w = el('div'), c = el('div', { class: 'chart' }), ks = Object.keys(obj);
+    w.append(legend(ks.map((k, i) => ({ name: k, color: color(i) }))), c);
+    setTimeout(() => lineChart(c, { labels, fmt, series: ks.map((k, i) => ({ name: k, color: color(i), values: obj[k] })) }));
+    return w;
+  };
+
+  // Agent instruction files: commits that name them, per month; and files that exist now.
+  if (ex.config) {
+    const ks = Object.keys(ex.config).filter((k) => ex.config[k].some((v) => v));
+    const obj = Object.fromEntries(ks.map((k) => [k, ex.config[k]]));
+    const i = lastIdx(obj[ks[0]] || [0]);
+    const rank = ks.map((k) => [k, obj[k][i] || 0]).sort((a, b) => b[1] - a[1]);
+    const cf = Object.entries(g?.config_files || {}).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
+    panel('Agent instruction files', 'GitHub commit and code search',
+      rank.length > 1 ? `In ${monthLong(ms[i])}, <b>${rank[0][0]}</b> was named in ${big(rank[0][1])} commit messages, ${(rank[0][1] / Math.max(1, rank[1][1])).toFixed(1)}× ${rank[1][0]} (${big(rank[1][1])}).` : '',
+      [{ name: 'Commits per month', render: lines(ms, obj) },
+        ...(cf.length ? [{ name: 'Files today', render: () => bars(cf.map(([k, v]) => ({ label: k, value: v })), { fmt: big }) }] : []),
+        { name: 'Queries', render: () => table(['File', 'Commit search'], ks.map((k) => [k, el('code', { text: ex.config_queries[k] })])) }],
+      'Commits whose message names the file, a proxy for repos adding or editing it (code search cannot date files). “Files today” counts files by GitHub code search: approximate, and it includes forks and copies.');
+  }
+
+  // SDK downloads.
+  if (ex.npm) {
+    const i = lastIdx(ex.npm.Anthropic || [0]);
+    const r = Object.keys(ex.npm).map((k) => [k, ex.npm[k][i] || 0]).sort((a, b) => b[1] - a[1]);
+    let take = `In ${monthLong(ms[i])}, the npm SDKs were downloaded ${r.map(([k, v]) => `${k} ${big(v)}`).join(', ')} times.`;
+    if (ex.pypi) {
+      const j = ex.pypi_months.length - 1;
+      take += ` On PyPI: ${Object.keys(ex.pypi).map((k) => [k, ex.pypi[k][j]]).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${big(v)}`).join(', ')} (${monthLong(ex.pypi_months[j])}).`;
+    }
+    panel('Model SDK downloads', 'npm and PyPI, per month', take,
+      [{ name: 'npm', render: lines(ms, ex.npm) },
+        ...(ex.pypi ? [{ name: 'PyPI', render: lines(ex.pypi_months, ex.pypi) }] : []),
+        { name: 'Packages', render: () => table(['Lab', 'npm', 'PyPI'], Object.keys(ex.npm_packages).map((k) => [k, el('code', { text: ex.npm_packages[k] }), el('code', { text: ex.pypi_packages[k] })])) }],
+      'Downloads include CI and other machines, so they track how much software depends on each SDK, not people. PyPI’s public stats cover only the last six months.');
+  }
+
+  // Reported figures, typed in from their sources.
+  for (const sec of (ex.reported || {}).sections || []) {
+    const series = sec.series || {}, keys = Object.keys(series);
+    if (!keys.length) continue;
+    const labels = [...new Set(keys.flatMap((k) => series[k].map((p) => p.date.slice(0, 7))))].sort();
+    const obj = Object.fromEntries(keys.map((k) => [k, labels.map((m) => { const p = series[k].find((x) => x.date.slice(0, 7) === m); return p ? p.value : null; })]));
+    const fmt = sec.unit === 'percent' ? (v) => `${v.toFixed(v < 10 ? 1 : 0)}%` : sec.unit === 'usd_b' ? (v) => `$${v >= 10 ? Math.round(v) : v.toFixed(1)}B` : big;
+    panel(sec.title, sec.meta, sec.take || '', [
+      { name: 'Chart', render: lines(labels, obj, fmt) },
+      { name: 'Sources', render: () => table(['Series', 'Date', 'Value', 'Source'], keys.flatMap((k) => series[k].filter((p) => p.url).map((p) => [k, p.date, fmt(p.value), el('a', { href: p.url, text: p.source })]))) },
+    ], sec.note);
+  }
+}
+
+// The table of AI traces: what each tool leaves on a PR, how often, and how precise.
+function detectBox(g) {
+  const T = g.traces || {}, agents = g.agents;
+  const used = new Set(Object.values(agents).flatMap((a) => a.traces || []));
+  const kindName = { body: 'PR text', branch: 'Branch name', app: 'Opened by app', label: 'Label' };
+  const toolName = (a) => agents[a]?.name || { gemini: 'Gemini', amp: 'Amp', aider: 'Aider', opencode: 'opencode', factory: 'Factory', any: 'Any tool' }[a] || a;
+  const rows = Object.entries(T).sort((a, b) => (used.has(b[0]) - used.has(a[0])) || (b[1].count || 0) - (a[1].count || 0));
+  const prec = (t) => { if (!t.n) return '–'; const [lo, hi] = wilson(t.confirmed, t.n); return `${t.confirmed}/${t.n} (${pct(lo)} to ${pct(hi)})`; };
+  const c = g.validation?.codex;
+  const box = el('div', { class: 'q detect', id: 'detect' });
+  box.append(el('div', { class: 'q-head' }, el('h3', { text: 'How we detect AI PRs' }), el('span', { class: 'q-meta', text: `traces measured on ${monthLong(g.traces_month || g.months.at(-1))} PRs` })));
+  box.append(el('p', { class: 'sub', html: `Each tool leaves different traces. We searched GitHub for every trace we could find, then hand-checked a random sample of PRs for each: does the PR carry other evidence of the same tool (the app that opened it, a commit authored by the tool, its co-author line)? <b>Confirmed</b> counts those. Traces marked “used” are joined with OR into each tool’s detector, and the page counts a PR once however many it carries.` }));
+  box.append(table(['Tool', 'Trace', 'Kind', 'PRs', 'Confirmed in sample (95% interval)', 'Default', 'Used'],
+    rows.map(([k, t]) => [toolName(t.agent), el('code', { text: t.query }), kindName[t.kind] || t.kind, big(t.count), prec(t), t.default, used.has(k) ? 'yes' : 'no']), [3]));
+  const notes = [
+    `Branch names and app authors catch far more than PR text: most Cursor PRs come from <code>cursor/</code> branches opened by the user through the Cursor app, so counting only PRs authored by the app missed about 15 in 16.`,
+    c ? `Codex left a chatgpt.com/codex/tasks link in its PRs until October 2025; that month ${pct(c.both / c.task_link)} of PRs with the link came from <code>codex/</code> branches. After it, Codex is counted by branch name alone. Its branch count fell ${(() => { const i = g.months.indexOf('2025-11'), v = g.agent_prs.codex; return i > 0 && v[i] && v[i - 1] ? pct(1 - v[i] / v[i - 1]) : 'sharply'; })()} in November 2025, the same month the link vanished; we could not tell whether use fell or Codex also changed how it names branches, so treat that step with care. Many <code>codex/</code> PRs show no other evidence (Codex run locally commits as the developer), so “confirmed” is a floor for Codex; a few come from other tools reusing the prefix.` : '',
+    `Text that only mentions a tool (“Gemini CLI”) is mostly discussion, not a marker, and is not used. Tools with no default marker in PRs (most local use of Copilot, Cursor’s editor, Gemini CLI, Aider) are invisible here.`,
+    `Markers can be turned off: Claude Code’s footer and co-author line by a setting, branch names by renaming. So every count is a floor for what the tools wrote.`,
+  ].filter(Boolean);
+  box.append(el('ul', { class: 'notes' }, notes.map((n) => el('li', { html: n }))));
+  return box;
 }
 
 // ----------------------------------------------------------------- survey
 
-function renderSurvey(s) {
+function renderSurvey(s, gx, pr) {
   const root = $('#survey-body');
   const models = Object.fromEntries(s.models.map((m) => [m.id, m]));
   const headSet = s.headline_set;
@@ -316,14 +453,46 @@ function renderSurvey(s) {
     order(Object.keys(r.by_model)).map((id) => [el('span', {}, models[id].name, el('span', { class: 'set-tag', text: tag(models[id]) })),
       Object.entries(r.by_model[id]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k}${models[id].n > 1 ? ` ${pct(v)}` : ''}`).join(', ')])) });
 
+  // Where GitHub can measure the answer, show it beside what models say.
+  const SAY = { name: 'Models say', color: 'var(--s7)' };
+  const prG = pr?.groups || {}, AIg = prG.ai, UNg = prG.unmarked;
+  const share = (obj, n) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, n ? v / n : 0]));
+  const showSeries = (key, nKey) => [
+    { name: `AI-marked PRs (${big(AIg[nKey])})`, color: 'var(--s1)', values: share(AIg[key], AIg[nKey]) },
+    { name: `PRs with no AI marker (${big(UNg[nKey])})`, color: 'var(--gray)', values: share(UNg[key], UNg[nKey]) }];
+  const prNote = pr ? `Measured on a random sample of PRs opened ${monthLong(pr.days[0].slice(0, 7))} to ${monthLong(pr.days[1].slice(0, 7))}.` : '';
+  const PAIR = {
+    work_kind: (r) => {
+      if (!AIg?.n_classified) return null;
+      const map = { "Debugging other people's code": 'Debugging / bug fix', 'Explaining code': 'Explaining code / docs' };
+      const say = Object.fromEntries(Object.entries(r.overall).map(([k, v]) => [map[k] || k, v]));
+      const cats = pr.kinds_order.filter((k) => (say[k] || 0) + (AIg.kinds[k] || 0) / AIg.n_classified + (UNg.kinds[k] || 0) / UNg.n_classified > 0.01);
+      return { render: () => groupedBars(cats, [{ ...SAY, values: say }, ...showSeries('kinds', 'n_classified')]),
+        note: `${prNote} Each PR was classified from its title, description and changed files by ${pr.model.split('/')[1]} into the survey’s options, plus kinds of PR the survey had no option for.` };
+    },
+    js_pm: (r) => AIg?.js_lock_prs ? { render: () => groupedBars(['pnpm', 'npm', 'Yarn', 'Bun'], [{ ...SAY, values: r.overall }, ...showSeries('js_locks', 'js_lock_prs')]),
+      note: `${prNote} Package manager = the lockfile a PR changed (pnpm-lock.yaml, package-lock.json, yarn.lock, bun.lock), among PRs that changed one.` } : null,
+    py_pm: (r) => AIg?.py_lock_prs ? { render: () => { const map = { pip: 'pip (requirements.txt)' }; const say = Object.fromEntries(Object.entries(r.overall).map(([k, v]) => [map[k] || k, v]));
+      return groupedBars(['uv', 'Poetry', 'pip (requirements.txt)', 'Pipenv', 'PDM'], [{ ...SAY, values: say }, ...showSeries('py_locks', 'py_lock_prs')]); },
+      note: `${prNote} Tool = the dependency file a PR changed (uv.lock, poetry.lock, requirements.txt, Pipfile.lock, pdm.lock), among PRs that changed one.` } : null,
+    pr_size: (r) => AIg?.sizes ? { render: () => groupedBars(['Under 50 lines', '50 to 200 lines', '200 to 500 lines', 'Over 500 lines'], [{ ...SAY, values: r.overall }, ...showSeries('sizes', 'n')]),
+      note: `${prNote} Size = lines added plus lines deleted. Median: ${big(AIg.median_lines)} lines for AI-marked PRs, ${big(UNg.median_lines)} for unmarked.` } : null,
+    tdd: (r) => AIg?.n ? { render: () => el('div', {}, groupedBars(Object.keys(r.overall), [{ ...SAY, values: r.overall }]),
+        el('p', { class: 'measured', html: `<b>Data shows:</b> ${pct(AIg.touch_tests / AIg.n)} of AI-marked PRs change a test file, against ${pct(UNg.touch_tests / UNg.n)} of PRs with no AI marker.` })),
+      note: `${prNote} A PR “changes a test file” if any changed path looks like a test (tests/, __tests__/, *.test.*, *_test.go, test_*.py and similar). That says tests were touched, not that they came first.` } : null,
+  };
   const qBlock = (q) => {
     const r = R[q.id]; if (!r) return null;
     const meta = `${r.n} answers`;
     if (q.type === 'pick' || q.type === 'choice' || q.type === 'multi') {
       if (!r.overall || !Object.keys(r.overall).length) return null;
       const rows = q.type === 'pick' ? topRows(r.overall, 8) : Object.entries(r.overall).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }));
-      const sub = q.type === 'multi' ? `Share of respondents choosing each, up to ${q.max}.` : null;
-      return viewBlock(q.ask, meta, [{ name: 'All', render: () => bars(rows) }, byModelView(r), ...cohortViews(r)], sub);
+      let sub = q.type === 'multi' ? `Share of respondents choosing each, up to ${q.max}.` : null;
+      const pair = PAIR[q.id] && pr ? PAIR[q.id](r) : null;
+      if (pair) sub = [sub, pair.note].filter(Boolean).join(' ');
+      const vb = viewBlock(q.ask, meta, [...(pair ? [{ name: 'Say vs show', render: pair.render }] : []), { name: pair ? 'Models say' : 'All', render: () => bars(rows) }, byModelView(r), ...cohortViews(r)], sub);
+      if (pair) vb.classList.add('has-show');
+      return vb;
     }
     if (q.type === 'scale' || q.type === 'number') {
       const lo = q.type === 'scale' ? q.min : 0, hi = q.type === 'scale' ? q.max : 100;
@@ -357,11 +526,20 @@ function renderSurvey(s) {
   const special = {
     languages: () => {
       const P = R._languages_pooled;
-      const nodes = [viewBlock('Most popular languages', `${P.questions.length} scenarios`, [
-        { name: 'All', render: () => bars(topRows(P.overall, 10)) },
+      const langPair = gx?.pooled ? (() => {
+        const langs = Object.keys(gx.pooled).sort((a, b) => (P.overall[b] || 0) + gx.pooled[b].aiShare - (P.overall[a] || 0) - gx.pooled[a].aiShare).slice(0, 12);
+        return { name: 'Say vs show', render: () => groupedBars(langs, [{ ...SAY, values: P.overall },
+          { name: 'AI-marked PRs', color: 'var(--s1)', values: Object.fromEntries(langs.map((l) => [l, gx.pooled[l].aiShare])) },
+          { name: 'PRs with no AI marker', color: 'var(--gray)', values: Object.fromEntries(langs.map((l) => [l, gx.pooled[l].unShare])) }]) };
+      })() : null;
+      const langBlock = viewBlock('Most popular languages', `${P.questions.length} scenarios`, [
+        ...(langPair ? [langPair] : []),
+        { name: langPair ? 'Models say' : 'All', render: () => bars(topRows(P.overall, 10)) },
         byModelView(P),
         ...cohortViews(P),
-      ], 'Share of picks across every “which language would you use for…” scenario below, each model weighted equally.')];
+      ], `Models say: share of picks across every “which language would you use for…” scenario below, each model weighted equally.${langPair ? ` In PRs: share of PRs by repository language, ${gx.qLabel}, within the ${Object.keys(gx.pooled).length} languages tracked.` : ''}`);
+      if (langPair) langBlock.classList.add('has-show');
+      const nodes = [langBlock];
       const div = (a, b, la, lb, title, sub) => {
         const langs = new Set([...Object.keys(R[a].overall || {}), ...Object.keys(R[b].overall || {})]);
         const rows = [...langs].map((l) => ({ label: l, left: R[b].overall[l] || 0, right: R[a].overall[l] || 0 }))
@@ -370,6 +548,8 @@ function renderSurvey(s) {
       };
       nodes.push(div('lang_desired', 'lang_dreaded', 'Want to write more', 'Never again', 'Admired and dreaded', 'Which language each model most wants to write more of in 2027, and which it would most like never to write again.'));
       nodes.push(div('lang_reliable', 'lang_unreliable', 'Works first try', 'Fails first try', 'Where agents’ code works on the first try', null));
+      nodes.push(el('div', { class: 'q tested' }, el('div', { class: 'q-head' }, el('h3', { text: 'Does it work on the first try? Tested' }), el('span', { class: 'q-meta', text: 'coming soon' })),
+        el('p', { class: 'sub', text: 'The same coding tasks and tests in Python, Go, TypeScript, Rust, JavaScript, C++ and C, run against these models to measure how often the first attempt compiles and passes. Results will appear here beside what the models say above.' })));
       return nodes;
     },
     stack: () => {
@@ -382,32 +562,91 @@ function renderSurvey(s) {
     },
   };
   const skip = new Set(['lang_desired', 'lang_dreaded', 'lang_reliable', 'lang_unreliable']);
+  // Near-identical scenario questions live in the appendix; their section keeps one summary.
+  const SHORT = {
+    lang_cli: 'CLI tool', lang_api: 'Startup JSON API', lang_fast: 'High-throughput network proxy', lang_data: 'Data pipeline (hundreds of GB)',
+    lang_mobile: 'iOS + Android app', lang_embedded: 'Microcontroller firmware', lang_game: '2D game prototype', lang_rewrite: 'Rewrite unsafe C parser',
+    lang_script: 'One-off script', lang_agent: 'LLM agent backend', lang_wasm: 'Browser WebAssembly module',
+    db_app: 'Database, SaaS app', db_analytics: 'Analytics engine', db_vector: 'Vector store', fw_fullstack: 'Full-stack framework', fw_python_api: 'Python API framework',
+    css: 'Styling (React)', ui_lib: 'React components', js_test: 'TypeScript test runner', lint_js: 'Linter / formatter', orm_ts: 'Postgres from TypeScript',
+    hosting: 'Hosting', cloud: 'Cloud provider', auth: 'Sign-in', payments: 'Payments', jobs: 'Background jobs', llm_api: 'Default LLM API', llm_coding: 'Model for a coding agent',
+    editor: 'Editor for the human',
+  };
+  const APPX = new Set(Object.keys(SHORT));
+  for (const id of APPX) skip.add(id);
+  const topOf = (id) => Object.entries(R[id]?.overall || {}).sort((a, b) => b[1] - a[1]);
 
   for (const sec of s.sections) {
     const box = el('section', { id: sec.id }, el('h2', { text: sec.title }));
     if (sec.id === 'profile') {
       box.append(el('p', { class: 'sub', text: `${s.respondents} respondents from ${respondents.length} models. Each respondent is one session that filled out the whole survey.` }));
-      box.append(table(['Model', 'Maker', 'Released', 'Respondents', ''], order(respondents.map((m) => m.id)).map((id) => {
+      box.append(roster(respondents, headSet));
+      const tbl = table(['Model', 'Maker', 'Released', 'Respondents', ''], order(respondents.map((m) => m.id)).map((id) => {
         const m = models[id]; return [m.name, m.maker, m.released, String(m.n), el('span', { class: 'set-tag', text: m.set === headSet ? 'headline' : m.set === 'lineage' ? 'older generation' : m.set })];
-      }), [3]));
+      }), [3]);
+      const wrap = el('div', { hidden: true }, tbl);
+      const btn = el('button', { type: 'button', class: 'toggle', 'aria-expanded': 'false', text: 'Show table', onclick: () => { wrap.hidden = !wrap.hidden; btn.textContent = wrap.hidden ? 'Show table' : 'Hide table'; btn.setAttribute('aria-expanded', String(!wrap.hidden)); } });
+      box.append(btn, wrap);
     }
     if (special[sec.id]) box.append(...special[sec.id]());
+    if (sec.id === 'stack') {
+      const ids = s.questions.filter((q) => q.section === 'stack' && APPX.has(q.id) && R[q.id]?.overall).map((q) => q.id);
+      box.append(viewBlock('The default stack', `${ids.length} questions`, [
+        { name: 'Top pick', render: () => bars(ids.map((id) => { const t = topOf(id)[0]; return { label: `${SHORT[id]}: ${t[0]}`, value: t[1], tip: `${esc(SHORT[id])}<br>${esc(t[0])} ${pct(t[1])}` }; }).sort((a, b) => b.value - a.value)) },
+      ], 'Each bar is one question’s most-picked answer and its share. Every question, with runners-up and per-model answers, is in the appendix.'));
+    }
     for (const q of s.questions.filter((q) => q.section === sec.id && !skip.has(q.id))) {
       const n = qBlock(q); if (n) box.append(n);
     }
     root.append(box);
   }
+
+  // Appendix: one compact, expandable table per group.
+  const ap = $('#appendix-body');
+  if (ap) for (const [title, secId] of [['Languages', 'languages'], ['Databases, frameworks and tools', 'stack']]) {
+    const qs = s.questions.filter((q) => q.section === secId && APPX.has(q.id) && R[q.id]?.overall);
+    if (!qs.length) continue;
+    ap.append(el('h3', { class: 'appx-h', text: title }));
+    const list = el('div', { class: 'appx' });
+    for (const q of qs) {
+      const t = topOf(q.id), r = R[q.id];
+      list.append(el('details', { id: `q-${q.id}` },
+        el('summary', {}, el('span', { class: 'appx-l', text: SHORT[q.id] }), ...[0, 1, 2].map((k) => el('span', { class: `appx-c${k ? '' : ' first'}`, text: t[k] ? `${t[k][0]} ${pct(t[k][1])}` : '' }))),
+        el('div', { class: 'appx-body' }, el('p', { class: 'sub', text: `${q.ask} (${r.n} answers)` }), bars(topRows(r.overall, 8)), byModelView(r).render())));
+    }
+    ap.append(list);
+  }
 }
 
 // --------------------------------------------------------- key results
 
-// How the Codex and Copilot fingerprints were checked, from github.json's validation block.
-function fingerprintNote(g) {
-  const v = g.validation || {}, c = v.codex, cp = v.copilot, out = [];
-  if (c) out.push(`Codex is counted by its branch names: it opens pull requests from <code>codex/…</code> branches by default. Its earlier fingerprint, a chatgpt.com/codex/tasks link in the PR body, disappeared after October 2025. That month the two agreed: ${pct(c.both / c.task_link)} of PRs with the link came from <code>codex/</code> branches, and ${pct(c.both / c.branch)} of <code>codex/</code> PRs had the link. In a hand-check of ${c.sample} <code>codex/</code> PRs from ${monthLong(c.sample_month)}, ${c.confirmed} were confirmed Codex (opened through OpenAI’s Codex GitHub app, or committed by Codex), ${c.consistent} looked like local Codex use (the developer’s own commits, no other agent’s marker) and ${c.other_tool} came from other tools reusing the prefix. So between ${pct(c.confirmed / c.sample)} and ${pct((c.confirmed + c.consistent) / c.sample)} of the Codex count is likely Codex. PRs that also carry Claude Code’s footer are left out.`);
-  if (cp) { const b = cp.branch_vs_app, last = Object.keys(b).at(-1), prev = Object.keys(b).at(-2);
-    out.push(`Copilot’s decline after March 2026 is real, not a fingerprint gap: through ${monthLong(prev)} its <code>copilot/</code> branches and its GitHub app agree within ${pct(Math.max(...Object.keys(b).slice(0, -1).map((k) => 1 - b[k][1] / b[k][0])))}. In ${monthLong(last)} about ${big(b[last][0] - b[last][1])} <code>copilot/</code> PRs did not come through its app, so its ${monthLong(last)} count may be low.`); }
-  return out.join(' ');
+// Hero art: one isometric bar per month of PRs with an AI-tool marker, rising toward the viewer.
+function drawHero(g, s) {
+  const svg = $('#hero-art'); if (!svg || !g) return;
+  const ms = g.months, tot = ms.map((_, i) => Object.keys(g.agents).reduce((a, k) => a + (g.agent_prs[k][i] || 0), 0));
+  const from = tot.findIndex((v) => v > 0.002 * Math.max(...tot)), vals = tot.slice(from), max = Math.max(...vals);
+  const c = Math.cos(Math.PI / 6), sn = 0.5, U = 22, H = 330;
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  const P = (X, Y, Z) => { const x = (X - Y) * c * U, y = (X + Y) * sn * U - Z;
+    box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); return [x, y]; };
+  const pts = (a) => a.map((p) => P(...p).map((v) => v.toFixed(1)).join(',')).join(' ');
+  let out = '';
+  // Each month steps up and to the right (into the page), so draw the last month first.
+  const at = (i) => [i * 0.35, -i * 1.15];
+  for (let i = vals.length - 1; i >= 0; i--) {
+    const [X, Y] = at(i), w = 0.9, h = Math.max(5, (vals[i] / max) * H);
+    out += `<polygon class="lf" points="${pts([[X, Y + w, 0], [X + w, Y + w, 0], [X + w, Y + w, h], [X, Y + w, h]])}"/>`;
+    out += `<polygon class="rt" points="${pts([[X + w, Y, 0], [X + w, Y + w, 0], [X + w, Y + w, h], [X + w, Y, h]])}"/>`;
+    out += `<polygon class="top" points="${pts([[X, Y, h], [X + w, Y, h], [X + w, Y + w, h], [X, Y + w, h]])}"/>`;
+  }
+  const [lx, ly] = P(...at(0), 0), [rx, ry] = P(at(vals.length - 1)[0] + 0.9, at(vals.length - 1)[1] + 0.9, 0);
+  out += `<text x="${(lx - 30).toFixed(0)}" y="${(ly + 34).toFixed(0)}">${monthLong(ms[from])}</text><text x="${(rx + 8).toFixed(0)}" y="${(ry + 16).toFixed(0)}">${monthLong(ms.at(-1))}</text>`;
+  out += `<text x="${(rx + 8).toFixed(0)}" y="${(ry + 32).toFixed(0)}">${big(vals.at(-1))} AI-marked PRs</text>`;
+  const pad = 12;
+  svg.setAttribute('viewBox', `${(box[0] - 40).toFixed(0)} ${(box[1] - pad).toFixed(0)} ${(box[2] - box[0] + 140).toFixed(0)} ${(box[3] - box[1] + 50).toFixed(0)}`);
+  svg.innerHTML = out;
+  const n = s ? s.models.filter((m) => m.n && m.set !== 'pilot').length : 0;
+  if (n) $('#hero-cap').textContent = `What ${n} AI models say about how they code, and what their pull requests on GitHub actually show.`;
 }
 
 function renderKey(g, s, gx) {
@@ -417,21 +656,14 @@ function renderKey(g, s, gx) {
   const last = g.months.length - 1, M = monthLong(g.months[last]);
   const agents = Object.keys(g.agents);
   if (gx) {
-    const share = gx.agentTotal[last] / g.all_prs[last];
-    const first = gx.agentTotal.findIndex((v, i) => v / g.all_prs[i] > 0.001);
-    add(() => `<b>${pct(share, 1)}</b> of pull requests opened on GitHub in ${M} carried a coding agent’s fingerprint (${big(gx.agentTotal[last])} of ${big(g.all_prs[last])})${first >= 0 ? `, up from ${pct(gx.agentTotal[first] / g.all_prs[first], 1)} in ${monthLong(g.months[first])}` : ''}.`);
+    const share = gx.share[last];
+    const first = gx.share.findIndex((v) => v > 0.001);
+    add(() => `<b>${pct(share, 1)}</b> of pull requests opened on GitHub in ${M} carried an AI-tool marker (${big(gx.agentTotal[last])} of ${big(g.all_prs[last])}), up from ${pct(gx.share[first], 1)} in ${monthLong(g.months[first])}. That is a lower bound: tools whose markers are off or absent leave no trace.`);
     const lead = agents.map((a) => [a, g.agent_prs[a][last] || 0]).sort((a, b) => b[1] - a[1]);
-    const top3 = lead.slice(0, 3), sh = (i) => pct1(top3[i][1] / gx.agentTotal[last]);
-    add(() => `Of the pull requests with an agent fingerprint, <b>${g.agents[top3[0][0]].name}</b> opened ${sh(0)}, then ${g.agents[top3[1][0]].name} (${sh(1)}) and ${g.agents[top3[2][0]].name} (${sh(2)}).${(() => { const c = g.validation?.codex, cx = g.agent_prs.codex?.[last]; if (!c || !cx || !top3.some(([a]) => a === 'codex')) return '';
-      const at = (p) => pct(cx * p / (gx.agentTotal[last] - cx * (1 - p)));
-      return ` Codex is counted by its <code>codex/</code> branch names; a hand-check found ${pct(c.confirmed / c.sample)} to ${pct((c.confirmed + c.consistent) / c.sample)} of those PRs are Codex, which puts its true share at about ${at(c.confirmed / c.sample)} to ${at((c.confirmed + c.consistent) / c.sample)}.`; })()} Agents used without a fingerprint are not counted at all.`);
-    const rp = gx.pen('Rust');
-    // Compare with the same month a year earlier when the series reaches back that far.
-    const [y, mo] = gx.lms[gx.iL].split('-');
-    const ago = Math.max(0, gx.lms.indexOf(`${+y - 1}-${mo}`));
-    add(() => `<b>Rust:</b> ${pct1(rp[gx.iL])} of PRs in Rust repos said they were generated with Claude Code in ${monthLong(gx.lms[gx.iL])}, against ${pct1(rp[ago])} in ${monthLong(gx.lms[ago])}. Rust is ${pct1(gx.mixNow.Rust)} of Claude Code PRs and ${pct1(gx.mixAll.Rust)} of all PRs (${(gx.mixNow.Rust / gx.mixAll.Rust).toFixed(1)}×).`);
-    const over = g.langs.map((l) => [l, gx.mixNow[l] / gx.mixAll[l]]).filter(([l, v]) => gx.mixAll[l] > 0.005 && isFinite(v)).sort((a, b) => b[1] - a[1]);
-    if (over.length > 2) add(() => `Claude Code over-writes <b>${over[0][0]}</b> (${over[0][1].toFixed(1)}× its share of all PRs) and ${over[1][0]} (${over[1][1].toFixed(1)}×), and under-writes <b>${over.at(-1)[0]}</b> (${over.at(-1)[1].toFixed(1)}×).`);
+    const T = gx.agentTotal[last], top3 = lead.slice(0, 3), sh = (i) => pct1(top3[i][1] / T);
+    add(() => `Claude Code marks every PR it writes unless the user turns that off; most other tools mark only their cloud agents. With that skew, <b>${g.agents[top3[0][0]].name}</b> carries ${sh(0)} of marked PRs, then ${g.agents[top3[1][0]].name} (${sh(1)}) and ${g.agents[top3[2][0]].name} (${sh(2)}).`);
+    const r = gx.ranked.filter((x) => x.ai >= gx.MIN_AI);
+    if (r.length > 3) add(() => `Compared with PRs that carry no AI marker, AI-marked PRs over-write <b>${r[0].l}</b> (${r[0].idx.toFixed(1)}×) and ${r[1].l} (${r[1].idx.toFixed(1)}×), and under-write <b>${r.at(-1).l}</b> (${r.at(-1).idx.toFixed(1)}×), by repo language, ${gx.qLabel}.`);
   }
   if (s && s.respondents) {
     const P = s.results._languages_pooled.overall, top = Object.entries(P).sort((a, b) => b[1] - a[1]);
@@ -469,7 +701,7 @@ function renderMethod(g, s) {
   const pilot = s && s.headline_set === 'pilot';
   $('#method-body').innerHTML = `
     <p>The survey has two halves: what agents <i>say</i> they would use, from a questionnaire, and what they <i>ship</i>, from GitHub.</p>
-    <p><b>Questionnaire.</b> Each respondent is one model session that answers all ${s ? (s.questions_asked || s.questions.length) : ''} questions in one go, the way a developer fills out Stack Overflow’s survey. Models are asked to answer as themselves and to pick rather than hedge. Free-text picks are normalized to one name (“Postgres” and “PostgreSQL” count together). Headline numbers average each model’s answer shares, so every model counts once however many respondents it has. ${s?.dropped?.length ? `One question, which coding agent product does the best work, is left off this page; its answers are in the raw data. ` : ''}Older model generations are asked the same questions and shown only in the “by model generation” views, as a stand-in for a year-over-year trend.
+    <p><b>Questionnaire.</b> Each respondent is one model session that answers all ${s ? (s.questions_asked || s.questions.length) : ''} questions in one go, the way a developer fills out Stack Overflow’s survey. Models are asked to answer as themselves and to pick rather than hedge. Free-text picks are normalized to one name (“Postgres” and “PostgreSQL” count together). Headline numbers average each model’s answer shares, so every model counts once however many respondents it has. ${s?.dropped?.length ? `${s.dropped.length === 1 ? 'One question is' : `${s.dropped.length} questions are`} left off this page (which coding agent product does the best work, and each model’s training cutoff); their answers are in the raw data. ` : ''}Older model generations are asked the same questions and shown only in the “by model generation” views, as a stand-in for a year-over-year trend.
     ${pilot ? `<b>This is a pilot:</b> the ${s.respondents} respondents so far are Claude models answering as Claude Code subagents. The full panel (${s.models.filter((m) => m.set !== 'pilot').length} models from ${new Set(s.models.filter((m) => m.set !== 'pilot').map((m) => m.maker)).size} labs, through OpenRouter) is ready to run and will replace these numbers.` : ''}</p>
     <p><b>GitHub.</b> Counts come from GitHub’s search API. A PR counts for an agent if its body says “Generated with Claude Code”, comes from a <code>codex/…</code> branch (Codex’s default; the check is described under the first GitHub chart), or was opened by the GitHub app for Copilot’s coding agent, Devin or Cursor (shown as Copilot, Devin and Cursor). A PR’s language is its repository’s main language. Agents used without a fingerprint (most local use of Cursor, Copilot, Gemini CLI, Aider and others) are invisible here, so every agent number is a floor, except Codex’s, which a branch name can also overcount. Collected ${g?.collected || ''}.</p>
     <p>Code, questions and raw answers: <a href="https://github.com/Rhys-Lindmark/agent-dev-survey">github.com/Rhys-Lindmark/agent-dev-survey</a>. Modeled on the <a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey</a>.</p>`;
@@ -487,17 +719,19 @@ function renderToc() {
 
 (async function main() {
   const get = (f) => fetch(`${BASE}data/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [g, s] = await Promise.all([get('github.json'), get('survey.json')]);
+  const [g, s, pr, ex] = await Promise.all([get('github.json'), get('survey.json'), get('prs.json'), get('exhaust.json')]);
   let gx = null;
   if (g) gx = renderGithub(g); else $('#github').remove();
-  if (s) renderSurvey(s);
+  if (ex) renderExhaust(ex, g); else $('#exhaust').remove();
+  if (s) renderSurvey(s, gx, pr);
   renderKey(g, s, gx);
   renderMethod(g, s);
+  drawHero(g, s);
   const totalAgentPRs = gx ? gx.agentTotal.reduce((a, b) => a + b, 0) : 0;
   $('#lede').textContent = [
     s ? `${s.respondents} AI coding agents${s.headline_set === 'pilot' ? ' (pilot)' : ''} from ${s.models.filter((m) => m.n).length} models answered ${s.questions_asked || s.questions.length} questions about what they use and how they work.` : '',
-    g ? `Plus ${big(totalAgentPRs)} pull requests they opened on GitHub since ${monthLong(g.months[0])}.` : '',
+    g ? `Next to their answers: what ${big(totalAgentPRs)} GitHub pull requests with an AI-tool marker, opened since ${monthLong(g.months[0])}, actually show.` : '',
   ].join(' ');
   renderToc();
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t?.tagName === 'DETAILS') t.open = true; t?.scrollIntoView(); }
 })();

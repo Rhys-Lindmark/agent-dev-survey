@@ -1,0 +1,572 @@
+[
+ {
+  "url": "https://github.com/veradigital/aeo-audit/pull/1",
+  "repo": "veradigital/aeo-audit",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/gen-ai-controls-2026-11-30",
+  "title": "Correct Google-Extended and page-date guidance",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/dbd02847-ba0e-11f1-977f-f6b8f2fcf9b2\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Distinguish Google-Extended from AI Overview controls."
+  ],
+  "additions": 65,
+  "deletions": 13
+ },
+ {
+  "url": "https://github.com/shaw-andy/grafana/pull/1048",
+  "repo": "shaw-andy/grafana",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/folder-parent-cycle-bounds-f20a",
+  "title": "Folders: Bound parent walks so a stored parent cycle cannot exhaust memory",
+  "body": "n-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n<!-- CURSOR_SUMMARY -->\n---\n\n> [!NOTE]\n> **Medium Risk**\n> Touches folder APIs (`GetParents` can now error on cycles or excess depth), authz/library folder iterators, and provisioning export behavior when data is corrupt; changes are defensive but alter failure modes on bad folder data.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 39d6363d59a19e42e3ba23868ecb81971355b097. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Folders: Bound parent walks in folder stats and GetParents",
+   "Support bundles: Do not leave the bundle worker running after cancel",
+   "Folders: Stop folder tree iterators on parent cycles",
+   "Cloud migration: Stop sortFolders recursion on parent cycles",
+   "Provisioning: Stop folder tree path resolution on parent cycles"
+  ],
+  "additions": 73,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/ja-clary/grafana/pull/4",
+  "repo": "ja-clary/grafana",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/stale-feature-flags-removal-331b",
+  "title": "Dashboards: Remove finished recently viewed A/A feature flags",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/c6162e08-d3b7-11f1-89ee-7aa6f0729b11\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Jack Clary <ja-clary@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Dashboards: Remove finished recently viewed A/A feature flags"
+  ],
+  "additions": 48,
+  "deletions": 52
+ },
+ {
+  "url": "https://github.com/chriscarrollsmith/capital-region-feed/pull/150",
+  "repo": "chriscarrollsmith/capital-region-feed",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/matcher-filter-quality-20261130",
+  "title": "Keep 2026-11-30 feed FNs: SPAC opening-for & Spa City mineral-water",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/c129d2b2-889e-11f1-b532-320a589b8025\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Christopher Carroll Smith <chriscarrollsmith@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Tighten Albany capital-court gates; keep Latham retail and Saratoga Comic Con.",
+   "Add 2026-11-26 audit eval anchors and fn_search log entries.",
+   "Mark B-164 done with PR #146.",
+   "Drop Oregon Albany Public Library and beige center-square FPs; keep SPAC \u2018YY.",
+   "Add 2026-11-27 audit eval anchors and fn_search log entries."
+  ],
+  "additions": 1043,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/uixandy/uixandy-site/pull/2",
+  "repo": "uixandy/uixandy-site",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/weekly-ratgeber-article-440d",
+  "title": "Ratgeber KW 49: Betreuung und Hosting",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/00650eb9-e41c-11f1-9535-02900022bdcd\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: uixandy <uixandy@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add Ratgeber on optional care and hosting."
+  ],
+  "additions": 102,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/ali221345/colddirect-website/pull/154",
+  "repo": "ali221345/colddirect-website",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/cold-direct-gsc-report-f29e",
+  "title": "Add 30 Nov 2026 GSC daily report (Search Console unavailable)",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/80756ba2-b4fe-11f1-bb68-864e54d14197\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: ali221345 <ali221345@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add 30 Nov 2026 GSC daily report (Search Console unavailable)"
+  ],
+  "additions": 154,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/shaw-andy/grafana/pull/1047",
+  "repo": "shaw-andy/grafana",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/folder-parent-cycle-tests-4d39",
+  "title": "Folder: Add failing tests for cyclic parent walks",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-222a5d6c-6d53-4142-b877-f066c2f54d39&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Folder: Add tests for cyclic parent walks"
+  ],
+  "additions": 616,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/shaw-andy/grafana/pull/1046",
+  "repo": "shaw-andy/grafana",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/frontend-metrics-auth-ad30",
+  "title": "Frontend: Require [metrics] access settings for /metrics on the frontend and instrumentation servers",
+  "body": "=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n<!-- CURSOR_SUMMARY -->\n---\n\n> [!NOTE]\n> **Medium Risk**\n> Security-hardening change to metrics exposure on public UI and module ports; operators must configure auth to scrape frontend `/metrics`, which is an intentional behavior change.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit b095069af0586dcb99d5919436d6e20ce14421bd. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Frontend: Apply [metrics] access settings to /metrics on the frontend and instrumentation servers"
+  ],
+  "additions": 77,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/RAWCoder123/Mise/pull/1378",
+  "repo": "RAWCoder123/Mise",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/mise-supplier-item-verified-actor-time-evidence-main",
+  "title": "Require supplier item verification time when verifier actor is set",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/ca006208-8c5a-11f1-a7d1-d6b4613131ce\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: RAWCoder123 <RAWCoder123@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Require supplier item verification time when verifier actor is set"
+  ],
+  "additions": 466,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/vjqv6284h8-alt/frame-configurator/pull/85",
+  "repo": "vjqv6284h8-alt/frame-configurator",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/persistence-fix-2026-11-30",
+  "title": "fix: \u0437\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u043f\u043e\u0442\u0435\u0440\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u0430 \u043f\u0440\u0438 \u0441\u0431\u043e\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0438 \u0433\u043e\u043d\u043a\u0430\u0445 \u0437\u0430\u043f\u0438\u0441\u0438",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/26b60433-8e4d-11f1-a7d1-d6b4613131ce\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: vjqv6284h8-alt <vjqv6284h8-alt@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix: \u0437\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u043f\u043e\u0442\u0435\u0440\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u0430 \u043f\u0440\u0438 \u0441\u0431\u043e\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0438 \u0433\u043e\u043d\u043a\u0430\u0445 \u0437\u0430\u043f\u0438\u0441\u0438"
+  ],
+  "additions": 82,
+  "deletions": 19
+ },
+ {
+  "url": "https://github.com/colman-dotmatics/cron-triggers/pull/28",
+  "repo": "colman-dotmatics/cron-triggers",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/bc-8ea4fcfb-0aba-44c2-81a8-95ebad9b1c2a-e518",
+  "title": "Jira weekday digest for 30 November 2026",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/2ae6374f-d3a1-11f1-89ee-7aa6f0729b11\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: colman-dotmatics <colman-dotmatics@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add the Monday 30 November Jira weekday digest."
+  ],
+  "additions": 58,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mattermost/mattermost/pull/40461",
+  "repo": "mattermost/mattermost",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "MM-72232-smtp-test-submitted-config",
+  "title": "[MM-72232] Test the on-screen SMTP settings in Test Connection",
+  "body": "abbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Change Impact: High \ud83d\udd34\n\n**Changes Breakdown:**\n\n+69 -39 Production Changes (18.5%)\n+437 -40 Test Changes (81.5%)\n\n**Regression Risk:** The `POST /api/v4/email/test` endpoint now checks `test_email` before it decodes the body, returns 400 for invalid JSON, and reuses the saved SMTP password only under new match rules. These changes affect authorization and credential handling, and the refactored `MailServiceConfig` is shared by other mail paths.\n\n*Generated by CodeRabbitAI*\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [
+   "4: Reviews Complete",
+   "Changelog/Done",
+   "release-note",
+   "Contributor",
+   "QA-AI/test"
+  ],
+  "authors": [
+   "Ben Schumacher <ben.schumacher@mattermost.com>",
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent",
+   "hanzei"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Co-authored-by: Ben Schumacher <hanzei@users.noreply.github.com>",
+   "Co-authored-by: mattermost-code <matty-code@mattermost.com>"
+  ],
+  "msgs": [
+   "[MM-72232] Test the submitted SMTP settings in Test Connection",
+   "[MM-72232] Test the submitted SMTP settings with no SMTP saved",
+   "[MM-72232] Test that SMTP Test Connection sends the unsaved settings",
+   "[MM-72232] Check the saved SMTP password reaches the server",
+   "[MM-72232] Address review feedback on SMTP test connection"
+  ],
+  "additions": 506,
+  "deletions": 79
+ },
+ {
+  "url": "https://github.com/shaw-andy/grafana/pull/1045",
+  "repo": "shaw-andy/grafana",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/frontend-metrics-auth-tests-c38d",
+  "title": "Frontend: Add failing tests for unauthenticated /metrics",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-c8a0a545-2634-45a5-a0cc-0e8db37cc38d&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Frontend: Add failing tests for unauthenticated /metrics"
+  ],
+  "additions": 445,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/shaw-andy/grafana/pull/1044",
+  "repo": "shaw-andy/grafana",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/folder-stats-cycle-tests-7606",
+  "title": "Folder: Test unbounded parent walks in support bundles",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-39375838-abee-494c-bbc8-5e39e08c7606&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Folder: Add tests for unbounded parent walks"
+  ],
+  "additions": 325,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Koenpenha/aanbouwdirect-web/pull/51",
+  "repo": "Koenpenha/aanbouwdirect-web",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/bc-6abe30b4-b500-437b-96e7-8a60f7c62072-5ee2",
+  "title": "SEO: gids over omgevingsplan bij een aanbouw",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/9308ed90-8e62-11f1-a7d1-d6b4613131ce\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Koenpenha <Koenpenha@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(seo): add omgevingsplan extension guide"
+  ],
+  "additions": 185,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/songul63/GOOFIND-/pull/1743",
+  "repo": "songul63/GOOFIND-",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/bc-4cbd2727-161a-440e-aa1a-28d84c92a209-359d",
+  "title": "Show current Canada news in the homepage banner",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/d1dc93f3-b010-11f1-bf4b-42ffb4d10ea7\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: songul63 <songul63@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Refresh homepage Canada-news banners for 08:00 UTC."
+  ],
+  "additions": 5904,
+  "deletions": 38
+ },
+ {
+  "url": "https://github.com/marfa77/emigro/pull/40",
+  "repo": "marfa77/emigro",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "weekly/guides-factcheck-2026-11-30",
+  "title": "Weekly RU guides fact-check 2026-11-30",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/5782eefa-8fe0-11f1-a7d1-d6b4613131ce\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Pavel Veselov <marfa77@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Weekly RU guides fact-check (2026-11-30): DE turbo gone, EE DNV \u20ac3960"
+  ],
+  "additions": 83,
+  "deletions": 51
+ },
+ {
+  "url": "https://github.com/MrLucien-Johnson/programming-foundations-course/pull/51",
+  "repo": "MrLucien-Johnson/programming-foundations-course",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/site-maintenance-and-ui-ux-1130",
+  "title": "Weekly site audit + UX refresh (30 Nov 2026, ux56)",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/42322793-85cb-11f1-a7d1-d6b4613131ce\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: MrLucien-Johnson <MrLucien-Johnson@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Restore sitewide UX chrome lost after content merges.",
+   "Refresh learner pages with filters, toasts, and ux40 cache.",
+   "Refresh maintenance dates and weekly audit log for 10 Aug 2026.",
+   "Refresh site UX for 24 August 2026 weekly audit.",
+   "Refresh learner UX for 31 August 2026 weekly audit."
+  ],
+  "additions": 4814,
+  "deletions": 117
+ },
+ {
+  "url": "https://github.com/samuelhsin/qwen-code/pull/1927",
+  "repo": "samuelhsin/qwen-code",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/bc-58d4710c-6c6c-4c1b-99de-4a261addd530-9d41",
+  "title": "docs: overwrite hourly AI chat and data-agent brief",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/c8720a38-a3ba-11f1-a7d1-d6b4613131ce\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: samuelhsin <caramels@gmail.com>"
+  ],
+  "msgs": [
+   "docs: overwrite hourly AI chat and data-agent brief"
+  ],
+  "additions": 25,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/carlosvin/tanstack-fullstack-ai-template/pull/68",
+  "repo": "carlosvin/tanstack-fullstack-ai-template",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/dependencies-update-22b6",
+  "title": "chore(deps): bump dependencies to current releases",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-12ad311f-cd37-41f7-923f-e92f46f32adf&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Carlos <carlosvin@gmail.com>"
+  ],
+  "msgs": [
+   "chore(deps): bump dependencies to current releases",
+   "chore(deps): sync plugin skill mirror after rebase"
+  ],
+  "additions": 2771,
+  "deletions": 3812
+ },
+ {
+  "url": "https://github.com/etorhub/podgrab/pull/20",
+  "repo": "etorhub/podgrab",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/my-next-github-issue-013c",
+  "title": "Honor PUID and PGID for files created in the container",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/05dc191e-eb4b-11f1-a83f-1254d1a6b4db\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Etor <etorius@gmail.com>"
+  ],
+  "msgs": [
+   "Give new files the PUID and PGID owner. (#8)",
+   "Document PUID and PGID instead of UID and PID. (#8)",
+   "Set empty PUID and PGID in the image. (#8)"
+  ],
+  "additions": 419,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/silverbucket/inbox-rs/pull/411",
+  "repo": "silverbucket/inbox-rs",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "fix/critical-bug-identification-e005",
+  "title": "fix(storage): deleting a card also deletes a file this device never opened",
+  "body": "leting attached files are **logged** and no longer fail the whole removal (offline/server errors), while **`removeFile`** alone still **throws** on hard errors.\n> \n> Adds **Vitest** coverage in `inbox-remove.test.ts` and **Playwright** e2e for server-only image cards (#401), including offline delete where the card still disappears.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit ed5d91345881917e1dbdcbcd5e0bd98f86c913b1. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "Nick Jennings <nick@silverbucket.net>",
+   "cursoragent",
+   "silverbucket"
+  ],
+  "trailers": [
+   "Co-authored-by: Nick Jennings <silverbucket@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(storage): deleting a card also deletes a file this device never opened",
+   "fix(storage): a file that cannot be deleted no longer blocks deleting its card"
+  ],
+  "additions": 364,
+  "deletions": 30
+ },
+ {
+  "url": "https://github.com/evlkv/cashsprint/pull/816",
+  "repo": "evlkv/cashsprint",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/bc-9b707e4b-efae-444d-90ef-4dfaa1326cac-a063",
+  "title": "Add x402 shop catalog 1.822.0 paid GET routes",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/5fcb494c-9a75-11f1-ba66-0e7d0216e441\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Evgeniy <evlkv@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add x402 shop catalog 1.822.0 paid GET routes."
+  ],
+  "additions": 147771,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/johnacogan67/oralable_swift/pull/106",
+  "repo": "johnacogan67/oralable_swift",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/bc-e4cf46c6-1d2b-4516-8215-eeb435d2233c-d939",
+  "title": "Delete local nights and remaining CloudKit pages on account deletion",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/1f48596c-b54d-45cc-aace-b970617a8a80\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: johnacogan67 <johnacogan67@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Delete local nights and remaining CloudKit pages on account deletion."
+  ],
+  "additions": 364,
+  "deletions": 20
+ },
+ {
+  "url": "https://github.com/rahulbala1799/printnpack/pull/96",
+  "repo": "rahulbala1799/printnpack",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "cursor/kraft-wedding-napkins-ireland-eco-sizes-guide",
+  "title": "Add kraft wedding napkins Ireland eco sizes buying guide",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/56f51be4-acfb-11f1-bf4b-42ffb4d10ea7\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: rahulbala1799 <rahulbala1799@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add kraft wedding napkins Ireland eco sizes buying guide"
+  ],
+  "additions": 702,
+  "deletions": 0
+ }
+]

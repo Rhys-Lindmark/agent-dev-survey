@@ -1,0 +1,559 @@
+[
+ {
+  "url": "https://github.com/ms4674/Equity-research/pull/190",
+  "repo": "ms4674/Equity-research",
+  "user": "ms4674",
+  "app": "cursor",
+  "head": "cursor/frontier-harness-comparison-6214",
+  "title": "Compare frontier-lab coding harnesses as of 29 November 2026",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-60467eac-d2ab-4a20-9c61-efadcf2b6214&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: ms4674 <ms4674@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add a sourced comparison of eleven frontier-lab coding harnesses."
+  ],
+  "additions": 1730,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Themis128/cu130-slim/pull/2888",
+  "repo": "Themis128/cu130-slim",
+  "user": "Themis128",
+  "app": null,
+  "head": "feat/clarity-ingest",
+  "title": "feat(analytics): Microsoft Clarity ingest lane",
+  "body": "ake. One 3-dim call per 6h beat (API caps 10 req/day). Ops tool: clarity_tool.py insights/friction/events/sync/token-check. Token in SecretStore. Verified live: token auth OK, 429 degrade graceful, beat registered.\n<!-- devin-review-badge-begin -->\n\n---\n\n<a href=\"https://app.devin.ai/review/themis128/cu130-slim/pull/2888\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a>\n<!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Baltzakis Themistoklis <64753615+Themis128@users.noreply.github.com>",
+   "Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "Themis128",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(analytics): Microsoft Clarity ingest lane \u2014 beat + ops tool",
+   "fix(analytics): clarity-sync once daily \u2014 share 10/day API budget with site ETL",
+   "Merge branch 'master' into feat/clarity-ingest",
+   "Merge origin/master into feat/clarity-ingest \u2014 resolve config.py comment conflict",
+   "test(clarity): coverage for sync lane \u2014 fixes test gate (99.0% line floor)"
+  ],
+  "additions": 600,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Mrc527/suunto-mcp/pull/7",
+  "repo": "Mrc527/suunto-mcp",
+  "user": "Mrc527",
+  "app": null,
+  "head": "antigravity-instructions",
+  "title": "Instructions for connecting Google Antigravity",
+  "body": "The account page (\"Connect an AI app\") and the README now explain how to connect Google Antigravity (app, IDE and CLI): the `mcp_config.json` entry with `serverUrl`, then Authenticate and paste the authorization code back.\n\n- New card in \"Coding tools\", after Gemini CLI, in all six languages.\n- README: a row in the app table, and Antigravity in the local (stdio) setup.\n- The steps follow https://antigravity.google/docs/mcp. Not tried in a real Antigravity install.\n",
+  "labels": [],
+  "authors": [
+   "Marco Visin <marco@visin.ch>",
+   "Mrc527"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Connect page and README: instructions for Google Antigravity"
+  ],
+  "additions": 88,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/Mrc527/PADI-MCP/pull/5",
+  "repo": "Mrc527/PADI-MCP",
+  "user": "Mrc527",
+  "app": null,
+  "head": "antigravity-instructions",
+  "title": "Instructions for connecting Google Antigravity",
+  "body": "The account page (\"Connect an AI app\") and the README now explain how to connect Google Antigravity (app, IDE and CLI): the `mcp_config.json` entry with `serverUrl`, then Authenticate and paste the authorization code back.\n\n- New card in \"Coding tools\", after Gemini CLI, in all six languages.\n- README: a row in the app table, and Antigravity in the local (stdio) setup.\n- The steps follow https://antigravity.google/docs/mcp. Not tried in a real Antigravity install.\n",
+  "labels": [],
+  "authors": [
+   "Marco Visin <marco@visin.ch>",
+   "Mrc527"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Connect page and README: instructions for Google Antigravity"
+  ],
+  "additions": 88,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/sudharamachandranrajeev/artha-personal-finance/pull/11",
+  "repo": "sudharamachandranrajeev/artha-personal-finance",
+  "user": "sudharamachandranrajeev",
+  "app": null,
+  "head": "fix/gemini-plan-mode",
+  "title": "Gemini CLI: read-only plan mode",
+  "body": "Adds `--approval-mode plan` so Gemini CLI cannot run commands or edit files. README FAQ and CHANGELOG updated; unit test checks the flag. Live check on Windows: Artha drove the real `gemini.cmd` (0.71.1) through the shell path and reported \"not signed in\" correctly.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "Rajeev Sudharamachandran <309412637+sudharamachandranrajeev@users.noreply.github.com>",
+   "sudharamachandranrajeev"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "fix(ai): run Gemini CLI in read-only plan mode"
+  ],
+  "additions": 13,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/google-gemini/gemini-cli/pull/30539",
+  "repo": "google-gemini/gemini-cli",
+  "user": "Faizee-Asad",
+  "app": null,
+  "head": "docs/hookdecision-values",
+  "title": "docs(hooks): document missing HookDecision values (ask, approve)",
+  "body": "Fixes #28977\n\nThe hooks reference (docs/hooks/reference.md) listed only \"allow\" / \"deny\" (alias \"block\") for the decision field, but the HookDecision type in packages/core/src/hooks/types.ts also supports \"ask\" and \"approve\".\n\nThis PR adds the two missing values to the common output fields table so the documentation matches the implementation. Docs-only change, one line.",
+  "labels": [
+   "priority/p3",
+   "area/documentation",
+   "size/xs",
+   "status/pr-nudge-sent"
+  ],
+  "authors": [
+   "Asad Faizee <72010857+Faizee-Asad@users.noreply.github.com>",
+   "Faizee-Asad"
+  ],
+  "trailers": [],
+  "msgs": [
+   "docs(hooks): document missing HookDecision values `ask` and `approve`"
+  ],
+  "additions": 1,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/syedukkashah/mcp-security-proxy/pull/109",
+  "repo": "syedukkashah/mcp-security-proxy",
+  "user": "syedukkashah",
+  "app": null,
+  "head": "syedukkashah/p5-04b-e2e",
+  "title": "P5-04b: end-to-end and property tests for protect and restore",
+  "body": "d; CLI 10 passed, 1 xfailed; properties 9 passed\n- Full `uv run pytest` (after merging origin/main, which includes #108): `1 failed, 4400 passed, 55 skipped, 1 xfailed in 1392.81s`. The one failure was this PR's own property generator, not the product: a generated proxy directory such as `0:0` reads as a Windows drive, so the proxy path was not absolute and the product rightly refused it. Fixed in 569f71e. The file alone afterwards: 9 passed on three runs, including Hypothesis's replay of the saved counterexamples. The full suite was not run again.\n\nWorklog: `docs/worklogs/phase-5/P5-04b.md`.\n",
+  "labels": [],
+  "authors": [
+   "Syed Ukkashah Ahmed Shah <115150510+syedukkashah@users.noreply.github.com>",
+   "syedukkashah"
+  ],
+  "trailers": [],
+  "msgs": [
+   "tests: wrap and unwrap properties for every client format and scope",
+   "tests: share the per-client fixture cases between onboarding tests",
+   "tests: protect, run through the real proxy and restore for every client and scope",
+   "tests: console-script refusal, dry run, no --yes and read-only discover",
+   "docs: P5-04b worklog"
+  ],
+  "additions": 1169,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/gurkanindibay/ai-powered-engineering/pull/599",
+  "repo": "gurkanindibay/ai-powered-engineering",
+  "user": "gurkanindibay",
+  "app": null,
+  "head": "feat/antigravity-provider-probe",
+  "title": "feat(probe): add Antigravity provider check",
+  "body": "## Summary\n- Add Antigravity CLI as a live provider probe target using `agy --print` and the low-cost Gemini 4 Neon model.\n- Classify Antigravity's \u201cquota reached\u201d response as `EXHAUSTED`.\n- The `agy` CLI was already installed in this environment; no install was needed.\n\n## Verification\n- Forced Antigravity probe completed and reported `EXHAUSTED` due to the account's quota.\n- `git diff --check` passed.\n- Automated tests were not run.",
+  "labels": [],
+  "authors": [
+   "gurkanindibay",
+   "gurkanindibay <gurkanindibay@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(probe): add Antigravity provider check",
+   "Merge remote-tracking branch 'origin/master' into feat/antigravity-provider-probe",
+   "test(probe): include Antigravity in default targets"
+  ],
+  "additions": 8,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/pwrdrvr/PwrAgent/pull/4789",
+  "repo": "pwrdrvr/PwrAgent",
+  "user": "huntharo",
+  "app": null,
+  "head": "fix/macos-rendering-diagnostics-offscreen-control",
+  "title": "test(tests): commit former-status-blink onscreen before offscreen capture",
+  "body": "typecheck`: passed.\n- `pnpm lint:boundaries`: passed.\n\n## Notes\n\n- No regression assertions (`pulses.drawFrames`, `formerOffscreen.beginFrames`, `pulsesOffscreen.beginFrames <= still.beginFrames + 3`, or no offscreen `status-blink`) were weakened, and no retries or sleeps were added.\n\n<!-- codesmith:footer -->\n---\n<sup><a href=\"https://app.blacksmith.sh/pwrdrvr/codesmith/PwrAgent/pr/4789?autoLogin=true&ref=codesmith_pr_footer\">Open in [code]smith</a> \u00b7 Need help on this PR? Tag <code>@codesmith-bot</code> with what you need.</sup>\n\n<!-- codesmith:autofix:disabled -->\n<!-- /codesmith:footer -->",
+  "labels": [],
+  "authors": [
+   "Harold Hunt <harold@pwrdrvr.com>",
+   "huntharo"
+  ],
+  "trailers": [],
+  "msgs": [
+   "test(tests): commit former-status-blink onscreen before offscreen capture"
+  ],
+  "additions": 33,
+  "deletions": 17
+ },
+ {
+  "url": "https://github.com/nolanmak/IntercomMCP/pull/27",
+  "repo": "nolanmak/IntercomMCP",
+  "user": "nolanmak",
+  "app": null,
+  "head": "more-agents",
+  "title": "Support Gemini CLI and OpenCode",
+  "body": " @google/gemini-cli 0.71.1 source + unit tests; **not run live** (no Google login here).\n- **OpenCode**: followed through its v2 server API, not a plugin (1.18 rejected the old plugin format and 2.x changed it again). 2.x: the daemon auto-attaches to the background service via `~/.local/state/opencode/service.json`; 1.18: `ic-opencode` sets port + password. Delivery via the server's prompt queue; final text from the messages API. **Live on the Mac mini (2.4.1):** CLI \u2192 OpenCode round trip, and again after the TUI window was closed.\n- setup/doctor for both; spec v0.6 \u00a76.7; README support table.",
+  "labels": [],
+  "authors": [
+   "Nolan Makatche <119541177+nolanmak@users.noreply.github.com>",
+   "nolanmak"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Support Gemini CLI and OpenCode"
+  ],
+  "additions": 975,
+  "deletions": 114
+ },
+ {
+  "url": "https://github.com/7vignesh/skannr/pull/58",
+  "repo": "7vignesh/skannr",
+  "user": "7vignesh",
+  "app": null,
+  "head": "feat/init-agent-rules-and-codex-pi",
+  "title": "feat: inject agent routing rules in skannr init and add Codex + Pi support (#53)",
+  "body": "ted. No changes made.\"\ninit --agent codex --yes            -> + .codex/config.toml, + \"Added routing block\" in existing AGENTS.md (user notes kept), + hook, + .gitignore\ninit --agent pi --yes               -> + .pi/mcp.json, = AGENTS.md block up to date\ninit --agent vscode-copilot --yes   -> ! JSONC .vscode/mcp.json skipped with snippet; file and \"// keep me\" untouched\ninit --agent codex --yes (again)    -> all \"=\"\n```\n`skannr-mcp` on PATH (shim to `dist/mcp-cli.js`): `.mcp.json` got `\"command\": \"skannr-mcp\"`. An MCP client started that exact command and `get_file_skeleton` returned 4 ranges.\n",
+  "labels": [],
+  "authors": [
+   "7vignesh",
+   "Vignesh <vigneshgopikrishnan.7@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat: inject agent routing rules in skannr init and add Codex + Pi support (#53)"
+  ],
+  "additions": 722,
+  "deletions": 44
+ },
+ {
+  "url": "https://github.com/alicanrowe/phlasma-studio/pull/20",
+  "repo": "alicanrowe/phlasma-studio",
+  "user": "alicanrowe",
+  "app": "claude",
+  "head": "claude/project-thread-q5e4yw",
+  "title": "Router: one prompt box for every model, with spend limits and host-side tasks",
+  "body": "ked\nA real Claude or OpenAI answer, the three command-line backends, the tower and Spark endpoints, `tailscale serve`, a real iPhone or Mac browser, and task survival across a host restart (unfinished answers are only marked).\n\n## Open questions for alican\n1. Does the Claude plan's Console organisation show included monthly API credit? (PROVIDERS.md row 3.)\n2. Should plan-covered Claude Code be a backend at all, given the terms in row 2?\n3. Should this move to its own repository?\n\nhttps://claude.ai/code/session_01JA33xuGrTEJAH5vXzvFS8a\n\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+  "labels": [],
+  "authors": [
+   "Alican Rowe <357772129+alicanrowe@users.noreply.github.com>",
+   "alicanrowe"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Router: one prompt box that sends each prompt to the cheapest capable model",
+   "Router: manual model choice, spend gate, host-side jobs, provider matrix (Amendment 001)",
+   "Router: usage and spend dashboard",
+   "Router: subscription before paid API, three separate Claude meters",
+   "Router: local tower model is the default pick"
+  ],
+  "additions": 3088,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/panosdigital/agent-skills/pull/2",
+  "repo": "panosdigital/agent-skills",
+  "user": "panosdigital",
+  "app": null,
+  "head": "feat/multi-harness-packaging",
+  "title": "feat: add multi-harness plugin and extension packaging manifests",
+  "body": "ency, Agent Plugins 1.0.0 strict schema keys, and Cursor plugin manifest/frontmatter checks: \u2714 all passed\n\n## Note on Antigravity `logo`\nChecked empirically with `agy plugin validate`: adding a top-level `logo` to `plugin.json` would violate Agent Plugins 1.0.0 (`additionalProperties: false`), placing it under `extensions[\"com.google.antigravity\"]` is ignored with a warning, and adding `.antigravity-plugin/plugin.json` disables `agentPluginsSpec` mode and emits a `plugin.json: ignored` warning. Keeping root `plugin.json` strictly Agent Plugins 1.0.0 compliant avoids conflicts across harnesses.",
+  "labels": [],
+  "authors": [
+   "Panos <panos@panos.digital>",
+   "panosdigital"
+  ],
+  "trailers": [
+   "Co-authored-by: Mantis <e8f5117e5a419652d2db237b0b7de9e00e53d4fb7c5f11f196ba8fc527daed08@neybox.communities.buzz.xyz>"
+  ],
+  "msgs": [
+   "feat: add multi-harness plugin and extension packaging manifests"
+  ],
+  "additions": 54,
+  "deletions": 7
+ },
+ {
+  "url": "https://github.com/yiyisf/ai-daily-lab/pull/78",
+  "repo": "yiyisf/ai-daily-lab",
+  "user": "yiyisf",
+  "app": null,
+  "head": "daily/2026-11-29",
+  "title": "AI \u65e5\u62a5 2026-11-29",
+  "body": "wering Is Administering*\uff09\u63ed\u9732\u7f16\u7801 Agent \u6743\u9650\u56de\u590d\u9644\u5e26\u5220\u9664 `deny` \u89c4\u5219\u53ef\u5bfc\u81f4\u8de8\u4f1a\u8bdd\u7a83\u5bc6\uff0c\u7ed9\u51fa\u65e0\u6765\u6e90\u5355\u8c03\u62d2\u7edd\u4e0e\u6765\u6e90\u5f52\u5c5e\u4e24\u9879\u7d27\u81f4\u8fb9\u754c\uff1b`arXiv:2611.33519`\uff08*PRECEPT*\uff09\u63ed\u793a\u7f16\u7801 Agent \u4fee\u5b8c\u6f0f\u6d1e\u540e\u8de8\u4f1a\u8bdd\u590d\u72af\u7387\u4ecd\u8fbe 26.7%\uff0c\u901a\u8fc7\u6f14\u5316\u539f\u5219\u5e93\u5728\u672a\u89c1\u4efb\u52a1\u65cf\u5c06\u6700\u5f31 Agent \u7684\u5b89\u5168\u53ef\u8fd0\u884c\u4ee3\u7801\u7387\u63d0\u81f3 97.1%\u3002\n\n### \u79bb\u7ebf\u5b9e\u9a8c\uff081 \u4e2a\uff09\n- `experiments/2026-11-29-agent-policy-update-guard/`\uff1a\u7eaf Python \u6807\u51c6\u5e93\u79bb\u7ebf\u590d\u73b0 `arXiv:2611.32195` \u6743\u9650\u56de\u590d\u5220\u9664 `deny` \u89c4\u5219\u6f0f\u6d1e\uff0c\u9a8c\u8bc1\u57fa\u7ebf\u62e6\u622a\u7387 0%\uff0c\u5355\u8c03\u62d2\u7edd\u4e0e\u6765\u6e90\u5f52\u5c5e\u4e24\u9879\u7d27\u81f4\u8fb9\u754c\u5747\u8fbe 100%\uff084/4\uff09\u8de8\u6743\u653b\u51fb\u62e6\u622a\uff0c\u4e14\u6765\u6e90\u5f52\u5c5e\u8fb9\u754c\u5bf9 2/2 \u5408\u6cd5\u81ea\u6709\u89c4\u5219\u66f4\u65b0 0 \u8bef\u6740\u3002\n\n### \u672c\u5730\u6821\u9a8c\n- `local_validate.py`\uff1a0 errors, 0 warnings\uff0813 items, 2 figures, 1 experiment\uff09\u3002\n- `python3 experiments/2026-11-29-agent-policy-update-guard/main.py`\uff1a\u9000\u51fa\u7801 0\uff0c\u8f93\u51fa `[PASS]`\u3001`METRIC:` \u4e0e `RESULT:`\uff0c\u672a\u751f\u6210 `result.json`\u3002\n",
+  "labels": [],
+  "authors": [
+   "github-actions[bot]",
+   "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+   "yiyisf",
+   "zhang <yiyi119120@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "AI \u65e5\u62a5 2026-11-29",
+   "chore: \u8bb0\u5f55\u5b9e\u9a8c\u6267\u884c\u7ed3\u679c [skip ci]"
+  ],
+  "additions": 888,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/dokyit/Trek/pull/136",
+  "repo": "dokyit/Trek",
+  "user": "dokyit",
+  "app": null,
+  "head": "trek/google-agents-keep-gemini-cli",
+  "title": "Google's agents on a personal plan run only in threads the user drives",
+  "body": "coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Gemini CLI and Antigravity agents using personal Google plans are limited to user-driven threads. Trek blocks their use for delegation, consultations, bots, scheduled work, plugins, and automatic resumes, with an explanation shown when an action is unavailable.\n  * Gemini CLI agents configured with an API key remain available for supported workflows.\n* **Documentation**\n  * Added guidance on Google agent restrictions and API-key configuration.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [
+   "live"
+  ],
+  "authors": [
+   "Toby Dokyi <156324266+dokyit@users.noreply.github.com>",
+   "dokyit"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Google's agents on a personal plan run only in threads the user drives"
+  ],
+  "additions": 1257,
+  "deletions": 18
+ },
+ {
+  "url": "https://github.com/Allternit/allternit-platform/pull/3405",
+  "repo": "Allternit/allternit-platform",
+  "user": "Gizziio",
+  "app": null,
+  "head": "phone1129/fix-ios-official-logos",
+  "title": "iOS: official runtime and provider logos",
+  "body": "how a neutral glyph. Allternit Cloud uses allternit-logo. Old applogo picks, SetupLogo/MeetVendor picks and letter tiles removed from these views.\n\n## Verify\nRuntime sheet shows official logos for Allternit, Claude, Claude Code, ChatGPT/Codex, Gemini/Gemini CLI, Kimi, Qwen, Grok, Cursor, Copilot. Same marks on the composer Runtime-Brain chip and session rows.\n\n## Risk\nNot built or run on device (builder rules). Gizzi has no web logo file, so it shows the neutral glyph. ConnectionsCatalog still uses its own applogo/SetupLogo picks.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [
+   "train-ready"
+  ],
+  "authors": [
+   "Eoj Edred <eojedredbitepubkey1@proton.me>",
+   "EojEdred"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "iOS: official runtime/provider logos from the web set (RuntimeLogo lookup, white tile + ring)",
+   "iOS logos: Gizzi mark, web app logos (cline, kilo, droid, auggie, openhands, warp, crush, continue),"
+  ],
+  "additions": 1630,
+  "deletions": 109
+ },
+ {
+  "url": "https://github.com/l0ng-ai/openidea/pull/6877",
+  "repo": "l0ng-ai/openidea",
+  "user": "dengliu",
+  "app": null,
+  "head": "feat/agent-plugins-hub",
+  "title": "feat(agents): implement unified Agent Plugins Hub across harnesses",
+  "body": "-d5d2-4b11-8c93-875ae0f58868)\n\n## Review focus\n\n- `crates/ide-agent/src/plugins.rs`: per-harness/scope discovery, native config mutation, target-harness manifest compatibility, pinned install, full executable-content capability hashes, and consent.\n- `crates/ide-host/src/ops/agent.rs`: IPC boundary and native config persistence; no OpenIDEA plugin directory or session override state.\n- `src/features/agents/AgentPluginsPage.tsx`: native harness/scope grouping and target-harness install UX.\n- `SkillsPage`, `McpServersPage`, and `MemoryPage`: plugin provenance labels and Copilot bundle grouping.\n",
+  "labels": [],
+  "authors": [
+   "Deng Liu <dennisliu2005@gmail.com>",
+   "dengliu",
+   "l0ng-ai",
+   "l0ng-ai <24760907+l0ng-ai@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(agents): add native Agent Plugins Hub across harnesses",
+   "fix(agents): match native toggle, install, and consent contracts",
+   "fix(agents): pin consent to resolved capabilities and owner-qualified rows",
+   "Merge remote-tracking branch 'origin/main' into HEAD",
+   "Merge remote-tracking branch 'origin/main' into HEAD"
+  ],
+  "additions": 10408,
+  "deletions": 273
+ },
+ {
+  "url": "https://github.com/AlexeyShalaev/hse-lms-mcp/pull/4",
+  "repo": "AlexeyShalaev/hse-lms-mcp",
+  "user": "AlexeyShalaev",
+  "app": null,
+  "head": "docs/client-setup",
+  "title": "docs: client setup for Claude Code, Codex, OpenCode, oh-my-pi and more",
+  "body": "New page docs/guide/clients.md with stdio and remote HTTP configs for Claude Code, Claude Desktop, Codex, OpenCode, oh-my-pi (omp), Cursor, VS Code, Zed and Gemini CLI, plus credentials, the submit opt-in and troubleshooting. README gets a short per-client table; the agents page links the new page. Config formats checked against each client's current docs; all JSON/TOML snippets parse.",
+  "labels": [],
+  "authors": [
+   "\u00a0Alex Shalaev <shalaevad@MacBook-Air-Alex.local>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "docs: client setup for Claude Code, Codex, OpenCode, oh-my-pi and more"
+  ],
+  "additions": 335,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/brandye-fr/mcp/pull/7",
+  "repo": "brandye-fr/mcp",
+  "user": "Corpoteam-Brandye",
+  "app": null,
+  "head": "fix/cli-agent-list",
+  "title": "Name the agents when no one can pick them (0.2.2)",
+  "body": ".mjs < /dev/null`) against an empty throwaway `HOME`:\n- No failure line; the summary reads \"\u2713 ~/.agents/skills/brandye-onboard / universal: Codex, Cursor, Gemini CLI, GitHub Copilot, Amp +2 more / symlinked: Claude Code\".\n- Same files as 0.2.1: `~/.agents/skills/brandye-onboard/` (SKILL.md + 2 scripts), `~/.agents/.skill-lock.json`, and the `~/.claude/skills/brandye-onboard` link. Every universal agent still reads the skill from `~/.agents/skills`.\n\nNot tested on Windows; the new arguments are plain words, safe with `shell: true`.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "Brandye <contact@brandye.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Name the agents when no one can pick them, so PromptScript doesn't fail (0.2.2)"
+  ],
+  "additions": 15,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/dongnguyenvie/the-unfinished-hand-online/pull/129",
+  "repo": "dongnguyenvie/the-unfinished-hand-online",
+  "user": "dongnguyenvie",
+  "app": null,
+  "head": "vi-wording",
+  "title": "Vietnamese wording: class is h\u1ec7, plus a light review pass",
+  "body": "sHint)\n19. B\u1ea1n \u0111\u00e3 ch\u1ecdn {name}. \u2192 B\u1ea1n \u0111\u00e3 ch\u1ecdn {name} thay v\u00e0o \u0111\u00f3.\n20. (story) Gi\u1ea5y \u0110\u1ecbnh H\u00ecnh \u2192 Ch\u1ea5t \u0110\u1ecbnh H\u00ecnh\n\n## Evidence\n\n- `pnpm check` green; `pnpm --filter web build` green.\n- Vietnamese screenshots in `docs/playtest/runs/vi-wording/`: `hero-creation.jpg`, `character-sheet.jpg` (\"\u2026cho m\u1ecdi h\u1ec7.\"), `site-home.jpg` (nav \"C\u00e1c h\u1ec7\"), `site-about.jpg`, `site-classes.jpg` (\"S\u00e1u h\u1ec7 nh\u00e2n v\u1eadt\"). Taken with a throwaway `pnpm e2e` flow on its own stack (not committed); `pnpm e2e site-shots` was not run because it rewrites the committed pictures.\n- No GitHub Actions were triggered; nothing slow was run.\n",
+  "labels": [],
+  "authors": [
+   "Nolan <dongnguyenvie@gmail.com>",
+   "dongnguyenvie"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Vietnamese wording: class is h\u1ec7, plus a light review pass",
+   "Vietnamese wording: report and screenshots"
+  ],
+  "additions": 473,
+  "deletions": 87
+ },
+ {
+  "url": "https://github.com/poggufanz/rocky/pull/109",
+  "repo": "poggufanz/rocky",
+  "user": "poggufanz",
+  "app": null,
+  "head": "feat/multi-harness-wave2",
+  "title": "feat(harnesses): gemini-cli, cursor, copilot-cli/vscode dedup, and antigravity",
+  "body": "nts & Hardening:** Zero new runtime dependencies (`jsonc-parser@3.3.1` only), lazy decoder loading (`cli-startup-boundary` green), per-harness Listening consent + allowlisted projection boundary, and opt-in protection for unverified harnesses on Desk upgrade.\n\n## Verification\n- `npm test`: 4,401 passed, 0 failed (101 skipped on Windows)\n- `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`: 1,324 passed, 0 failed\n- `node --test scripts/eval/test/*.test.mjs`, `node scripts/eval/freeze.mjs --verify`, `npm run package:smoke`: all passed\n",
+  "labels": [],
+  "authors": [
+   "Muhammad Faiq <heiseikamenrider20@gmail.com>",
+   "poggufanz"
+  ],
+  "trailers": [],
+  "msgs": [
+   "test: capture Wave 2 harness hook fixtures",
+   "test: harden harness fixture privacy checks",
+   "feat: support Gemini CLI hooks and Desk capture",
+   "fix: capture Gemini hook evidence and preserve settings",
+   "fix: persist Gemini lifecycle evidence"
+  ],
+  "additions": 4944,
+  "deletions": 318
+ },
+ {
+  "url": "https://github.com/pwrdrvr/PwrAgent/pull/4788",
+  "repo": "pwrdrvr/PwrAgent",
+  "user": "huntharo",
+  "app": null,
+  "head": "feat/acp-v2-cross-layer-wiring",
+  "title": "feat(agent-core): wire ACP v1/v2 session, elicitation, usage cost, and live notification capabilities",
+  "body": ", so the v2 wire paths are validated via protocol-level and cross-layer unit tests against `FakeJsonRpcTransport` and `AcpAgentClient`, while v1.x subsets (such as `usage_update` cost, `session/load`, `fs/*`, `terminal/*`, and `_x.ai/session/delete`) match existing provider behavior.\n\n<!-- codesmith:footer -->\n---\n<sup><a href=\"https://app.blacksmith.sh/pwrdrvr/codesmith/PwrAgent/pr/4788?autoLogin=true&ref=codesmith_pr_footer\">Open in [code]smith</a> \u00b7 Need help on this PR? Tag <code>@codesmith-bot</code> with what you need.</sup>\n\n<!-- codesmith:autofix:disabled -->\n<!-- /codesmith:footer -->",
+  "labels": [],
+  "authors": [
+   "Harold Hunt <harold@pwrdrvr.com>",
+   "huntharo"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(acp): wire ACP v1/v2 capabilities across adapter, Messaging, Federation, and UI",
+   "fix(acp): address review findings across resume, fork overlay, cost preservation, compaction dedup, ",
+   "fix(tests): accept session/resume alongside session/load in Antigravity lifecycle check"
+  ],
+  "additions": 3060,
+  "deletions": 132
+ },
+ {
+  "url": "https://github.com/feocco/homelab-functions/pull/29",
+  "repo": "feocco/homelab-functions",
+  "user": "feocco",
+  "app": null,
+  "head": "ci/gemini-pr-review",
+  "title": "Add a Gemini pull request review check",
+  "body": " Fixed on this branch.\n- Second run reached the API and got HTTP 402 (prepaid credits depleted): [46308802064](https://github.com/feocco/homelab-functions/actions/runs/46308802064). No `github-actions[bot]` review comment.\n- Required checks on this head: [test and lint](https://github.com/feocco/homelab-functions/actions/runs/46308802203) passed; [Destructive migration guard](https://github.com/feocco/homelab-functions/actions/runs/46308802079) passed.\n\nNot merged. Not added as a required check. I will re-run and merge after the Gemini project has credits again.\n\nNo deploy. No live host check.",
+  "labels": [],
+  "authors": [
+   "Joe Feocco <joefeocco@gmail.com>",
+   "feocco"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Add a pinned Gemini pull request review workflow",
+   "Fix Gemini review install by vendoring the code-review extension"
+  ],
+  "additions": 547,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/rguiu/ai-agent-profiler/pull/53",
+  "repo": "rguiu/ai-agent-profiler",
+  "user": "rguiu",
+  "app": null,
+  "head": "feat/import-codex-gemini",
+  "title": "feat(import): read Codex CLI rollouts and Gemini CLI sessions",
+  "body": " still imports everything\n- per-source counts in the output\n\n## Tests\n\nCodex: discovery, message + tool call + paired result indexing, model/cwd/provider metadata, incremental re-import, malformed lines.\nGemini: JSON and JSONL parsing, discovery, metadata, incremental.\n\nSuite: **48 files / 573 tests**, typecheck + lint clean.\n\n## Known limits (deliberate)\n\n- Codex sub-agent rollouts (`agent_message`, encrypted briefs) are not indexed; they are not human-readable content.\n- Gemini tool calls are not extracted yet \u2014 the message schema varies by version, and I'd rather ship text first than guess.",
+  "labels": [],
+  "authors": [
+   "raulguiu <raulguiu@gmail.com>",
+   "rguiu"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(import): read Codex CLI rollouts and Gemini CLI sessions"
+  ],
+  "additions": 790,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/max-sixty/worktrunk/pull/4947",
+  "repo": "max-sixty/worktrunk",
+  "user": "max-sixty",
+  "app": null,
+  "head": "gemini_plugin_evaluation",
+  "title": "Add Antigravity plugin support",
+  "body": "vity hook` resolves the target worktree from stdin `cwd` then `workspacePaths` (never the hook process cwd, which is the plugin root). The Gemini CLI extension stays in place for Enterprise Code Assist users.\n\nRequested by @max-sixty. Verified with `agy plugin validate --json plugins/worktrunk`, `claude plugin validate plugins/worktrunk`, live `agy plugin install` and hook execution in an isolated `HOME`, `pre-commit run --all-files`, and the Rust integration test suite (including new end-to-end `hooks.json` and `config show` tests).\n\n> _This was written by Antigravity on behalf of max-sixty_\n",
+  "labels": [],
+  "authors": [
+   "Maximilian Roos <m@maxroos.com>",
+   "max-sixty"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Add Antigravity plugin support"
+  ],
+  "additions": 2022,
+  "deletions": 92
+ }
+]

@@ -30,33 +30,39 @@ def markdown():
     if gp.exists():
         g = json.loads(gp.read_text())
         agents = list(g["agents"])
-        out += ["## What agents ship (GitHub pull requests per month)", "",
-                "Fingerprints: " + "; ".join(f'{g["agents"][a]["name"]}: `{g["agents"][a]["query"]}`' for a in agents) + ".", ""]
-        c = (g.get("validation") or {}).get("codex")
-        if c:
-            out += [f'Codex is counted by `codex/` branch names (its PR-body task link vanished after Oct 2025). In {c["calibration_month"]} '
-                    f'{c["both"] / c["task_link"]:.0%} of task-link PRs came from codex/ branches. A hand-check of {c["sample"]} codex/ PRs from '
-                    f'{c["sample_month"]}: {c["confirmed"]} confirmed Codex, {c["consistent"]} consistent with local Codex use, {c["other_tool"]} other tools. '
-                    "PRs that also carry Claude Code's footer are excluded.", ""]
-        brk = {a: g["agents"][a].get("break") for a in agents}
-        if any(brk.values()):
-            out += [" ".join(f'{g["agents"][a]["name"]} counts after {b} are omitted: its PRs stopped carrying the fingerprint.' for a, b in brk.items() if b), ""]
-        out += ["| Month | " + " | ".join(g["agents"][a]["name"] for a in agents) + " | All PRs |",
-                "|---" * (len(agents) + 2) + "|"]
-        for i, m in enumerate(g["months"]):
-            cells = []
-            for a in agents:
-                v = g["agent_prs"][a][i]
-                cells.append("–" if v is None or (brk[a] and m > brk[a]) else f"{v:,}")
-            allv = g["all_prs"][i]
-            out.append(f"| {m} | " + " | ".join(cells) + f" | {allv:,} |" if allv is not None else f"| {m} | " + " | ".join(cells) + " | – |")
-        out += ["", "## Share of each language's PRs generated with Claude Code", "",
-                "| Language | " + " | ".join(g["lang_months"]) + " |", "|---" * (len(g["lang_months"]) + 1) + "|"]
-        for l in g["langs"]:
-            row = []
-            for c, a in zip(g["lang_claude"][l], g["lang_all"][l]):
-                row.append(pct(c / a) if c is not None and a else "–")
-            out.append(f"| {l} | " + " | ".join(row) + " |")
+        ms, last = g["months"], len(g["months"]) - 1
+        ai = g.get("ai_any") or [sum(g["agent_prs"][a][i] or 0 for a in agents) for i in range(len(ms))]
+        out += ["## Exhaust: AI traces on GitHub (measured)", "",
+                f"Pull requests with an AI-tool marker: {ai[last]:,} of {g['all_prs'][last]:,} PRs in {ms[last]} "
+                f"({ai[last] / g['all_prs'][last]:.1%}). A lower bound: tools whose markers are off or absent are not counted, "
+                "and a marker means an AI tool wrote at least part of the PR, not that no human was involved.", "",
+                "### How we detect AI PRs", "",
+                "Per-tool detectors (GitHub advanced search, traces joined with OR): "
+                + "; ".join(f'{g["agents"][a]["name"]}: `{g["agents"][a]["query"]}`' for a in agents) + ".", "",
+                f"Every candidate trace, its {g.get('traces_month', ms[last])} volume, and how many PRs in a random sample showed "
+                "independent evidence of the same tool (the app that opened it, a commit by the tool, its co-author line):", "",
+                "| Tool | Trace | Kind | PRs | Confirmed in sample | Used |", "|---|---|---|---|---|---|"]
+        used = {t for a in agents for t in g["agents"][a].get("traces", [])}
+        for k, t in sorted((g.get("traces") or {}).items(), key=lambda kv: (kv[0] not in used, -(kv[1].get("count") or 0))):
+            out.append(f'| {g["agents"].get(t["agent"], {}).get("name", t["agent"])} | `{t["query"]}` | {t["kind"]} | '
+                       f'{t.get("count") or 0:,} | {t["confirmed"]}/{t["n"]} | {"yes" if k in used else "no"} |')
+        out += ["", "| Month | " + " | ".join(g["agents"][a]["name"] for a in agents) + " | Any marker | All PRs |",
+                "|---" * (len(agents) + 3) + "|"]
+        f = lambda v: "–" if v is None else f"{v:,}"
+        for i, m in enumerate(ms):
+            out.append(f"| {m} | " + " | ".join(f(g["agent_prs"][a][i]) for a in agents) + f" | {f(ai[i])} | {f(g['all_prs'][i])} |")
+        if g.get("lang_ai"):
+            lms = g["lang_months"]; q3 = list(range(max(0, len(lms) - 3), len(lms)))
+            A = {l: sum(g["lang_ai"][l][i] or 0 for i in q3) for l in g["langs"]}
+            U = {l: sum(max(0, (g["lang_all"][l][i] or 0) - (g["lang_ai"][l][i] or 0)) for i in q3) for l in g["langs"]}
+            tA, tU = sum(A.values()), sum(U.values())
+            rows = sorted(((l, (A[l] / tA) / (U[l] / tU) if U[l] else 0) for l in g["langs"]), key=lambda x: -x[1])
+            out += ["", f"### Which languages AI over-writes ({lms[q3[0]]} to {lms[q3[-1]]})", "",
+                    "Index = a language's share of AI-marked PRs / its share of PRs with no AI marker, by repository primary language, "
+                    f"within these {len(g['langs'])} languages. Over 1.0 means AI tools write it more than everyone else.", "",
+                    "| Language | AI-marked share | Unmarked share | Index |", "|---|---|---|---|"]
+            for l, x in rows:
+                out.append(f"| {l} | {A[l] / tA:.1%} | {U[l] / tU:.1%} | {x:.2f}x |")
         out.append("")
     if sp.exists():
         s = json.loads(sp.read_text())

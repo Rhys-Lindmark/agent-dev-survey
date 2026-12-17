@@ -1,0 +1,584 @@
+[
+ {
+  "url": "https://github.com/computesdk/computesdk/pull/1262",
+  "repo": "computesdk/computesdk",
+  "user": "dtice25",
+  "app": "devin-ai-integration",
+  "head": "devin/1796068339-cli-provider-region",
+  "title": "feat(cli): --region takes standard areas, or a provider's own id with one --provider",
+  "body": ": @dtice25\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/computesdk/computesdk/pull/1262) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/0bc7f14d128641308f484a44f89b55d1)\n\n<a href=\"https://app.devin.ai/review/computesdk/computesdk/pull/1262\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "david <dtice25@gmail.com>",
+   "dtice25"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(cli): --region takes standard areas, or a provider's own id with one --provider",
+   "feat(cli): --region areas are strict by default; --region-prefer falls back to any region",
+   "fix(cli): --region areas match in any case; compute-cli skill shows --region-prefer"
+  ],
+  "additions": 107,
+  "deletions": 49
+ },
+ {
+  "url": "https://github.com/dengyie/one-video/pull/62",
+  "repo": "dengyie/one-video",
+  "user": "dengyie",
+  "app": "devin-ai-integration",
+  "head": "devin/1796068639-video-quality-round58",
+  "title": "Finished-video quality round 58: Keeper stands on the lighthouse gallery",
+  "body": "t=\"63\" alt=\"\" align=\"left\"></picture><strong><a href=\"https://app.devin.ai/bots/c60629f8fd0041edb4a41a846a022ac5\">\u89c6\u9891</a> opened this PR for Mango</strong><br>\nImplemented in session <a href=\"https://app.devin.ai/sessions/07c0ec7784bb40d391c9481cfb083975\">Iterate one-video finished-video quality on new main</a><br>\n<a href=\"https://app.devin.ai/review/dengyie/one-video/pull/62\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://app.devin.ai/desktop/session/07c0ec7784bb40d391c9481cfb083975?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->",
+  "labels": [],
+  "authors": [
+   "dengyie",
+   "mango <601560588@qq.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Keep the Keeper standing on the lighthouse gallery",
+   "Check the authored Keeper offset in the CLI integration test",
+   "Keep the gallery action visible in front of the lighthouse"
+  ],
+  "additions": 46,
+  "deletions": 19
+ },
+ {
+  "url": "https://github.com/naz3eh/travel-memories/pull/16",
+  "repo": "naz3eh/travel-memories",
+  "user": "naz3eh",
+  "app": "devin-ai-integration",
+  "head": "devin/1796068080-stamp-mrz-detect",
+  "title": "Suggest MRZ bands across the full stamp photo",
+  "body": "=\"\" align=\"left\"></picture><strong><a href=\"https://app.devin.ai/bots/e58fa168e41542a2a9968e6fe89bfdef\">Product Engineer</a> opened this PR for Nazeeh</strong><br>\nImplemented in session <a href=\"https://app.devin.ai/sessions/9e55961936824cfcafe20a4d136a3f0c\">Test stamp uploads as a passport collector</a><br>\n<a href=\"https://app.devin.ai/review/naz3eh/travel-memories/pull/16\">Review&nbsp;with&nbsp;Devin</a> \u00b7 <a href=\"https://app.devin.ai/desktop/session/9e55961936824cfcafe20a4d136a3f0c?variant=devin\">Open&nbsp;in&nbsp;Devin&nbsp;Desktop</a></p>\n<br clear=\"left\">\n<!-- devin-bot-banner-end -->",
+  "labels": [],
+  "authors": [
+   "Nazeeh Vahora <nazeeh.xyz@gmail.com>",
+   "naz3eh"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Suggest MRZ bands across the full stamp photo",
+   "Find MRZ sub-bands next to wide printed text",
+   "Recognize narrow MRZ text bands",
+   "Allow compact MRZ lines at the working width",
+   "Protect all MRZ lines when candidate bands overlap"
+  ],
+  "additions": 271,
+  "deletions": 63
+ },
+ {
+  "url": "https://github.com/grendalaget/varde/pull/149",
+  "repo": "grendalaget/varde",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069444-cp-plugin-data-dir",
+  "title": "cp: keep plugin data off the LiteFS mount and log 500 causes",
+  "body": "ted by: @arnemolland\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/grendalaget/varde/pull/149) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/be6317d3e38c43fd8e4c7a1ea9251fba)\n\n<a href=\"https://app.devin.ai/review/grendalaget/varde/pull/149\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Arne Molland <arneolaim@gmail.com>",
+   "arnemolland"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix hosted control-plane plugin data path"
+  ],
+  "additions": 53,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55267",
+  "repo": "BerriAI/litellm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "litellm-providers/price-sync-baseten",
+  "title": "fix(cost-map): raise Baseten bison decision model input limit to 135168",
+  "body": "alue is applied in **`model_prices_and_context_window.json`** and **`litellm/model_prices_and_context_window_backup.json`**.\n> \n> No pricing, mode, or capability fields change\u2014only the documented input context limit, so **`/model/info`**, pre-call context checks, and the model hub stop rejecting prompts that Baseten already accepts.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 0e4f62653db0e77daca13ca0c5bf497480b72570. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "devin-ai-integration[bot]",
+   "devin-ai-integration[bot] <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(cost-map): raise Baseten bison decision model input limit to 135168"
+  ],
+  "additions": 2,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55266",
+  "repo": "BerriAI/litellm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "litellm-providers/price-sync-fal-ai",
+  "title": "feat(cost-map): add Fal Bria Upscale Exact image row",
+  "body": "_per_image`** both set to **$0.08**, matching Fal\u2019s tiered per-request billing via the `x-fal-billable-units` header (with per-image fallback when the header is missing). It advertises support for **`/v1/images/edits`** and **`/v1/images/generations`** and **`supports_vision`**, with metadata documenting the 24/48/72 MP price steps.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 45bd6ea6248a12c6fbcbc6f19a327aa9f3d736b5. Bugbot is set up for automated code reviews on this repo. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "devin-ai-integration[bot]",
+   "devin-ai-integration[bot] <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(cost-map): add Fal Bria Upscale Exact image row",
+   "feat(cost-map): price Fal Bria Upscale Exact per billable unit",
+   "Merge remote-tracking branch 'origin/main' into litellm-providers/price-sync-fal-ai"
+  ],
+  "additions": 26,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/CoininDev/aquatunnel-godot/pull/2",
+  "repo": "CoininDev/aquatunnel-godot",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069511-remove-component-framework",
+  "title": "refactor: replace Component/ComponentManager framework with plain child Nodes",
+  "body": "vin.ai/desktop/session/100cc1cfcd7345ccbf2c499d1001a40a?variant=devin\nRequested by: @CoininDev\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/coinindev/aquatunnel-godot/pull/2)\n\n<a href=\"https://app.devin.ai/review/coinindev/aquatunnel-godot/pull/2\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "CoininDev",
+   "Gabriel DB <gabr.batz@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "refactor: replace Component/ComponentManager framework with plain child Nodes"
+  ],
+  "additions": 74,
+  "deletions": 60
+ },
+ {
+  "url": "https://github.com/MrMineev/erdos725/pull/21",
+  "repo": "MrMineev/erdos725",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069514-section9",
+  "title": "Lean: Section 9 (Theorem C from the Section 8 statements); target reduced to three open inputs",
+  "body": "p: https://app.devin.ai/desktop/session/586df462c0e94b11b9fcedcb2771370a?variant=devin\nRequested by: @MrMineev\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/mrmineev/erdos725/pull/21)\n\n<a href=\"https://app.devin.ai/review/mrmineev/erdos725/pull/21\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Daniel Mineev <danielmineev2009@gmail.com>",
+   "MrMineev"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Formalise Section 9: Theorem C from the two Section 8 statements; reduce the target to RegCountDense"
+  ],
+  "additions": 1868,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55264",
+  "repo": "BerriAI/litellm",
+  "user": "moe-berri",
+  "app": "devin-ai-integration",
+  "head": "litellm_backport_51457_lts_1_108_x",
+  "title": "fix(decisions): forward OpenAI prompt cache fields (backport #51457 to lts/1.108.x)",
+  "body": "y and options | 200, neither sent | 200, neither sent |\n| Gemini, key and options, `drop_params` deployment | 200 | 200 |\n| Gemini, user part with breakpoint | 400 input validation | 200, breakpoint dropped |\n| Fallback OpenAI to Gemini, no cache fields | 200 via fallback | 200 via fallback |\n| Fallback with key and options, no `drop_params` | 200 via fallback | 200 via fallback |\n| Fallback with key and options, request `drop_params: true` | 200 via fallback | 200 via fallback |\n| Fallback with key and options to the `drop_params` deployment | 200 via fallback | 200 via fallback |\n\n</details>",
+  "labels": [],
+  "authors": [
+   "Moe Khalil <moe@berri.ai>",
+   "Nicolas Mota <nicolas_mota@me.com>",
+   "moe-berri",
+   "nicolasmota"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "Co-authored-by: mateo-berri <277851410+mateo-berri@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(decisions): add the prompt cache breakpoint wire helper #51457 needs",
+   "fix(decisions): forward OpenAI prompt cache fields (#51457)",
+   "fix(decisions): drop prompt cache fields instead of refusing them on lts/1.108.x",
+   "fix(decisions): keep prompt cache key and options off the litellm_proxy hop"
+  ],
+  "additions": 1699,
+  "deletions": 34
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55263",
+  "repo": "BerriAI/litellm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "litellm_flakeheal_20261130_test_session_and_termination_share_one_cl",
+  "title": "test(mcp): run the shared cleanup deadline test on a controlled clock",
+  "body": "uire_proxy_dependencies`, which fails the same way without this change in the git worktree used here, because its child process imports litellm from the main checkout's editable install\n3. Mutation: with `min()` dropped from the cleanup deadline in `litellm/mcp_client/client.py` the test fails with `assert 6.0 == 5 \u00b1 5.0e-06`, reverted\n4. The CI failure is the forced red: the same assertion measured 6.13 real seconds on main\n5. `make lint`: exit 0\n\n## Type\n\n\u2705 Test\n\n</details>\n\n<!-- flakeheal: tests/unit/mcp_client/test_mcp_client.py::test_session_and_termination_share_one_cleanup_deadline -->\n",
+  "labels": [],
+  "authors": [
+   "mateo <277851410+mateo-berri@users.noreply.github.com>",
+   "mateo-berri"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "test(mcp): run the shared cleanup deadline test on a controlled clock"
+  ],
+  "additions": 31,
+  "deletions": 22
+ },
+ {
+  "url": "https://github.com/BerriAI/litellm/pull/55262",
+  "repo": "BerriAI/litellm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "litellm_flakeheal_20261130_test_responses_report_each_app_customer_bu",
+  "title": "test(budgets): assert the exact app customer budget reset boundaries",
+  "body": " 8d676de2295e66514eef42d758790585cefb38c6: test-only change, proven by focused checks\n\n1. Red on unchanged main (7adc343d6d4) on 2026-11-30 UTC with `INTEGRATION_WORKERS=2 python tests/integration/run.py accounting <test>`: 3 failed with the CI assertion\n2. Same command on this branch, 5 runs in a row: 3 passed each\n3. The whole `tests/integration/spend/test_app_customer_budgets.py`: 25 passed\n4. `make lint`: exit 0\n\n## Type\n\n\u2705 Test\n\n</details>\n\n<!-- flakeheal: tests/integration/spend/test_app_customer_budgets.py::test_responses_report_each_app_customer_budget_window_before_and_at_the_cap -->\n",
+  "labels": [],
+  "authors": [
+   "mateo <277851410+mateo-berri@users.noreply.github.com>",
+   "mateo-berri"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "test(budgets): assert the exact app customer budget reset boundaries"
+  ],
+  "additions": 17,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/logseq/logseq/pull/14286",
+  "repo": "logseq/logseq",
+  "user": "tiensonqin",
+  "app": "devin-ai-integration",
+  "head": "fix/native-page-reference-enter",
+  "title": "fix(native): open focused page references with Enter",
+  "body": "dd40325538?variant=devin\nRequested by: @tiensonqin\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin fixed the [finding](https://app.devin.ai/review/logseq/logseq/pull/14286) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/e57c2de462b54cce9819d0dd40325538)\n\n<a href=\"https://app.devin.ai/review/logseq/logseq/pull/14286\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [
+   ":type/bug-fix"
+  ],
+  "authors": [
+   "Tienson Qin <tiensonqin@gmail.com>",
+   "tiensonqin"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(native): open focused page references with Enter",
+   "fix(native): leave unresolved reference Enter events alone"
+  ],
+  "additions": 31,
+  "deletions": 22
+ },
+ {
+  "url": "https://github.com/kelihi/eulard/pull/57",
+  "repo": "kelihi/eulard",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069058-stdio-mcp-revisions",
+  "title": "Add a stdio MCP and prevent stale diagram saves",
+  "body": "8b365d15fafb7194?variant=devin\nRequested by: @amsuch\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udc40 1 [finding](https://app.devin.ai/review/kelihi/eulard/pull/57) for you to triage \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/f86307dc064e42e48b365d15fafb7194)\n\n<a href=\"https://app.devin.ai/review/kelihi/eulard/pull/57\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: S <sma.chu723@gmail.com>"
+  ],
+  "msgs": [
+   "Separate share invitations from credentials and enforce folder ownership",
+   "Add stdio MCP tools and revision-checked diagram saves",
+   "Provide targeted recovery for legacy Google-only accounts",
+   "Initialize recovery atomically on existing deployments",
+   "Keep the current editor when a folder rejects creation"
+  ],
+  "additions": 1405,
+  "deletions": 366
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1339",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/stints-poss-span-gate",
+  "title": "invariants: season-floor the NULL-possession stints gate at the 2022-23 upstream coverage boundary",
+  "body": "QUIRED_COLUMNS_SEASON_FLOOR` scopes the null check per-table: silver_stints possession columns only count NULLs in seasons >= 2022-23. Within-coverage NULLs (real seeding failures) still fire \u2014 verified zero within-span NULLs on canonical today, so the gate loses nothing.\n\nProperty test pins both directions: pre-floor NULLs tolerated, in-span NULLs flagged with the scope note.\n\nLink to Devin session: https://app.devin.ai/sessions/35cba87a312b42e082a1b3cae2eccd37\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/35cba87a312b42e082a1b3cae2eccd37?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "invariants: season-floor the NULL-possession stints gate \u2014 upstream coverage starts 2022-23, pre-spa"
+  ],
+  "additions": 34,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/kelihi/eulard/pull/56",
+  "repo": "kelihi/eulard",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796068934-recipient-verified-sharing",
+  "title": "Remove guest passwords from sharing and enforce folder ownership on moves",
+  "body": "nt=devin\nRequested by: @amsuch\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/kelihi/eulard/pull/56) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/97ce8e2600ea4e9a9d29516ed405ada3)\n\n<a href=\"https://app.devin.ai/review/kelihi/eulard/pull/56\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: S <sma.chu723@gmail.com>"
+  ],
+  "msgs": [
+   "Separate share invitations from credentials and enforce folder ownership",
+   "Provide targeted recovery for legacy Google-only accounts",
+   "Keep the current editor when a folder rejects creation",
+   "Exclude generated credentials, browser state and dumps from build contexts",
+   "Require a verified recovery administrator before retiring an admin login"
+  ],
+  "additions": 368,
+  "deletions": 265
+ },
+ {
+  "url": "https://github.com/himanshu748/memory-pr/pull/120",
+  "repo": "himanshu748/memory-pr",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069275-repro-and-judge-path",
+  "title": "Fix Relate query worker startup on multi-CPU Linux; lead judges with the one-edge control",
+  "body": "p.devin.ai/desktop/session/b72081d43fec49f99cbe32f7352ce4da?variant=devin\nRequested by: @himanshu748\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/himanshu748/memory-pr/pull/120)\n\n<a href=\"https://app.devin.ai/review/himanshu748/memory-pr/pull/120\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Himanshu Kumar <jhahimanshu653@gmail.com>"
+  ],
+  "msgs": [
+   "Fix capped Relate query startup and lead with graph proof"
+  ],
+  "additions": 36,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/DR-lin-eng/sub2api-no2api/pull/244",
+  "repo": "DR-lin-eng/sub2api-no2api",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796067867-upstream-deferred-batch-b3",
+  "title": "fix(upstream): sync deferred batch B3 (#7615 WS context-window boundary, #7643 Antigravity pre-content keepalive)",
+  "body": "-eng\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/dr-lin-eng/sub2api-no2api/pull/244) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/94e48301ef6a40ecb6c414748f65d293)\n\n<a href=\"https://app.devin.ai/review/dr-lin-eng/sub2api-no2api/pull/244\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "zefeng lin <drlinzefeng@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(upstream): sync deferred batch B3 (#7615 WS context-window boundary, #7643 Antigravity pre-conte",
+   "fix(antigravity): start pre-content window at body streaming"
+  ],
+  "additions": 465,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/monica1602/Solucoes-Lunares/pull/2",
+  "repo": "monica1602/Solucoes-Lunares",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069345-readme-detalhado",
+  "title": "README detalhado do LunarSite Explorer",
+  "body": ".ai/desktop/session/4080b55962844cf687536abed5aa0d8e?variant=devin\nRequested by: @monica1602\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/monica1602/solucoes-lunares/pull/2)\n\n<a href=\"https://app.devin.ai/review/monica1602/solucoes-lunares/pull/2\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Monica prupst <monica.prupst@yahoo.com.br>",
+   "monica1602"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "README detalhado: uso, m\u00e9todo, candidatos, valida\u00e7\u00e3o, limita\u00e7\u00f5es e estrutura"
+  ],
+  "additions": 226,
+  "deletions": 24
+ },
+ {
+  "url": "https://github.com/yosefdav1303/vestra-pm/pull/15",
+  "repo": "yosefdav1303/vestra-pm",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069384-release-0-3-8",
+  "title": "Release v0.3.8",
+  "body": ".devin.ai/desktop/session/b259dce3aa594795b582b2d7f0690ebc?variant=devin\nRequested by: @yosefdav1303\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/yosefdav1303/vestra-pm/pull/15)\n\n<a href=\"https://app.devin.ai/review/yosefdav1303/vestra-pm/pull/15\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Yosef David Wibowo susilo <yosefdav1303@gmail.com>",
+   "yosefdav1303"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Release v0.3.8"
+  ],
+  "additions": 4,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/fabienli/DokuwikiAndroid/pull/142",
+  "repo": "fabienli/DokuwikiAndroid",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069268-nice-url-links",
+  "title": "Support nice URLs (userewrite / useslash) for page links",
+  "body": "vin\nRequested by: @fabienli\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udc40 2 [findings](https://app.devin.ai/review/fabienli/dokuwikiandroid/pull/142) for you to triage \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/b8275189642f4c7f96bd7bb006625778)\n\n<a href=\"https://app.devin.ai/review/fabienli/dokuwikiandroid/pull/142\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "fab <fab@lisiecki.fr>",
+   "fabienli"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix page links with nice URLs (userewrite/useslash) using the wiki's base path from the server url",
+   "Avoid a regex on link paths (CodeQL polynomial regex alert)"
+  ],
+  "additions": 169,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/A-vrice/azaraC/pull/74",
+  "repo": "A-vrice/azaraC",
+  "user": "A-vrice",
+  "app": "devin-ai-integration",
+  "head": "devin/1796069343-sourcery-config",
+  "title": "chore: Sourcery \u306e\u30ec\u30d3\u30e5\u30fc\u8a2d\u5b9a\u3092\u8ffd\u52a0",
+  "body": "gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->\n\n## Summary by Sourcery\n\nChores:\n- Add `SOURCERY.md` with project-specific review guidance, including embedded constraints, compatibility expectations, and generated-file review rules.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8**\n  * \u65e5\u672c\u8a9e\u3067\u306e\u30ec\u30d3\u30e5\u30fc\u65b9\u91dd\u3092\u8ffd\u52a0\u3057\u3001\u4e92\u63db\u6027\u3001\u30c6\u30b9\u30c8\u3001\u4ed5\u69d8\u5224\u65ad\u306a\u3069\u306e\u78ba\u8a8d\u4e8b\u9805\u3092\u660e\u8a18\u3057\u307e\u3057\u305f\u3002\n* **\u30e1\u30f3\u30c6\u30ca\u30f3\u30b9**\n  * \u81ea\u52d5\u30ec\u30d3\u30e5\u30fc\u306e\u5bfe\u8c61\u7bc4\u56f2\u3084\u30ec\u30d3\u30e5\u30fc\u4f9d\u983c\u306e\u8a2d\u5b9a\u3092\u8ffd\u52a0\u3057\u307e\u3057\u305f\u3002\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [
+   "documentation"
+  ],
+  "authors": [
+   "A-vrice",
+   "\u3042\u308b\u3075\u3041\u7c73 <206510188+A-vrice@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "chore: Sourcery \u306e\u30ec\u30d3\u30e5\u30fc\u8a2d\u5b9a\u3092\u8ffd\u52a0",
+   "docs: Sourcery \u8a2d\u5b9a\u3092\u4e00\u6587\u4e00\u884c\u306b\u4fee\u6b63",
+   "chore: \u672a\u5bfe\u5fdc\u306e Sourcery YAML \u8a2d\u5b9a\u3092\u524a\u9664"
+  ],
+  "additions": 38,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/dylancvdean/brazier/pull/73",
+  "repo": "dylancvdean/brazier",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796069073-licence-notices",
+  "title": "Ship third-party licence texts with desktop and mobile; show model licences on mobile before download",
+  "body": "d by: @dylancvdean\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/dylancvdean/brazier/pull/73) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/32a3543abc60423e8b0e0a3a1b71a951)\n\n<a href=\"https://app.devin.ai/review/dylancvdean/brazier/pull/73\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Dylan Dean <dylancvdean@gmail.com>"
+  ],
+  "msgs": [
+   "Ship third-party licence texts with desktop and mobile; show model licences on mobile before downloa",
+   "ci: run the licences script, not pnpm's built-in licenses command",
+   "Licence inventory: start pnpm through a shell on Windows; include the desktop's bundled devDependenc",
+   "Mobile notices: add Folly",
+   "Catalogue check: request the model card so licences are compared; mark the MLX Gemma 4 conversions"
+  ],
+  "additions": 3185,
+  "deletions": 46
+ },
+ {
+  "url": "https://github.com/nglmercer/ferrite-fw/pull/21",
+  "repo": "nglmercer/ferrite-fw",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796067600-package-map-cjs",
+  "title": "Support package map target query suffixes",
+  "body": "d by: @nglmercer\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/nglmercer/ferrite-fw/pull/21) \u00b7 [Follow Devin's work](https://app.devin.ai/sessions/d42991cd07e4495aaae72a0f4e665eab)\n\n<a href=\"https://app.devin.ai/review/nglmercer/ferrite-fw/pull/21\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "ngl mercer <nglmercer@gmail.com>",
+   "nglmercer"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Support package map target query suffixes",
+   "Preserve importer query precedence in mapped targets",
+   "Model module URL fragments separately",
+   "Preserve asset fragments through shim emission",
+   "Keep CJS factory queries before fragments"
+  ],
+  "additions": 555,
+  "deletions": 114
+ },
+ {
+  "url": "https://github.com/MrMineev/erdos725/pull/20",
+  "repo": "MrMineev/erdos725",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796067966-thm-c",
+  "title": "Section 9: Theorems thm:C / thm:Crow (TheoremC, TheoremCUniform) from Section 8 hypotheses",
+  "body": "p: https://app.devin.ai/desktop/session/889a1636d6a646c1a9cb3c3f3b8b6497?variant=devin\nRequested by: @MrMineev\n<!-- devin-review-badge-begin -->\n\n---\n\n\ud83d\udfe2 Devin Review found nothing to fix \u00b7 [View findings](https://app.devin.ai/review/mrmineev/erdos725/pull/20)\n\n<a href=\"https://app.devin.ai/review/mrmineev/erdos725/pull/20\" target=\"_blank\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://static.devin.ai/assets/gh-devin-review-dark.svg?v=4\"><img src=\"https://static.devin.ai/assets/gh-devin-review-light.svg?v=4\" alt=\"Devin Review\"></picture></a><!-- devin-review-badge-end -->",
+  "labels": [],
+  "authors": [
+   "Daniel Mineev <danielmineev2009@gmail.com>",
+   "MrMineev"
+  ],
+  "trailers": [
+   "Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "WIP Section 9: quantities, Section-8 hypotheses, exact level identities",
+   "WIP Section 9: crude and fine omega bounds",
+   "Section 9: real analysis of prop:omega and the thm:Crow row expansion",
+   "Section 9: level-0 identities",
+   "Section 9: abar_zero, rJ_zero"
+  ],
+  "additions": 1857,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mythiipanda/dime/pull/1338",
+  "repo": "mythiipanda/dime",
+  "user": "devin-ai-integration[bot]",
+  "app": null,
+  "head": "devin/1796068932-skillinst",
+  "title": "trace: emit the skill name in load_skill events",
+  "body": "ed it \u2014 every `load_skill` tool_call in run archives carries `args: null`, making per-skill selection frequencies unmeasurable in dev-baseline traces. One-line fix: forward the name into the emitted event args. Logging-only, not model-visible.\n\nEnables the never-selected-skill measurement for the dead-code dispatch \u2014 verdict on deletions reported separately (honest negative).\n\n\nLink to Devin session: https://app.devin.ai/sessions/f3ff0b4db74e478b82858e2584889faf\nOpen in Devin Desktop: https://app.devin.ai/desktop/session/f3ff0b4db74e478b82858e2584889faf?variant=devin\nRequested by: @mythiipanda",
+  "labels": [],
+  "authors": [
+   "Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>",
+   "devin-ai-integration[bot]"
+  ],
+  "trailers": [
+   "Co-Authored-By: Tony <15980742tony@gmail.com>"
+  ],
+  "msgs": [
+   "trace: emit the skill name in load_skill events \u2014 per-skill selection measurable in run archives"
+  ],
+  "additions": 2,
+  "deletions": 2
+ }
+]

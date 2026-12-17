@@ -1,0 +1,562 @@
+[
+ {
+  "url": "https://github.com/elainemay84/Money-Honey-Clean/pull/11",
+  "repo": "elainemay84/Money-Honey-Clean",
+  "user": "Copilot",
+  "app": null,
+  "head": "copilot/add-transaction-duplication",
+  "title": "Add Duplicate Transaction workflow",
+  "body": "reserving the original.\n- Support changing the destination account and return to its register with recalculated balances and date ordering.\n- Document the workflow and add focused tests for copying, editing, cancellation, unique IDs, link isolation, balances, sorting, navigation, and JSON backup compatibility.\n\n## Validation\n- `npm test` \u2014 535 tests passed.\n- `npm run lint` \u2014 passed.\n- `npm run build` \u2014 passed; non-blocking chunk-size warning.\n\nChanges are limited to transaction duplication, its tests, and related documentation. Statement scanning and Home dashboard calculations are unchanged.",
+  "labels": [],
+  "authors": [
+   "elainemay84",
+   "elainemay84 <297657028+elainemay84@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add transaction duplication from the existing editor"
+  ],
+  "additions": 237,
+  "deletions": 25
+ },
+ {
+  "url": "https://github.com/iankernohan/learning-platform/pull/68",
+  "repo": "iankernohan/learning-platform",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/benchmark-budget-next-provider-phase",
+  "title": "Record benchmark budget and provider readiness plan",
+  "body": "hat synthetic benchmark usage shares the existing $5 monthly API budget and safeguards, with no separate allowance or limit increase.\n- Reconcile the roadmap with the merged provider decisions, current CI evidence, and milestone 10 readiness dependencies.\n\n## Boundaries\n- No application code, credentials, billing changes, provider calls, deployment, or activation.\n- Benchmark execution and live user-content processing remain separately gated on verified safeguards and owner authorization.\n\n## Verification\n- `git diff --check` passed.\n- Documentation-only change; application tests were not run.",
+  "labels": [],
+  "authors": [
+   "iankernohan",
+   "iankernohan <127457907+iankernohan@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: record benchmark budget and provider readiness plan",
+   "docs: link provider readiness work"
+  ],
+  "additions": 64,
+  "deletions": 37
+ },
+ {
+  "url": "https://github.com/MuguDEV/ben-thamizha-patches/pull/1",
+  "repo": "MuguDEV/ben-thamizha-patches",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/gradlew-executable",
+  "title": "fix: make Gradle wrapper executable",
+  "body": "## Summary\n- Restore the executable permission on `gradlew` so semantic-release can spawn it on Linux.\n\n## Validation\n- `sh -n gradlew` passed.\n- `./gradlew tasks -q` launches successfully past the permission error, but dependency resolution is blocked by the unavailable `app.morphe.patches:2.1.1` plugin.",
+  "labels": [],
+  "authors": [
+   "MuguDEV",
+   "MuguDEV <89835843+MuguDEV@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix: make Gradle wrapper executable"
+  ],
+  "additions": 0,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mahtabhussainofficial/python-learning-journey/pull/1",
+  "repo": "mahtabhussainofficial/python-learning-journey",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/professional-readme",
+  "title": "docs: add professional README",
+  "body": "## Summary\n\n- Add a professional README for the CS50P Python practice repository\n- Document the repository structure, covered topics, setup, and exercise commands\n- Include links to CS50P and Python documentation\n\n## Validation\n\n- `git diff --check`",
+  "labels": [],
+  "authors": [
+   "mahtabhussainofficial",
+   "mahtabhussainofficial <281171673+mahtabhussainofficial@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: add professional README"
+  ],
+  "additions": 67,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/iankernohan/learning-platform/pull/61",
+  "repo": "iankernohan/learning-platform",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/record-ai-provider-decisions",
+  "title": "Record preliminary AI provider decisions",
+  "body": "ovider terms, model/endpoint and data controls/region.\n- Configure and verify the provider-side hard spending limit and alerts; it has not been configured or verified.\n- Run and pass the approved benchmark. No separate one-time benchmark spending allowance has been approved; its amount requires an owner decision if needed.\n- Credential provisioning, provider activation, deployment and transmission of actual user content remain blocked pending their respective requirements.\n\n## Checks\n- `git diff --check` passed.\n- Documentation-only change; no application tests or live provider calls were run.",
+  "labels": [],
+  "authors": [
+   "iankernohan",
+   "iankernohan <127457907+iankernohan@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: record approved AI provider decisions"
+  ],
+  "additions": 168,
+  "deletions": 63
+ },
+ {
+  "url": "https://github.com/elainemay84/Money-Honey-Clean/pull/10",
+  "repo": "elainemay84/Money-Honey-Clean",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/home-financial-reconciliation",
+  "title": "Fix Home dashboard cash flow and bill reconciliation",
+  "body": " calculation rules without changing financial records, register logic, backup formats, or the statement scanner.\n\n## Verification\n- `npm test`: 532 tests passed, including negative balances, multiple accounts, uncleared expenses, linked payments, debt plans, income, date boundaries, and live Home updates.\n- `npm run lint`: succeeded with an existing effect-state warning.\n- `npm run build`: succeeded with a bundle-size warning.\n- Verification used synthetic fixtures and UI tests. The user's actual saved financial data was not accessible, so their exact corrected balances have not been verified.",
+  "labels": [],
+  "authors": [
+   "elainemay84",
+   "elainemay84 <297657028+elainemay84@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix Home dashboard cash flow and bill reconciliation"
+  ],
+  "additions": 592,
+  "deletions": 62
+ },
+ {
+  "url": "https://github.com/tnodir/fort/pull/811",
+  "repo": "tnodir/fort",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/dns-readme-features",
+  "title": "README: Document DNS features",
+  "body": "## Summary\n- Document the DNS Forwarder, DNS-over-HTTPS upstream support, and filtering connections by wildcard host names.\n\n## Testing\n- Documentation-only change; `git diff --check` passes.",
+  "labels": [],
+  "authors": [
+   "tnodir",
+   "tnodir <303655+tnodir@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "README: Document DNS features"
+  ],
+  "additions": 1,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/nathan-giovannini/pypsa-monte_carlo/pull/9",
+  "repo": "nathan-giovannini/pypsa-monte_carlo",
+  "user": "Copilot",
+  "app": null,
+  "head": "add-requirements-txt",
+  "title": "Add requirements.txt for pip users without pixi",
+  "body": "ncies]` section of `pixi.toml`:\n- `snakemake-minimal>=8`, `pypsa>=0.30`, `scipy`, `pandas`, `numpy`, `highspy`, `netcdf4`\n- `gurobipy>=12.0.3` (replaces the pixi `gurobi` package)\n\nPython `>=3.11` is noted in a comment, since pip requirements files can't express the interpreter version.\n\n## Notes\n- `gurobipy` needs a valid Gurobi license to solve models, as with the pixi setup.\n- Not yet verified by a full install: a dry-run in the sandbox was blocked by the package index, so please try `pip install -r requirements.txt` locally.\n- Pixi remains the primary workflow; this file is an alternative.",
+  "labels": [],
+  "authors": [
+   "nathan-giovannini",
+   "nathan-giovannini <222613382+nathan-giovannini@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add requirements.txt for pip users without pixi"
+  ],
+  "additions": 11,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/microsoft/rnx-kit/pull/4468",
+  "repo": "microsoft/rnx-kit",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/align-deps-summary-research",
+  "title": "ci(align-deps): make summary look up release notes and commits",
+  "body": " Local, new prompt, no URL access | 1 of 3 runs gave up |\n| Local, new prompt, URL access | 4 of 4 runs cited commits, PRs and releases (18\u201331 links) |\n| CI, new prompt, URL access limited to `github.com` and `api.github.com`, built-in GitHub MCP | 3 of 3 runs cited commits, PRs or releases; no `web_fetch` denials |\n\nThe CI rows ran in a temporary push-triggered workflow on a throwaway branch, which has since been deleted.\n\nTo verify after merging, trigger the `@rnx-kit/align-deps` workflow with `workflow_dispatch` and check that the summary comment on the profile PR references commits or PRs.",
+  "labels": [
+   "feature: align-deps"
+  ],
+  "authors": [
+   "Tommy Nguyen <4123478+tido64@users.noreply.github.com>",
+   "tido64"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "ci(align-deps): make summary look up release notes and commits",
+   "chore: add empty changeset"
+  ],
+  "additions": 17,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/guardian/feast-multiplatform-backend/pull/41",
+  "repo": "guardian/feast-multiplatform-backend",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/dependabot-js-tooling-advisories",
+  "title": "Fix body-parser and follow-redirects security advisories",
+  "body": "eleases within existing parent ranges and affect JavaScript tooling. No Pekko or Jackson dependency versions or alignment rules are changed. The fixture correction does not change application code.\n\nOpening this PR before iOS validation is complete is explicitly requested by the author; this supersedes the initial requirement to pass every test before opening. Keep the outstanding Xcode/iOS validation visible and obtain a passing iOS CI result before merging.\n\n---\n- To see the specific tasks where the Asana app for GitHub is being used, see below:\n  - https://app.asana.com/0/0/1220623048531476",
+  "labels": [
+   "maintenance"
+  ],
+  "authors": [
+   "david-pepper",
+   "david-pepper <36296660+david-pepper@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix body-parser and follow-redirects tooling vulnerabilities",
+   "Include selected nullable bio in chef search test fixture"
+  ],
+  "additions": 7,
+  "deletions": 7
+ },
+ {
+  "url": "https://github.com/Camerata-Academica-Freibug-e-V/cafevdb/pull/133",
+  "repo": "Camerata-Academica-Freibug-e-V/cafevdb",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/wopi-readme-follow-up",
+  "title": "docs: update WOPI integration guidance",
+  "body": "s feature branch and fork-managed credentials.\n- Clarify credential handling, mount authentication, and deployment guidance.\n\n## Testing\nDocumentation-only change; tests were not run.\n\n- [ ] PHPUnit\n- [ ] JavaScript/TypeScript tests\n- [ ] Linting or type checks\n- [ ] Manually tested\n\n## Database and compatibility\nNo schema or runtime changes.\n\n## Screenshots\nNot applicable.\n\n## Checklist\n- [x] I reviewed my changes and checked for unintended effects.\n- [x] I updated relevant documentation and translations, if needed.\n- [x] I considered permissions and handling of sensitive data, if applicable.",
+  "labels": [],
+  "authors": [
+   "rotdrop",
+   "rotdrop <1494769+rotdrop@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: update WOPI integration guidance"
+  ],
+  "additions": 24,
+  "deletions": 24
+ },
+ {
+  "url": "https://github.com/AltecaGuillaumeG/test2/pull/3",
+  "repo": "AltecaGuillaumeG/test2",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/cobol-architecture",
+  "title": "docs: documenter l\u2019architecture COBOL",
+  "body": "## R\u00e9sum\u00e9\n- Ajoute `documentation COBOL.md` en fran\u00e7ais, fond\u00e9e sur les sources du d\u00e9p\u00f4t.\n- D\u00e9crit les r\u00f4les d\u2019`INSERTTBL` et `FETCHTBL`, leur lien via PostgreSQL et les d\u00e9pendances hors d\u00e9p\u00f4t.\n- Recense les structures COBOL, les flux SQL et les comportements de gestion d\u2019erreurs visibles dans les programmes.\n\n## V\u00e9rification\n- V\u00e9rification des espaces finaux ; aucun trouv\u00e9.\n- Aucun test automatis\u00e9 ex\u00e9cut\u00e9 : changement documentaire uniquement.",
+  "labels": [],
+  "authors": [
+   "AltecaGuillaumeG",
+   "AltecaGuillaumeG <350294288+AltecaGuillaumeG@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: add COBOL architecture documentation"
+  ],
+  "additions": 117,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/arafat-khan-pathan/Linux-Ubuntu-Command/pull/1",
+  "repo": "arafat-khan-pathan/Linux-Ubuntu-Command",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/complete-readme",
+  "title": "docs: expand README with Ubuntu DevOps guide",
+  "body": "## Summary\n- Expand README into a complete Ubuntu Linux and DevOps command guide.\n- Add practical log-analysis, disk-health, security-report, and troubleshooting workflows.\n- Add safety rules and links to the repository\u2019s supporting learning materials.\n\n## Validation\n- Reviewed the generated README and confirmed all documented sections are included.\n- No pull request template was found.",
+  "labels": [],
+  "authors": [
+   "arafat-khan-pathan",
+   "arafat-khan-pathan <163514145+arafat-khan-pathan@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: expand README with Ubuntu DevOps guide"
+  ],
+  "additions": 460,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/m31k0r/fast_tpx3_parser/pull/14",
+  "repo": "m31k0r/fast_tpx3_parser",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/transport-parser-events",
+  "title": "Fix parser event transport",
+  "body": "## Summary\n- Preserve `EndOfStream` and `NewFile` ordering through extractors, workers, mergers, and delay processing.\n- Keep injectors and workers running across file boundaries, and forward file events to the parser output.\n- Add focused tests for injector, worker, extractor, merger, and delay event transport.\n\n## Validation\n- Changed test files pass C++ syntax checks.\n- Full test suite not run: CMake and project `libassert` dependencies are unavailable in the environment.",
+  "labels": [],
+  "authors": [
+   "m31k0r",
+   "m31k0r <7753406+m31k0r@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix parser event transport"
+  ],
+  "additions": 355,
+  "deletions": 55
+ },
+ {
+  "url": "https://github.com/crossplane-contrib/provider-keycloak/pull/793",
+  "repo": "crossplane-contrib/provider-keycloak",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/singleton-block-runtime-validation",
+  "title": "Reject multiple entries in singleton Terraform blocks at runtime",
+  "body": "both scopes.\n- `gofmt`, `go mod tidy` (no dependency changes), and `git diff --check` completed.\n- Lint was not completed locally: an earlier attempt failed on incompatible Go export data, and a rebuild was skipped at the user's request. CI will be triggered separately.\n- Live reconciliation verification of the resulting error condition/event was not performed; the tests exercise the injector directly rather than a running Kubernetes/Keycloak environment.\n- Generation was not run; this PR does not change generator configuration or generated files.\n\n[contribution process]: https://git.io/fj2m9\n",
+  "labels": [],
+  "authors": [
+   "smoehrle",
+   "smoehrle <26185187+smoehrle@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix: reject multiple entries in singleton Terraform blocks",
+   "docs: regenerate full llms reference",
+   "test: skip stale realm flow status precondition"
+  ],
+  "additions": 332,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/sneumann/rawrr/pull/1",
+  "repo": "sneumann/rawrr",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/agent-guide",
+  "title": "docs: add Agent.md development guide",
+  "body": "## Summary\n\nAdd `Agent.md` with repository layout, R/C# integration conventions, test-first development guidance, vendor dependency prerequisites, assembly build instructions, and focused validation commands.\n\nThis PR is documentation-only. The requested chromatogram functionality is postponed pending a reformulated request; no reader code or tests are changed.\n\n## Validation\n\nReviewed guidance against the repository sources and workflows. No tests run for this documentation-only change.",
+  "labels": [],
+  "authors": [
+   "sneumann",
+   "sneumann <195385+sneumann@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: add agent development guide"
+  ],
+  "additions": 87,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Blooniverse/Blyss/pull/22",
+  "repo": "Blooniverse/Blyss",
+  "user": "Copilot",
+  "app": null,
+  "head": "rename-directories-split-readme",
+  "title": "Rename starter directories, split README, condense features",
+  "body": "## Changes\n- Drop the underscore from `starters/lean/components/` and `templates/`; rename `content/` to `_content/`. All references, tests and the build output (`public/components/`) follow.\n- Split `README.md` into `README.md`, `USAGE.md` (slightly shortened) and `AUTHORING.md`; links updated and new files added to package `files`.\n- Condense the README Features section into grouped bullets.\n- CHANGELOG notes the breaking rename.\n\n## Validation\n`npm test`: 76 pass, 1 skipped.",
+  "labels": [],
+  "authors": [
+   "Blooniverse",
+   "Blooniverse <60479810+Blooniverse@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Condense README features"
+  ],
+  "additions": 7,
+  "deletions": 21
+ },
+ {
+  "url": "https://github.com/matteolutz/dspd/pull/2",
+  "repo": "matteolutz/dspd",
+  "user": "Copilot",
+  "app": null,
+  "head": "live-audio-patching",
+  "title": "feat(audio): add live backend patching",
+  "body": "ose thread-safe `AudioPatching` handles from running backends.\n- Address DSP ports by channel index and external ports by backend-defined name.\n- Support live connect, disconnect, patch inspection, and capture/playback device enumeration.\n- Execute JACK routing commands on the backend control loop while audio continues.\n- Document the API and include the JACK feature's required Tokio dependency.\n\n## Validation\n\n- `cargo fmt --all -- --check`\n- `cargo check -p dspd-audio --features jack-backend`\n- `cargo check -p dspd --features jack-backend`\n- `cargo test -p dspd-audio --features jack-backend`",
+  "labels": [],
+  "authors": [
+   "matteolutz",
+   "matteolutz <52350065+matteolutz@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(audio): add live backend patching"
+  ],
+  "additions": 366,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/AltecaGuillaumeG/test2/pull/2",
+  "repo": "AltecaGuillaumeG/test2",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/cobol-architecture",
+  "title": "Documenter l\u2019architecture des programmes COBOL",
+  "body": "## R\u00e9sum\u00e9\n- Ajoute `documentation COBOL.md` en fran\u00e7ais.\n- D\u00e9crit les r\u00f4les de `INSERTTBL` et `FETCHTBL`, leur lien via `testdb.EMP`, ainsi que les d\u00e9pendances et limites visibles dans le code.",
+  "labels": [],
+  "authors": [
+   "AltecaGuillaumeG",
+   "AltecaGuillaumeG <350294288+AltecaGuillaumeG@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: add COBOL architecture documentation"
+  ],
+  "additions": 126,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/guardian/recipes-backend/pull/242",
+  "repo": "guardian/recipes-backend",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/thrift-advisories",
+  "title": "Fix Thrift security advisories and align model dependencies",
+  "body": " Neither targeted Thrift advisory remains in `npm audit`; unrelated existing advisories remain outside this change's scope.\n- The agent environment could not resolve/reach the live CODE recipe-search API used by one existing integration test. Before opening this PR, the requester ran `STATIC_BUCKET=test CONTENT_URL_BASE=test npm test -- --skip-nx-cache` on this branch locally and supplied successful output for all 12 projects (15 seconds, no cached results).\n\n\n---\n- To see the specific tasks where the Asana app for GitHub is being used, see below:\n  - https://app.asana.com/0/0/1220622987959736",
+  "labels": [
+   "maintenance"
+  ],
+  "authors": [
+   "david-pepper",
+   "david-pepper <36296660+david-pepper@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix Thrift security advisories"
+  ],
+  "additions": 77,
+  "deletions": 25
+ },
+ {
+  "url": "https://github.com/AltecaGuillaumeG/test/pull/3",
+  "repo": "AltecaGuillaumeG/test",
+  "user": "Copilot",
+  "app": null,
+  "head": "docs/cobol-architecture",
+  "title": "docs: add COBOL architecture documentation",
+  "body": "## R\u00e9sum\u00e9\nAjoute `documentation COBOL.md`, une documentation d\u2019architecture technique en fran\u00e7ais couvrant le contexte du d\u00e9p\u00f4t, les liens d\u2019appel Mermaid, les d\u00e9pendances externes et l\u2019analyse des 15 programmes COBOL.\n\nLe document rel\u00e8ve \u00e9galement les \u00e9carts de nommage visibles dans les sources, les fichiers de donn\u00e9es absents du d\u00e9p\u00f4t et le r\u00f4le du document Word existant.\n\n## V\u00e9rification\nDocumentation relue par rapport aux sources pr\u00e9sentes ; aucun test d\u2019ex\u00e9cution n\u2019est applicable \u00e0 ce changement documentaire.",
+  "labels": [],
+  "authors": [
+   "AltecaGuillaumeG",
+   "AltecaGuillaumeG <350294288+AltecaGuillaumeG@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "docs: add COBOL architecture documentation"
+  ],
+  "additions": 186,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/qcongnghe-ops/ffbi/pull/2",
+  "repo": "qcongnghe-ops/ffbi",
+  "user": "Copilot",
+  "app": null,
+  "head": "feature/signed-release-apk",
+  "title": "Add signed release APK workflow",
+  "body": "## Summary\n- Add a GitHub Actions workflow that builds debug APKs for pull requests and signed release APKs on `main` or manual runs.\n- Configure release signing from GitHub Actions secrets and publish the signing certificate SHA-1 in the run summary.\n- Document keystore generation and the required repository secrets.\n\n## Validation\n- Workflow YAML and embedded shell syntax checks pass.\n- A full Android build requires the configured signing secrets and has not been run in this session.",
+  "labels": [],
+  "authors": [
+   "qcongnghe-ops",
+   "qcongnghe-ops <314174165+qcongnghe-ops@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add signed release APK workflow"
+  ],
+  "additions": 130,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/DSTech-876/PRMSv3/pull/268",
+  "repo": "DSTech-876/PRMSv3",
+  "user": "Copilot",
+  "app": null,
+  "head": "fix/po-duplicate-popup-invoice-balance",
+  "title": "Fix duplicate PO creation popup and invoice payment balance rounding",
+  "body": "uld also leave a fully settled invoice stuck in \"Partially Paid\" status. Applied `round(..., 2)` consistently to:\n- the displayed/compared outstanding balance,\n- the overpayment guard (with a small epsilon tolerance),\n- the \"fully paid\" status checks for invoices, PO auto-close, and service-contract completion.\n\n## Testing\n\n- `php -l` passes on all three edited files.\n- Ran the existing PHPUnit suite (`tests/unit`, `tests/workflow`, `tests/security`) \u2014 no failures introduced.\n\nNo PR template was found in the repository, so this description follows a standard summary/details/testing structure.\n",
+  "labels": [],
+  "authors": [
+   "DSTech-876",
+   "DSTech-876 <333938856+DSTech-876@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix duplicate PO creation popup and invoice payment balance rounding"
+  ],
+  "additions": 15,
+  "deletions": 22
+ },
+ {
+  "url": "https://github.com/moezsm/OrthoMind/pull/24",
+  "repo": "moezsm/OrthoMind",
+  "user": "Copilot",
+  "app": null,
+  "head": "add-medicine-speech-pdf",
+  "title": "Add slide-by-slide speech PDF for \"Nanotechnology in Medicine\" deck",
+  "body": "Adds `nanotechnology/medicine-speech.pdf`: an English, slide-by-slide speech script (12 slides) for the `nanotechnologie/medicine.html` presentation, presented by Saida Mrabet.\n\nPath: `nanotechnologie/medicine-speech.pdf`",
+  "labels": [],
+  "authors": [
+   "moezsm",
+   "moezsm <4365844+moezsm@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add slide-by-slide speech PDF for nanotechnology in medicine deck"
+  ],
+  "additions": 0,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/grimmthejow/AndroidFastScroll/pull/1",
+  "repo": "grimmthejow/AndroidFastScroll",
+  "user": "Copilot",
+  "app": null,
+  "head": "update-xmusic-fastscroll",
+  "title": "Modernize xmusic FastScroller integration",
+  "body": "## Summary\n\n- Replace the FastScroller implementation with the cleaned xmusic-compatible version.\n- Move library and sample packages to `com.xapps.media.xmusic.fastscroll`.\n- Modernize Gradle, Android SDK, Java, dependency, and namespace configuration to match xmusic.\n\n## Validation\n\n- [x] `git diff --check`\n- [ ] Gradle build: blocked because AGP `9.4.1` could not be resolved from the configured Google Maven repository in this environment.\n- [x] README updated\n\nFixes: N/A",
+  "labels": [],
+  "authors": [
+   "grimmthejow",
+   "grimmthejow <164387611+grimmthejow@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Modernize xmusic fast scroll integration"
+  ],
+  "additions": 165,
+  "deletions": 110
+ }
+]

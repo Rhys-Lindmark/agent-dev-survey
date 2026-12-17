@@ -1,0 +1,587 @@
+[
+ {
+  "url": "https://github.com/GuptaSiddhant/StoryShelf/pull/1330",
+  "repo": "GuptaSiddhant/StoryShelf",
+  "user": "GuptaSiddhant",
+  "app": "claude",
+  "head": "feat/1225-core-db-subpath",
+  "title": "feat(db): add the @storyshelf/core/db subpath and map json<T> (#1225)",
+  "body": "ests pass in all three adapters.\n  - `docs:check` passes, and `oxfmt --check` passes on the changed files.\n  - A full-workspace `nubx turbo verify --force --continue`, run on the first commit, passed 54/55 tasks. The one failure was `@storyshelf/auth#test`: two `engine-rate-limit` tests time out at 5 s, because their password-hashed sign-ins run slowly while the whole workspace runs in parallel in this container. Run alone, the auth suite passes 175/175, and it passes in CI.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01DPByD3S9y8BEt2keZP5WgX",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "feat(db): add the @storyshelf/core/db subpath and map json<T> (#1225)",
+   "fix(db): encode a json<T> insert default once; refuse values with no JSON form (#1225)"
+  ],
+  "additions": 306,
+  "deletions": 58
+ },
+ {
+  "url": "https://github.com/AbdoulieJBah/SmartFactory-AI/pull/2",
+  "repo": "AbdoulieJBah/SmartFactory-AI",
+  "user": "AbdoulieJBah",
+  "app": null,
+  "head": "fix/company-assignment-boundaries",
+  "title": "Secure company assignments and add an isolated read-only demo",
+  "body": "ation: 101 backend tests passed, including 55 business write routes rejecting Viewer access without database changes. Frontend lint, TypeScript and clean production build passed. Browser checks passed for 18 read pages, six blocked staff routes, charts and expired-session recovery.\n\nDeployment prerequisite: configure backend signing key, allowed origins and registration setting before merging. Rotate the previously exposed admin password, provision a Viewer, configure frontend public Viewer credentials and verify production. See docs/SECURITY_RELEASE.md. Production deployment not yet verified.",
+  "labels": [],
+  "authors": [
+   "Abdoulie J Bah <21722285bah@gmail.com>",
+   "AbdoulieJBah"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Prepare isolated read-only demo and security release checks",
+   "Render dashboard charts from loaded records and align demo metrics",
+   "Keep dashboard quality labels inside chart card"
+  ],
+  "additions": 633,
+  "deletions": 124
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/41",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-swebench-egress",
+  "title": "Restrict SWE-bench egress and fix test accounting",
+  "body": "ap while still calling tools in the exploratory run; this PR deliberately does not change the budget and only labels the exhaustion correctly.\n- Harbor's Terminal-Bench adapter still cannot control its container network, so Terminal-Bench sweeps remain network-enabled until that adapter has a network policy hook.\n- Re-run the prepared ten-instance SWE-bench subset on this branch after merge; the old 9/10 is not a clean measurement.\n\nThe unrelated test edits in the exploratory run, the contaminated 9/10, and the `sympy` verify_prompts nuance are unchanged in `docs/notes/m12-wave1-swebench.md`.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Restrict SWE-bench egress and fix test accounting"
+  ],
+  "additions": 1865,
+  "deletions": 94
+ },
+ {
+  "url": "https://github.com/pulseai-labs/pulse-factory/pull/84",
+  "repo": "pulseai-labs/pulse-factory",
+  "user": "draco28",
+  "app": null,
+  "head": "work/r2.s11.w4-a-workflow-and-its-seats-name",
+  "title": "r2.s11.w4: a workflow and its seats name the options of their own halts",
+  "body": "89b2 failed a different test, `tier1_reconcile::a_controller_killed_and_started_again_finds_its_seat_survived` (`status: cannot reach the controller ... Connection refused`, restart.rs:312). The diff against the base (the spine branch) touches no reconcile, restart or tier-1 file; it touches `controller/driver.rs` and `controller/client.rs`. The cause is not shown to be unrelated: the failed job was re-run on 2026-11-22 and its result is not yet known. A local run is not possible (see above). If the re-run is red on the same test, the next round must treat it as condition 3.\n\n## Closes\nNone.\n\n",
+  "labels": [],
+  "authors": [
+   "scaffolding CI <ci@scaffolding.local>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "r2.s11.w4: a workflow and its seats name the options of their own halts"
+  ],
+  "additions": 3524,
+  "deletions": 44
+ },
+ {
+  "url": "https://github.com/thaninbew/gdg-hackathon/pull/34",
+  "repo": "thaninbew/gdg-hackathon",
+  "user": "thaninbew",
+  "app": null,
+  "head": "demo/get-a-demo-motion",
+  "title": "Demo: Get a demo CTA and motion layer",
+  "body": "he real landing-to-demo navigation fires `pageswap` and `pagereveal` with a view transition, and neither fires under reduced motion.\n- Pending, resolve and Next stay live.\n- The ticket ID flight runs on open, with focus moving to the detail heading.\n- Back to My requests returns focus to the row and tints it.\n- The handoff runs the same-ticket flight plus a frame entrance.\n- The Factory banners and the generating strip show.\n- Back and Next, deep links, and 30 rapid arrow presses (no stuck ghosts) all pass.\n- The baseline click-through and the `?api`/`?app` loopback security checks still pass.",
+  "labels": [],
+  "authors": [
+   "Thanin Kongkiatsophon <108406347+thaninbew@users.noreply.github.com>",
+   "thaninbew"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Demo: Get a demo CTA and motion layer",
+   "Demo: capabilities examples replace the flow cards below the hero"
+  ],
+  "additions": 433,
+  "deletions": 62
+ },
+ {
+  "url": "https://github.com/game-ci/cli/pull/325",
+  "repo": "game-ci/cli",
+  "user": "webbertakken",
+  "app": null,
+  "head": "fix/remote-async-workflow",
+  "title": "fix(orchestrator): run async workflow as a command",
+  "body": "-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Added support for running asynchronous workflows through the remote CLI, including builds configured with a target platform and Unity version.\n* **Bug Fixes**\n  * Improved asynchronous workflow command handling to avoid argument parsing errors and support successful build completion.\n* **Chores**\n  * Removed the manual asynchronous checks workflows.  \n  * Removed the previous note about workflow branch selection, as it is not reflected in these changes.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "Webber <webber@takken.io>",
+   "webbertakken"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(orchestrator): run async workflow as a command",
+   "refactor(orchestrator): simplify AsyncWorkflow",
+   "ci: pass async checks the orchestrator branch",
+   "build: rebuild dist/index.js",
+   "ci: remove orchestrator async checks workflow"
+  ],
+  "additions": 230,
+  "deletions": 270
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/40",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-wave1-live-docs",
+  "title": "Record the live wave-1 Terminal-Bench and SWE-bench runs",
+  "body": " ran 24 test commands but only 2 were recorded, after which the verify prompt said \"0 failing test(s)\". The 75-turn budget cut off a completed pre-final verification on pylint and sympy.\n\nThe runner is being changed to restrict the agent container's network access to the model endpoint through an allowlisting relay before any further M12.6 or M12.7 measurement.\n\n## Validation\n\n- `git diff --stat origin/main...HEAD`: 6 Markdown files only.\n- `git diff --check`: clean.\n- Relative-link check across all changed files: clean.\n- No code, tests, Cargo files, or benchmark runs changed.\n\nDo not merge.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Record the live wave-1 benchmark measurement",
+   "Record the exploratory SWE-bench Lite run",
+   "Describe restricted egress instead of no network"
+  ],
+  "additions": 466,
+  "deletions": 135
+ },
+ {
+  "url": "https://github.com/pulseai-labs/pulse-factory/pull/83",
+  "repo": "pulseai-labs/pulse-factory",
+  "user": "draco28",
+  "app": null,
+  "head": "work/r2.s11.w3-a-notice-of-every-request-reaches",
+  "title": "r2.s11.w3: a notice of every request reaches each paired device and the project's Orchestrator, and is sent again until ",
+  "body": "un again exits 0.\nFrom CI on af43096: `macos-app` pass. `ci` / `check` failed twice, with two different tests, and neither file is in this diff: run 44924299685 attempt 1, `pf-adapter-omp` `tests/first_turn.rs::a_stub_that_exits_before_a_first_turn_fails_at_once`; run 44924299685 attempt 2 and push run 44924283561, `pulse-factory` `a_surviving_seats_hook_call_is_answered_by_its_rules_after_a_controller_restart` (the `systemd_live_*` form in attempt 2). Both are recorded under Known limits with their repeat counts. CI on the merged head is not known when this body is written.\n\n## Closes\nNone.\n\n",
+  "labels": [],
+  "authors": [
+   "scaffolding CI <ci@scaffolding.local>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "r2.s11.w3: a notice of every request reaches each paired device and the project's Orchestrator, and ",
+   "Merge the r2.s11 spine branch into r2.s11.w3 (w2 #82 landed first)"
+  ],
+  "additions": 6870,
+  "deletions": 154
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/39",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-wave1-final-docs",
+  "title": "Record the final M12 wave 1 results",
+  "body": "EL_TASK_DEADLINE_MS` and `Harness::with_deadline` only; the Harbor adapter does not set it, and Harbor's `AgentContext` exposes no task timeout, so tying jobs to a task's remaining budget is still manual.\n\n## Next\n\nWave 2 is M12.8 compaction working memory, M12.9 navigation/edit, and M12.10 budget discipline, then M12.11, the full scorecard (3 trials, pass@1/pass^k with intervals and cost, compared against Terminus 2 and SWE-agent or mini-swe-agent). Wave 2 is gated on a decision to re-measure the fixed subset on the merged wave-1 harness first.\n\nDocs only, no code or tests changed. No merge.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Record the final M12 wave 1 results",
+   "Polish the wave-1 results note"
+  ],
+  "additions": 279,
+  "deletions": 88
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/37",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-terminal-jobs",
+  "title": "Run background jobs in their own process groups",
+  "body": "reuse and the default\nregistry. The CLI `tools` test now also pins that `jobs` is opt-in.\n\nVerification:\n\n- `cargo fmt --all --check`: clean\n- `cargo clippy --workspace --all-targets -- -D warnings`: clean\n- `cargo test --workspace`: 663 passed, 0 failed, 2 ignored (macOS)\n- Python benchmark tests are untouched (255 OK on `main`)\n\nDocs updated: README, `docs/architecture.md`, `docs/BLUEPRINT.md`,\n`docs/notes/benchmark-readiness.md`, `docs/notes/windows-ci.md`, and CLI help.\n\n## Out of scope\n\nFull job control (`fg`, `bg`, shell job specs) and Windows job objects, as\nrecorded in the M12.5 card.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Run background jobs in their own process groups",
+   "Record the M12.5 job slice in the benchmark notes"
+  ],
+  "additions": 2108,
+  "deletions": 70
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/36",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-wave1-closeout",
+  "title": "Close out M12 wave 1",
+  "body": "s `ef4ca13` (PR #34), M12.4 merged as `911427a` (PR #35).\n- Rust: 645 passed, 0 failed, 2 ignored on macOS and Ubuntu; 603 on Windows.\n- Python benchmark suite: 255 tests OK.\n- fmt and clippy are clean; CI is green on Ubuntu, macOS, Windows and the `benchmarks` job.\n- Locally at `911427a`: `cargo test --workspace` summed to 645 passed / 0 failed / 2 ignored, and `python3 -m unittest discover -s benchmarks/tests` ran 255 tests OK.\n\nThe live table remains the wave-0 baseline (6/8 valid, one SWE-bench Lite instance, n=1); no new live measurement is claimed for wave 1.\n\nNo code changes. No merge.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Record the merged M12 wave-1 slices"
+  ],
+  "additions": 67,
+  "deletions": 54
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/34",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-patch-finalize",
+  "title": "Finalize SWE-bench patches and guard empty runs",
+  "body": "compileall benchmarks` and `git diff --check` are clean.\n\n### Live check\n\n_Pending; the shared handoff note and this PR will be updated with the one-instance result or an honest \"flat\" statement._\n\n### Caveats\n\n- One retry doubles agent cost and wall clock on an empty patch by design; `--max-agent-attempts 1` disables it.\n- The whitespace gate is stricter than the official harness, which tolerates trailing whitespace. A gated trial is intentionally not submitted.\n- A test edit is reported and graded pristine, not removed or \"fixed\".\n- `cost_usd` remains null because keel does not report cost.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Finalize SWE-bench patches and guard empty runs",
+   "Keep a failed turn out of the empty-run exit"
+  ],
+  "additions": 1122,
+  "deletions": 104
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/33",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-wave0-final-results",
+  "title": "Record the final M12 wave-0 iteration results",
+  "body": " reference access (only the word \"solution\" in normal reasoning). `extract-elf` is excluded for reading task fixtures and a reference solution, and `modernize-scientific-stack` because its verifier setup never ran tests.\n\nSWE-bench Lite `astropy__astropy-12907` stays confirmed at 1 resolved, 0 unresolved, 0 empty and 0 errors on the clean 4,712-byte patch with 0 mode-only pairs, with the n=1 caveat.\n\n## Validation\n\n- 241 Python tests OK at `f4e7714`.\n- Rust unchanged at 624 passed, 0 failed, 2 ignored; CI is green at `f4e7714`.\n- `git diff --check` and the markdown link check pass.\n\nNo merge.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Record the final M12 wave-0 iteration results",
+   "Record the completed M12 wave-0 iteration results"
+  ],
+  "additions": 157,
+  "deletions": 99
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/32",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-swebench-live-fix",
+  "title": "Fix SWE-bench file-mode noise and harness dataset",
+  "body": "`--dataset_name` to `SWE-bench/SWE-bench_Lite`.\n\n## Live status\n\nThe first live astropy bring-up ran one instance to max turns with the old default dataset. The harness then failed with `KeyError: 'image'`, and the patch contained 1,861 mode-only pairs around the real content change. A second rerun at `efd940f` still produced the 1,861 mode pairs and confirmed the image index records 755 while the base tree records 644. This branch replaces the worktree-mode approach with the base-seeded temporary index, but the instance has not been rerun after that change. No live SWE-bench pass is claimed.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Fix SWE-bench file-mode noise and harness dataset",
+   "Extract SWE-bench patches from a base-seeded index",
+   "Skip the executable-bit test on Windows"
+  ],
+  "additions": 556,
+  "deletions": 83
+ },
+ {
+  "url": "https://github.com/profitbuild/incident-platform/pull/677",
+  "repo": "profitbuild/incident-platform",
+  "user": "lukaszplawiak",
+  "app": null,
+  "head": "docs/0-286-migration-replan",
+  "title": "docs(factory): replan the migration as steps M1-M12 straight to the target, every step planned before its first item (ba",
+  "body": "editable block. The owner approved that edit in the session.\n- **Unverified, accepted knowingly:** whether GitHub's GraphQL names the last actor of a ProjectV2 field. #0-291's spike settles it, and the plan has a fallback.\n- **#0-278 (M1):** its `factory` side merged in `factory` PR #20. Its record and its closing belong to the PR that finishes #0-278 here: the adapter, the lock fixture, `install-builder-app.sh` and the tag `v0.1.0`.\n- **What this PR does:** it plans only. It changes no code, workflow, setting or Owner-only path.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "lukaszplawiak",
+   "\u0141ukasz P\u0142awiak <72095090+lukaszplawiak@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "docs(factory): replan the migration as steps M1-M12 straight to the target, every step planned befor",
+   "chore: close backlog #0-286"
+  ],
+  "additions": 1626,
+  "deletions": 210
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/31",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-wave0-docs",
+  "title": "M12 wave-0 documentation",
+  "body": "s green on Ubuntu, macOS, and Windows plus the `benchmarks` job.\n- Residual limits: no native aarch64 Harbor binary; Harbor verifier results are not merged into traces; `cost_usd` is null; no full Terminal-Bench or SWE-bench score yet.\n\n## Validation\n\n```text\npython3 -m unittest discover -s benchmarks/tests\nRan 241 tests in 4.307s\nOK\n\ngit diff --check                                 # pass\nmarkdown link check on the changed docs          # pass, no missing links\ncargo fmt --all --check                          # pass\ncargo clippy --workspace --all-targets -- -D warnings  # pass\n```\n\nNo merge.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Document the M12 wave-0 benchmark closeout",
+   "Record the live wave-0 benchmark scores",
+   "Scope the live results sentence to Terminal-Bench",
+   "Record the clean SWE-bench extraction rerun",
+   "Merge remote-tracking branch 'origin/main' into m12-wave0-docs"
+  ],
+  "additions": 367,
+  "deletions": 25
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/29",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-bench-traces",
+  "title": "Add benchmark trace toolkit and fixed subsets",
+  "body": "ring `\"1.0\"`; producer slices must not emit a numeric version.\n- `patch_size` must be the exact UTF-8 byte length of `patch`; adapters that record line counts will be rejected.\n- Raw `not_run` trials score as losses until `results.json` is merged or the trial is tagged.\n- Harness counters that no trace records are shown as `n/a`; `context_overflows`, `loops` and `test_command_failures` fall back to their failure tags.\n- The reporter requires one arm per report; A/B comparison should run two reports.\n- The SWE-bench Pro V2 split is still a placeholder, so no Pro V2 numbers can be reported yet.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add benchmark trace schema, reporter and fixed subsets",
+   "Harden trace validation and reporter semantics",
+   "Close remaining trace review edge cases"
+  ],
+  "additions": 4917,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/28",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": null,
+  "head": "m12-swebench-runner",
+  "title": "Add a SWE-bench prediction runner for keel",
+  "body": "e Silicon remain untested.\n- Provider latency against the 3600s per-run timeout is untested.\n- Harness dataset/version drift is possible; record the installed `swebench` version.\n- Very large diffs are captured in memory before the size cap is applied.\n- Keel does not report cost, so `cost_usd` is null; tokens are summed per-turn usage from the session JSONL.\n- Non-UTF-8 source patches are rejected rather than submitted, so those instances become patch failures.\n- If a run fails before patch extraction, `patch` is `\"\"` and `patch_apply_ok` is null; `error` explains the infrastructure failure.\n",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Add a SWE-bench prediction runner for keel",
+   "Align SWE-bench traces with schema 1.0",
+   "Fix the SWE-bench runner's review defects",
+   "Default SWE-bench trials to zero",
+   "Harden SWE-bench runner failure accounting"
+  ],
+  "additions": 4464,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Wasomeno/keel-harness/pull/27",
+  "repo": "Wasomeno/keel-harness",
+  "user": "Wasomeno",
+  "app": "factory-droid",
+  "head": "factory/add-droid-code-walkthrough-mwpy9yyz",
+  "title": "feat: add Code Walkthrough automation",
+  "body": "this PR was opened directly via the GitHub API).\n\n---\n**Manage this automation in Factory**\n\n<a href=\"https://app.factory.ai/automations?editAutomationId=96e8a114-0c54-47f3-82c9-27e208bbe362\"><img src=\"https://app.factory.ai/pr-assets/CTA-View-Automation.png\" alt=\"View this automation in Factory\" height=\"40\" /></a> <a href=\"https://app.factory.ai/sessions/new?prompt=Continue+working+on+this+CI+automation+PR%3A+https%3A%2F%2Fgithub.com%2FWasomeno%2Fkeel-harness%2Fpull%2F27\"><img src=\"https://app.factory.ai/pr-assets/CTA-Edit-PR.png\" alt=\"Edit this PR in a new Factory session\" height=\"40\" /></a>",
+  "labels": [],
+  "authors": [
+   "Arndev0x <60634068+Wasomeno@users.noreply.github.com>",
+   "Wasomeno"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat: add .github/workflows/droid-code-walkthrough.yml (Factory automation)",
+   "chore: update .github/workflows/droid-code-walkthrough.yml (Factory automation)"
+  ],
+  "additions": 35,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/YuriPlanet/vera20k/pull/4928",
+  "repo": "YuriPlanet/vera20k",
+  "user": "HaoJun0823",
+  "app": null,
+  "head": "feature/ra2-compat-wip",
+  "title": "WIP: Native Red Alert 2 (-ra2) content support",
+  "body": "-country palettes.\n- **UI art**: RA2 three-emblem campaign menu (Allied / Boot Camp / Soviet) + difficulty bar, using runtime pixel rects from `game.exe`; RA2 exit dialog, campaign PALs, menu chrome.\n- **Gameplay**: unit health bars use RA2 `pips.shp` frame offsets (15/16/17) instead of YR's (16/17/18).\n\n### In progress / known gaps\n- Ongoing manual verification of remaining SHP/PAL substitutions across menus and overlays.\n- Helper scripts under `tools/` (MIX/dialog/asset RE) are dev aids and may be dropped before final review.\n\n### Build\n- `cargo build --release --features ra2 --bin vera20k`\n",
+  "labels": [],
+  "authors": [
+   "HaoJun0823",
+   "haojun0823 <email@haojun0823.xyz>",
+   "hrusten",
+   "hrusten <118310809+hrusten@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "WIP: native Red Alert 2 content support behind -ra2",
+   "ra2: drop skirmish loading minimap, RA2 bakes the flag into the art",
+   "ra2: align gameplay rules with retail Red Alert 2 behind -ra2",
+   "ra2: implement Armory building service and Ammo-limited Elite training",
+   "ra2: show garrison occupant pips and fix garrison fire B1 gate"
+  ],
+  "additions": 2811,
+  "deletions": 127
+ },
+ {
+  "url": "https://github.com/gskril/onchain-bakery/pull/20",
+  "repo": "gskril/onchain-bakery",
+  "user": "gskril",
+  "app": "factory-droid",
+  "head": "monorepo-setup",
+  "title": "Modernize monorepo setup: Node 24, pnpm 12, source-only shared, Biome, CI",
+  "body": " test`: 22 passing\n- `pnpm web:build`: all 15 routes built\n- `node src/app.ts` in `backend`, with placeholder credentials and a public Base WebSocket RPC: the backend loaded `shared` from source, subscribed to contract events and was still running when I stopped it after 10 seconds.\n\n## Before merging\n\n- **Vercel:** set the project's Node version to 24 and make sure the build uses pnpm 12 (usually by setting `ENABLE_EXPERIMENTAL_COREPACK=1`).\n- **Backend host:** there's no `dist/` anymore. `pnpm backend:start` still works; a start command that runs `node dist/app.js` directly needs updating.\n\n",
+  "labels": [],
+  "authors": [
+   "gskril",
+   "gskril <gskril@gmail.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Upgrade to Node 24 and pnpm 12, align dependency versions",
+   "Make shared a source-only package and add a base tsconfig",
+   "Replace Prettier with Biome for formatting and linting",
+   "Run lint, typecheck, tests, and web build in one CI workflow",
+   "Pin CI actions to commit SHAs at their latest releases"
+  ],
+  "additions": 1762,
+  "deletions": 1891
+ },
+ {
+  "url": "https://github.com/JakX2/sin-episodes-quest3-recomp/pull/530",
+  "repo": "JakX2/sin-episodes-quest3-recomp",
+  "user": "JakX2",
+  "app": "chatgpt-codex-connector",
+  "head": "feature/sin-original-npc-factory-inventory-phase530-20261121",
+  "title": "Phase 530: original 2006 factory verification for all 17 missing SiN NPC classnames",
+  "body": "ted address space, mutates all 22 bytes of one generic independent registration fixture, eight address-target variations, and rejects synthetic DLL identities. Complete research note documents all 17 registrars, differences between absent Source-host classes and original game registrations, plus the genuine next NPC spawn/Think/AI/networking needs.\n\n**Not claimed:** Actual CBaseNPC instances created in independent `server.dll`, recovered NPC constructor allocations, AI behavior, animation, original map startup, Android gameplay or Quest 3. No original proprietary binary bytes/assets committed.",
+  "labels": [],
+  "authors": [
+   "JakX2",
+   "JakX2 <94305610+JakX2@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Phase530: SHA-pin and verify all 17 original SiN NPC entity factory registrations from owner map unk",
+   "Phase530: test 17 original NPC factory registrations using synthetic mutation and original DLL SHA-r",
+   "Phase530: archive all 17 original-game NPC factory registrations and prioritize grunt gameplay over ",
+   "Phase530: authenticate three original Druglab Grunt aliases to one factory vtable and entire native ",
+   "Phase530: use original verifier PEImage's byte reader for shared grunt factory DWORDs"
+  ],
+  "additions": 476,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Factory-AI/droid-action/pull/262",
+  "repo": "Factory-AI/droid-action",
+  "user": "factory-droid[bot]",
+  "app": null,
+  "head": "droid/risk-run-plan",
+  "title": "feat(risk): run input and automatic_risk_assessment for the bundled step",
+  "body": "ed environment to the server;\n  - all but the two `in_progress` tests fail against the previous source.\n- Parser and dispatcher tests:\n  - `@droid risk` / `@droid riskx`;\n  - description vs. comment;\n  - the tag-mode one-line reply;\n  - the description command not promoted by a plan's manual review (checked to fail against the old `isManualReviewRequest` routing);\n  - the GitLab one-line reply.\n\nNot yet verified live: dry-run dispatches from a test repo pinned to this branch, covering each `run` value.\n\nPart of VAL-604 (parent VAL-473).\n\n**Merge hold: do not merge until Mark Attar approves.**\n",
+  "labels": [],
+  "authors": [
+   "Factory: remote-delegations <138933559+factory-droid[bot]@users.noreply.github.com>",
+   "factory-droid[bot]"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "feat(risk): run input and automatic_risk_assessment for the bundled step",
+   "fix(risk): skip the assessment without id-token instead of failing the job",
+   "feat(risk): hand Factory's begin lease token back at settle"
+  ],
+  "additions": 1756,
+  "deletions": 59
+ },
+ {
+  "url": "https://github.com/Factory-AI/droid-action/pull/261",
+  "repo": "Factory-AI/droid-action",
+  "user": "factory-droid[bot]",
+  "app": null,
+  "head": "droid/risk-input-warning",
+  "title": "chore(risk): warn when risk inputs are set on a ref without risk assessment",
+  "body": "s: resolve the sync merge on `dev-internal` by dropping this change there, or merge this only after the risk code is ported to `dev`, at which point it isn't needed. Kept as a draft until that's decided.\n\n## Tests\n\n- `bun test test/risk-input-warning.test.ts`: 3 pass. It fails if either input is removed or the warning step stops being first or changes its condition.\n- `bun test`: 2586 pass, 0 fail.\n- `bun run typecheck`: clean.\n- `prettier --check` on the changed files: clean.\n\nLocal runs used bun 1.4.4 (the action pins 1.2.11 for runners).\n\nMerge hold: do not merge until Mark Attar approves.\n",
+  "labels": [],
+  "authors": [
+   "Factory: remote-delegations <138933559+factory-droid[bot]@users.noreply.github.com>",
+   "factory-droid[bot]"
+  ],
+  "trailers": [
+   "Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "chore(risk): warn when risk inputs are set on a ref without risk assessment"
+  ],
+  "additions": 46,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/genkit-ai/genkit/pull/7291",
+  "repo": "genkit-ai/genkit",
+  "user": "pavelgj",
+  "app": null,
+  "head": "pj/consolidate-genkit-plugin-t4n8b2w6fy",
+  "title": "feat(js)!: single plugin API: genkitPlugin({ name, init, resolve, list, middleware })",
+  "body": "pHost({...})]`). Needs an unregistered `dynamicActionProvider()` factory. Follow-up.\n- **genkit.dev migration guide** (\"Writing plugins\" plus a 1.x to 2.0 section). The before/after snippets above are a starting point.\n- **`model()` consulting `init`.** It only goes through `resolve`, matching the old v2 helper; plugins that register models eagerly should also resolve them by name.\n- **Removing the rest of `@genkit-ai/vertexai`.** Model garden is migrated mechanically here (`ai.define*` -> factories, no behavior changes beyond the names above); whether it moves or goes is a separate decision.\n",
+  "labels": [
+   "docs",
+   "js",
+   "tooling",
+   "config",
+   "root"
+  ],
+  "authors": [
+   "Pavel Jbanov <pavelgj@gmail.com>",
+   "pavelgj"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(js)!: single plugin API: genkitPlugin({ name, init, resolve, list, middleware })",
+   "chore(js/testapps/compat-oai): remove direct.ts exercising removed plugin.model()",
+   "fix(js): update hono testapp and fetch README for removed plugin.model()",
+   "refactor(js)!: drop PluginContext, restore plugin.model()",
+   "feat(js/plugins/vertexai)!: remove deprecated vertexAI() plugin"
+  ],
+  "additions": 520,
+  "deletions": 5084
+ }
+]

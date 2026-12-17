@@ -1,0 +1,571 @@
+[
+ {
+  "url": "https://github.com/sunshaoxuan/bobuy/pull/150",
+  "repo": "sunshaoxuan/bobuy",
+  "user": "sunshaoxuan",
+  "app": null,
+  "head": "issue-133-category-tree-admin",
+  "title": "\u540e\u53f0\u5206\u7c7b\u6811\u7ba1\u7406\u4e0e\u5546\u54c1\u4e3b\u6863\u5206\u7c7b\u6811\u9009\u62e9\u5668",
+  "body": "\u7c7b\u6811\u7ba1\u7406\u4e0e\u4e3b\u6863\u9009\u62e9\u5668\n\n- \u660e\u786e\u6309\u94ae\u65b0\u589e\u3001\u6539\u540d\u3001\u4e0a\u79fb/\u4e0b\u79fb\u3001\u79fb\u52a8\u548c\u5220\u9664\uff08\u4e0d\u4f7f\u7528\u62d6\u62fd\uff09\u3002\n- \u8282\u70b9\u9ed8\u8ba4\u6309\u540c\u4e00\u5c42\u7ea7\u5546\u54c1\u6570\u91cf\u6392\u5e8f\uff1b\u7ba1\u7406\u5458\u8c03\u6574\u8fc7\u7684\u987a\u5e8f\u4f1a\u4fdd\u7559\u3002\n- \u6539\u540d\u6216\u79fb\u52a8\u65f6\u5546\u54c1\u81ea\u52a8\u8ddf\u968f\uff0c\u4e0d\u4e22\u5931\u3001\u4e0d\u4e0b\u67b6\u3002\n- \u975e\u7a7a\u8282\u70b9\u548c\u7cfb\u7edf\u300c\u672a\u5f52\u7c7b\u300d\u8282\u70b9\u7981\u6b62\u5220\u9664\u3002\n- \u5546\u54c1\u4e3b\u6863\u300c\u5546\u54c1\u5206\u7c7b\u300d\u4e3a\u6811\u9009\u62e9\u5668\uff0c\u5c55\u793a\u5e76\u4fdd\u5b58\u4e00\u6761\u5b8c\u6574\u4e3b\u8def\u5f84\uff0c\u5141\u8bb8\u4fdd\u6301\u672a\u5f52\u7c7b\u3002\n\n## \u5bfc\u5165\uff08\u5bf9\u9f50 2026-11-15 \u665a\u95f4\u5b9a\u7a3f\uff09\n\n- \u63a5\u53d7\u8fd0\u8425 CSV \u8868\u5934 `SKU`\u3001`costco\u5206\u7c7b\u8def\u5f84`\u3001`\u8def\u5f84\u6765\u6e90`\uff0c\u5e76\u4fdd\u7559\u65e2\u6709\u4e2d\u82f1\u6587\u522b\u540d\uff1b\u63d0\u4f9b\u53ef\u4e0b\u8f7d\u4e2d\u6587\u6a21\u677f\u3002\n- \u8def\u5f84\u5206\u9694\u7b26\u540c\u65f6\u63a5\u53d7\u534a\u89d2 `>` \u4e0e\u5168\u89d2 `\uff1e`\u3002\n- \u4e09\u6863\u6765\u6e90\u8bb0\u5165\u5ba1\u8ba1\u548c\u5546\u54c1\uff1a\u300c\u5b98\u7f51\u9762\u5305\u5c51\uff08\u539f\u6587\uff09\u300d\u300c\u63a8\u5b9a\uff08\u5b98\u7f51\u65e0\u53ef\u7528\u9762\u5305\u5c51\uff09\u300d\u300c\u63a8\u5b9a\uff08\u5b98\u7f51\u65e0\u9875\u9762\uff09\u300d\u3002\u4e0d\u518d\u628a\u300c\u5f85\u6838\u300d\u5f53\u4f5c\u5e38\u89c4\u672a\u5206\u914d\u6863\u3002\u63a8\u5b9a\u8def\u5f84\u5982\u9700\u8c03\u6574\uff0c\u5fc5\u987b\u56de\u5217 SKU + \u539f\u8def\u5f84 + \u65b0\u8def\u5f84\uff0c\u4e0d\u5f97\u9759\u9ed8\u6539\u3002\n- \u652f\u6301\u63a8\u8fdf/\u6392\u9664 SKU \u6e05\u5355\uff0c\u9ed8\u8ba4\u63a8\u8fdf C \u7ec4 9 \u4ef6\uff0c\u5176\u4f59\u53ef\u5148\u884c\uff1b\u88ab\u63a8\u8fdf\u5546\u54c1\u4fdd\u6301\u5f53\u524d\u5206\u7c7b\u4e14\u4ecd\u53ef\u89c1\u3002\n- \u5f85\u5ba1\u540d\u79f0\u5bf9\u7167\u6587\u4ef6 `ops-reviewed-names.json` \u5df2\u843d\u5730\u683c\u5f0f\uff08\u5f53\u524d entries \u4e3a\u7a7a\uff0c\u7b49\u5f85\u8fd0\u8425 CSV \u4e0e\u5ba1\u6838\uff09\u3002\u524d\u53f0\u5c06\u4f7f\u7528\u5ba1\u6838\u540e\u7684\u7b80\u4f53\u4e2d\u6587\uff1b\u65e5\u6587\u539f\u540d\u7559\u5728\u540e\u53f0\uff0c`ja-JP` \u4f7f\u7528\u65e5\u6587\u3002\u4e0d\u7f16\u9020\u5206\u7c7b\u3001\u4e0d\u6293\u53d6 costco.co.jp\u3002\n- \u751f\u4ea7\u5bfc\u5165\u987b\u7531\u8fd0\u8425\u5728\u540e\u53f0\u9884\u89c8\u5e76\u786e\u8ba4\uff0c\u672c PR \u4e0d\u5728\u751f\u4ea7\u6267\u884c\u5bfc\u5165\u3002",
+  "labels": [],
+  "authors": [
+   "Parker Sun <sunsx@sina.com>",
+   "sunshaoxuan"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\u540e\u53f0\u5206\u7c7b\u6811\u7ba1\u7406\u4e0e\u5546\u54c1\u4e3b\u6863\u5206\u7c7b\u6811\u9009\u62e9\u5668",
+   "\u5b8c\u6210\u540e\u53f0\u5206\u7c7b\u6811\u7ba1\u7406\u3001\u4e3b\u6863\u6811\u9009\u62e9\u5668\uff0c\u5e76\u652f\u6301\u4e2d\u6587\u5bfc\u5165\u8868\u5934\u548c\u6a21\u677f",
+   "\u5206\u7c7b\u6811\u9ed8\u8ba4\u6309\u5546\u54c1\u6570\u6392\u5e8f\uff0c\u5bfc\u5165\u652f\u6301\u63a8\u5b9a/\u6700\u63a5\u8fd1\u8def\u5f84/\u5f85\u6838\u6807\u8bb0",
+   "\u5bfc\u5165\u5bf9\u9f50\u665a\u95f4\u5b9a\u7a3f\uff1a\u8fd0\u8425\u8868\u5934\u3001\u8def\u5f84\u6765\u6e90\u4e09\u6863\u3001C \u7ec4\u63a8\u8fdf\u548c\u5f85\u5ba1\u8bd1\u540d\u5bf9\u7167",
+   "\u4fee\u590d\u5206\u7c7b\u6811\u5bfc\u5165\u6392\u5e8f\u3001\u5f85\u6838\u62e6\u622a\u3001\u8def\u5f84\u6765\u6e90\u6e05\u7406\u548c\u4e0a\u4f20\u6d4b\u8bd5 mock"
+  ],
+  "additions": 1837,
+  "deletions": 120
+ },
+ {
+  "url": "https://github.com/morluto/rea/pull/10873",
+  "repo": "morluto/rea",
+  "user": "morluto",
+  "app": null,
+  "head": "refactor/ghidra-file-classifier",
+  "title": "refactor(ghidra): classify Ghidra file failures through the shared provider classifier",
+  "body": " [ ] Material scope and authority questions are resolved, and any required maintainer scope decision covers the final diff.\n- [ ] The PR has one focused outcome and the title follows `type(scope): outcome`.\n- [ ] Related issue is linked, or the reason for not linking one is stated above.\n- [ ] Tests cover changed observable behavior and meaningful failure paths.\n- [ ] Owning docs, contracts, and generated metadata are updated where needed.\n- [ ] User-visible CLI/MCP changes include representative output.\n- [ ] I checked the final diff for secrets, unrelated cleanup, and unsupported claims.\n\n\n\n",
+  "labels": [
+   "area: providers",
+   "provider: ghidra"
+  ],
+  "authors": [
+   "morluto",
+   "morluto <76467478+morluto@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(pcap): report a refused tool launch as an unavailable tool",
+   "refactor(process): classify owned command outcomes through one owner",
+   "refactor(process): classify Java and adb launch refusals with the shared owner (#10598)",
+   "fix(pcap): preserve command launch attribution",
+   "Merge remote-tracking branch 'origin/fix/launch-refusal-classifier' into HEAD"
+  ],
+  "additions": 4070,
+  "deletions": 2450
+ },
+ {
+  "url": "https://github.com/MedioCritasVT/CrystalCove/pull/35",
+  "repo": "MedioCritasVT/CrystalCove",
+  "user": "MedioCritasVT",
+  "app": "chatgpt-codex-connector",
+  "head": "feature/portal-real-chatgpt-codex-bridge-20261114",
+  "title": "Portal: real ChatGPT & Codex bridge with personal GitHub fork handoff",
+  "body": "browser session. This is a working, first-party **launch and handoff** integration, not silent cross-site automation. The user signs in and selects their repository in real Codex; Codex handles source edits and PRs. Existing experimental custom assistant/OAuth source remains in the repo for now but is **not used by the visible Develop bridge**, which requires no API key or custom OAuth app registration.\n\n### Verification\nCI will test the native Portal and real-browser navigation; end-to-end Codex account authorization requires a user's real account and GitHub permissions and is not part of CI.",
+  "labels": [],
+  "authors": [
+   "MedioCritasVT",
+   "MedioCritasVT <jeremiah19987@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Build real ChatGPT/Codex/GitHub launch bridge with local fork and handoff preferences",
+   "Style compact real-service development bridge with accessible spacing",
+   "Replace imitation assistant iframe with genuine ChatGPT/Codex/GitHub gateway",
+   "Serve static real-service bridge without OAuth or model API dependencies",
+   "Test real ChatGPT/Codex links, selected fork handoff and preserved updater in Chromium"
+  ],
+  "additions": 485,
+  "deletions": 149
+ },
+ {
+  "url": "https://github.com/CorbanuCore/CorbanuTerminal/pull/2214",
+  "repo": "CorbanuCore/CorbanuTerminal",
+  "user": "IridiumMaster",
+  "app": null,
+  "head": "sync-s4a/small",
+  "title": "Upstream sync S4a: Corbanu installer for TUI updates; hide the public-stable daemon install",
+  "body": "uses a stray request. Tests and snapshots updated (one new test); `cli/tests/worktree.rs` now opens `/daemon`, checks the menu and quits instead of handing off a public-stable update (that handoff already failed after D564), and asserts no `codex.daemon.update` metric.\n- Snapshots `update_prompt_modal` and `standalone_unix_update_available_history_cell_snapshot` are hand-resolved (the TUI can't compile on the sync branch yet); the compile pass re-accepts them after reading the diff.\n\nNot compiled or tested (TUI depends on codex-core, which doesn't build on the sync branch yet); rustfmt clean.\n",
+  "labels": [],
+  "authors": [
+   "IridiumMaster",
+   "IridiumMaster <travis.godwin.good@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Upstream sync S4a: Corbanu installer for TUI updates; hide the public-stable daemon install"
+  ],
+  "additions": 109,
+  "deletions": 325
+ },
+ {
+  "url": "https://github.com/CorbanuCore/CorbanuTerminal/pull/2208",
+  "repo": "CorbanuCore/CorbanuTerminal",
+  "user": "IridiumMaster",
+  "app": null,
+  "head": "sync-s4c2/d563-d564",
+  "title": "Upstream sync: D563/D564 provisional \u2014 login-issuer override debug-only; daemon self-update off (pending Travis) \u2014 secur",
+  "body": "tests (`SELF_UPDATE_ENABLED = cfg!(test)`): a scheduled check is skipped with the updater left running, and a requested update, restore or migration is refused with a reason before anything is downloaded (`fetch_installer_script` is the single download point). Tests keep covering the mechanism; a new unit test covers the gate.\n\nIf Travis chooses otherwise: D563 \u2192 drop the two `cfg(debug_assertions)` lines; D564 \u2192 set `SELF_UPDATE_ENABLED` to true (or repoint `INSTALL_URL`).\n\nTesting: these crates can't compile on the sync branch yet; rustfmt clean. Ledger notes added to the two resolved rows.\n",
+  "labels": [],
+  "authors": [
+   "IridiumMaster",
+   "IridiumMaster <travis.godwin.good@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Upstream sync: D563/D564 provisional \u2014 login-issuer override debug-only again; daemon self-update of",
+   "D564 review r1 (#2208): a scheduled check is skipped and the updater stays up, so the daemon stays b"
+  ],
+  "additions": 63,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/tofutools/tclaude/pull/4354",
+  "repo": "tofutools/tclaude",
+  "user": "GiGurra",
+  "app": null,
+  "head": "ci-smoke-warm-cache",
+  "title": "CI: warm the sandbox v2 smoke from the agentd build snapshot; stop pinned clients at their window",
+  "body": "ocess check, with a throwaway test (not committed):\n  - a detached `sleep` that outlives its parent is reported;\n  - a clean exit reports nothing.\n\nCold review: done, by a fresh in-harness Claude Code subagent (not a tclaude peer) given the diff and the Background / Purpose above. No blocking defects in the action refactor, output wiring, nested action, `vars.RUN_RACE` or process-group handling. It raised that the effective audit window shrank in commit 2, which the lead also put on hold. Investigated above and fixed in commit 3.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "GiGurra",
+   "Johan Kj\u00f6lhede <1761299+GiGurra@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "CI: warm the sandbox v2 smoke from the agentd test build snapshot",
+   "test: stop the whole pinned client when its evidence window ends",
+   "test: audit the pinned Codex client to its own exit, not a 10s cut"
+  ],
+  "additions": 153,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/CorbanuCore/CorbanuTerminal/pull/2195",
+  "repo": "CorbanuCore/CorbanuTerminal",
+  "user": "IridiumMaster",
+  "app": null,
+  "head": "sync-s4c/b1",
+  "title": "Upstream sync S4c (1/5): app-server-client, -daemon, -transport conflicts",
+  "body": " PR: `unix_socket_tests.rs` uses `anyhow` without a dev-dependency (already on the sync branch; that file is in main merge #3's write set, so it is left for after #2176). `app-server-client` can't be checked until the `app-server` rows land (later batches). Tests: none run (S2 tests are deferred to the compile pass).\n\n**Not changed, noted for the record**: the daemon updater's `INSTALL_URL` is `chatgpt.com/codex/install.sh` on `main` too (pre-existing; listed for Travis in the S4c result).\n\nExpected-red checks: marker-blocked crates/format and the known #2051/#2143 lanes, as on every sync PR.\n",
+  "labels": [],
+  "authors": [
+   "IridiumMaster",
+   "IridiumMaster <travis.godwin.good@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Upstream sync S4c: app-server-client, -daemon and -transport conflicts (upstream structure, Corbanu ",
+   "S4c: app-server-transport compile fixes (Corbanu's #857 status publishing for upstream's new reconne",
+   "S4c ledger: 11 app-server-client/-daemon/-transport rows resolved",
+   "S4c: rustfmt (module order in remote_control/tests.rs)"
+  ],
+  "additions": 163,
+  "deletions": 1310
+ },
+ {
+  "url": "https://github.com/chunhee-work/mrm/pull/2",
+  "repo": "chunhee-work/mrm",
+  "user": "chunhee-work",
+  "app": "claude",
+  "head": "claude/project-thread-i9a7m8",
+  "title": "Add loop:codex and loop:ui for the Autopilotclaim website (web/)",
+  "body": "json` does not exist yet.\n- `docs/fix-loop.md` (Chinese) lists what is needed.\n\n## Not done yet (needs the owner)\n- Secrets still missing: `FIX_LOOP_TOKEN`, and `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`. Variables: `FIX_LOOP_ENABLED=true`, `PLAN_REVIEW_ENABLED=true`.\n- Connect Codex (chatgpt.com/codex) to chunhee-work/mrm.\n- `loop-ui` is untested until `web/` is ported into this repo (another thread); the public page list may need adjusting then.\n- Workflows only run once this is merged to `main`.\n\n---\n_Generated by [Claude Code](https://claude.ai/code/session_01TddpVdNiwzKsDAmNsQo4cL)_",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Add loop:codex, loop:ui and plan-review workflows, scoped to web/"
+  ],
+  "additions": 1265,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Crnobog9527/shotviva/pull/666",
+  "repo": "Crnobog9527/shotviva",
+  "user": "Crnobog9527",
+  "app": null,
+  "head": "chore/codex-review-by-risk",
+  "title": "ci: Codex reviews by risk; unresolved Codex findings fail a check",
+  "body": "er (not done here)\n1. Codex settings (chatgpt.com/codex \u2192 Settings \u2192 Code review \u2192 this repo): turn **off** automatic reviews on PR open. Until this is done, Codex keeps reviewing every PR on open.\n2. Settings \u2192 Branches \u2192 `main` \u2192 Required status checks: add `Codex findings`.\n\n## Verification\n- `vitest run --project unit scripts/ci/codex-review.test.ts`: 8 passed; `eslint scripts/ci`: clean.\n- `codex-findings.mjs` run locally (read-only) on #659, #660 and #658 gives the expected verdicts.\n\nRisk: tier 2 (CI and AGENTS.md only).\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n",
+  "labels": [],
+  "authors": [
+   "Crnobog9527",
+   "Crnobog9527 <crnobog2025@outlook.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "ci: Codex reviews by risk, and its open findings block the merge",
+   "ci(codex-review): re-run on review comments; review threads are not a workflow trigger",
+   "ci(codex-review): drop the bot request (Codex ignores bots); list outdated findings; won't-fix path",
+   "ci(codex-review): address Codex's review of #666",
+   "ci(codex-review): after asking Codex, re-run the head's findings check so it waits for the review"
+  ],
+  "additions": 553,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/davidalexandrovich/claude-control-room/pull/38",
+  "repo": "davidalexandrovich/claude-control-room",
+  "user": "dsaidof",
+  "app": null,
+  "head": "agent_usage",
+  "title": "Show Codex usage beside Claude's, and add Ollama as a coding agent",
+  "body": "**Demo in Chrome:** the usage card, the hint line, and the folded chip (\"Work 42% \u00b7 Personal 12% \u00b7 Codex 34%\").\n- **Installed build:** the snapshot reports Codex Team Week 0%, and Ollama shows as installed.\n\n## Known limits\n- Gemini, Cursor, Kimi and Ollama cloud keep usage on their side. The card points there and shows no numbers.\n- Two Ollama consoles share the server the first one started. Closing the first stops it for both.\n- The `chatgpt.com/codex/settings/usage` and `ollama.com/settings` links weren't opened to check them.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [],
+  "authors": [
+   "dsaidof",
+   "dsaidof <dvir.saidof@sojoindustries.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Show Codex's limits beside Claude's, say where the other agents keep theirs, and add Ollama"
+  ],
+  "additions": 372,
+  "deletions": 20
+ },
+ {
+  "url": "https://github.com/IvanKhramov/notetaker/pull/49",
+  "repo": "IvanKhramov/notetaker",
+  "user": "IvanKhramov",
+  "app": null,
+  "head": "flant-install-cli",
+  "title": "feat(app): install Claude Code and Codex CLI from the app",
+  "body": "ure the last lines of the installer output are shown in the card. After success the CLI is looked up again and the login button appears.\n- `%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin` is added to the CLI search on Windows (the standalone Codex install directory).\n- Release 0.25.0, CHANGELOG section added.\n\nChecked on Linux: fmt, clippy, 437 tests, including the command line built for each CLI and the runner (success, failure output, timeout) with stub scripts, and the rendered card. Not verified: an actual run of the vendors' installers, and the Windows PowerShell branch, which only CI compiles.",
+  "labels": [],
+  "authors": [
+   "Ivan Khramov <ivan.khramov@flant.com>",
+   "IvanKhramov"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(app): install Claude Code and Codex CLI from the app",
+   "test(llm): run the installer runner test on Unix only"
+  ],
+  "additions": 220,
+  "deletions": 39
+ },
+ {
+  "url": "https://github.com/unununnnn/yopo-restart/pull/126",
+  "repo": "unununnnn/yopo-restart",
+  "user": "unununnnn",
+  "app": null,
+  "head": "restart-codex/c15-research-index-refresh",
+  "title": "\u7968 C15\uff1a\u5237\u65b0 research \u7d22\u5f15\uff0c\u68c0\u67e5\u6539\u4e3a\u5408\u5165\u524d\u63d0\u793a",
+  "body": "\u65a5\u7684 `--hint`\uff1b\u7f3a\u5931\u6216 stale \u65f6 stderr \u8b66\u544a\u5e76\u9000\u51fa 0\uff1b`--check` \u4ecd\u4e3a\u975e\u96f6\n- `tests/test_research_index.py`\uff1a\u9501\u5b9a hint \u5728\u6700\u65b0/\u7f3a\u5931/stale \u4e0b\u7684\u9000\u51fa\u7801\u4e0e\u8b66\u544a\n\n`scripts/research_index.py` \u900f\u4f20\u53c2\u6570\uff0c\u65e0\u9700\u6539\u52a8\u3002\n\n## \u68c0\u67e5\n\n- \u5237\u65b0\u524d `python3 scripts/research_index.py --check`\uff1a\u9000\u51fa\u7801 1\uff08stale\uff09\n- \u5237\u65b0\u540e `--check`\uff1a\u9000\u51fa\u7801 0\n- \u5237\u65b0\u540e `--hint`\uff1a\u9000\u51fa\u7801 0\uff08\u7d22\u5f15\u6700\u65b0\uff0c\u65e0\u8b66\u544a\uff09\n\n## \u56de\u5f52\uff08targeted pytest\uff09\n\n\u547d\u4ee4\uff1a`/workspace/yopo-restart/.venv/bin/python -m pytest -q tests/test_research_index.py tests/test_results_index.py`\n\n- \u9000\u51fa\u7801 0\n- **9 passed** in 0.59s\uff08\u5899\u949f 0.77s\uff09\n  - `tests/test_research_index.py`\uff1a5 passed\n  - `tests/test_results_index.py`\uff1a4 passed\n- failed=0, errors=0, skipped=0\n\nHEAD\uff1a`41b6afe`\n",
+  "labels": [],
+  "authors": [
+   "unununnnn",
+   "unununnnn <107021589+unununnnn@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\u7968 C15\uff1a\u5237\u65b0 docs/research \u7d22\u5f15",
+   "\u7968 C15\uff1aresearch \u7d22\u5f15\u68c0\u67e5\u6539\u4e3a premerge \u4e4b\u5916\u7684\u63d0\u793a"
+  ],
+  "additions": 51,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/SciML/SciMLBenchmarks.jl/pull/1969",
+  "repo": "SciML/SciMLBenchmarks.jl",
+  "user": "github-actions[bot]",
+  "app": null,
+  "head": "update/Surrogates/2026-11-14-43564178135",
+  "title": "Updated Surrogates for benchmarks",
+  "body": "This automated dependency refresh should be ignored until reviewed by @ChrisRackauckas.\n\nVerification:\n\n- `Pkg.update()` completed for `benchmarks/Surrogates`.\n- `Pkg.precompile(; strict = true)` completed for the updated environment.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\nhttps://chatgpt.com/codex/tasks/01a03a17-ad6f-7131-82fc-d0fd57ea6512",
+  "labels": [],
+  "authors": [
+   "Harsh Singh <143034341+singhharsh1708@users.noreply.github.com>",
+   "singhharsh1708"
+  ],
+  "trailers": [
+   "Co-Authored-By: Chris Rackauckas <accounts@chrisrackauckas.com>",
+   "Co-Authored-By: Claude <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Updated Surrogates on 2026-11-14"
+  ],
+  "additions": 315,
+  "deletions": 238
+ },
+ {
+  "url": "https://github.com/thanhtuyen662002/DubFlow/pull/831",
+  "repo": "thanhtuyen662002/DubFlow",
+  "user": "thanhtuyen662002",
+  "app": "claude",
+  "head": "agent/issue-829-targeted-evidence",
+  "title": "Stage 2 (#815): targeted evidence ADR-0057 and bounded offline feasibility",
+  "body": "8`, `e6d000f`, `234a159` (A = B each), `a41ccef` and `db1c6d5` (one run each): see run record \u00a716.\n- Hygiene scan of the docs: e-mail 0, key-like strings 0, local paths 0, no narration sentences, no provider or model names.\n\n## Not in this PR\n- no production planner, engine, app, contract or workflow change\n- no new model or embedding\n- no real vision calls and no provider cost\n- no stable release and no Phase 4\n\n## Hard dependencies\n#828 (merged)\n\n## Soft dependencies\n#815\n\n\n---\n\nhttps://claude.ai/code/session_01NqjhRGoZXYPxn2wJT4vG1e\n\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+  "labels": [],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "test(longform): offline targeted-evidence harness E1-E5 (#815, local, not pushed)",
+   "Merge main into agent/issue-815-targeted-evidence",
+   "test(longform): pre-register the targeted-evidence decision at c60ab02",
+   "test(longform): fail closed on unverifiable pre-registration, label the batch from the gate, keep pa",
+   "docs(#815): ADR-0057 (Proposed), targeted-evidence feasibility report, Stage 2 run record, Phase 4 r"
+  ],
+  "additions": 8377,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/ruslantrachuk/dark-factory/pull/132",
+  "repo": "ruslantrachuk/dark-factory",
+  "user": "ruslantrachuk",
+  "app": null,
+  "head": "feat/feed-codex-session",
+  "title": "feat(feed): the way into a project's Codex session; Agents on the status page",
+  "body": " The page gives the resume command and names the ChatGPT app's Remote list.\n- The session is the newest TUI rollout, not the newest rollout: an unattended `codex exec` run is not a place the owner goes into.\n- Broker roles are matched to a project by the `<project>/` prefix of the role name.\n\n## Open questions\n- Whether `codex://threads/<id>` opens a server thread in the Mac desktop app when it is connected to that host \u2014 unverified; the native apps could try it on the Mac.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01CPXHp8zrBrR7uP4Jn7bXec\n",
+  "labels": [],
+  "authors": [
+   "ruslantrachuk",
+   "ruslantrachuk <trachuk@gmail.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "feat(feed): the way into a project's Codex session; who works on it on the status page"
+  ],
+  "additions": 134,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/ptr727/ProjectTemplate/pull/4162",
+  "repo": "ptr727/ProjectTemplate",
+  "user": "ptr727",
+  "app": null,
+  "head": "codex-windows-install",
+  "title": "Install Codex from Its Windows Installer and Consolidate opencode 2 into One Managed Copy",
+  "body": "; $h.Managed'`.\n\nThe sixteenth pass's findings were fixed in b22de459 and cf2f9526. A third was declined: a scheduled Linux run judges strays on its own PATH, where `~/.opencode/bin` is appended. A copy genuinely ahead of it there is reported with its removal, and nothing fails silently or destructively, so `GOVERNANCE.md` \"Trust Boundaries and Hardening Effort\" gives it no further code.\n\nLater passes' findings were fixed through 84b50e33, and the twenty-first pass over the final head raised none. No local-review finding is open.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+  "labels": [
+   "script",
+   "comments"
+  ],
+  "authors": [
+   "Pieter Viljoen <ptr727@users.noreply.github.com>",
+   "ptr727"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Install Codex from Its Windows Installer and Consolidate opencode 2 into One Managed Copy",
+   "State opencode's Managed Copy in the Host Setup Agent Tools Contract",
+   "Check the Managed Install Before Removing a Stray Copy and Upgrade a Copy That Stays",
+   "Upgrade a Stray Copy by the Package Name That Owns It and Confirm the Managed Install Landed",
+   "Read the Copy That Stays Again After a Consolidation and Check npm's Prefix Before an npm Removal"
+  ],
+  "additions": 832,
+  "deletions": 249
+ },
+ {
+  "url": "https://github.com/unununnnn/yopo-restart/pull/108",
+  "repo": "unununnnn/yopo-restart",
+  "user": "unununnnn",
+  "app": null,
+  "head": "restart-codex/c11-experiment-migrate",
+  "title": "\u7968 C11\uff1a\u5c06 e-c5b-track-clearance \u4e0e e-b4-peer-diag \u8fc1\u5165 experiment.py",
+  "body": "6466 |\n| `e-b4` seed 0 stderr | 156 B | 156 B | \u662f | \u662f | \u2014 |\n| `e-b4` seed 1 JSON/stdout | 578 B | 580 B | \u5426 | \u662f | \u4ec5 `wall_time_s`\uff1a21.5778097729999 \u2192 22.458670744999836 |\n| `e-b4` seed 1 stderr | 156 B | 156 B | \u662f | \u662f | \u2014 |\n\n\u4eff\u771f\u7ed3\u679c\u672c\u8eab\u672a\u53d8\uff1aC5b seed 0 `SUCCESS` / `GOAL_REACHED_AND_HELD`\uff0c`sim=13.49`\uff0c\u6811\u51c0\u7a7a 0.49069727714856354\uff1bseed 1 `COLLISION` / `uav0:TRUTH_POSITION`\uff0c`sim=4.40`\uff0c\u6811\u51c0\u7a7a 0.5047780007150353\u3002B4 \u4e24\u7c92\u5747\u4e3a `COLLISION` / `uav1-uav2:INTER_DRONE`\uff0cseed 0 \u673a\u95f4 0.634219779248544\u3001\u969c\u788d 0.4859080246592406\u3001`sim=2.6`\uff0c`plan_codes.OK=26`\uff1bseed 1 \u673a\u95f4 0.6385215340050958\u3001\u969c\u788d 0.5310726840912887\u3001`sim=2.61`\uff0c`plan_codes.OK=27`\u3002\n",
+  "labels": [],
+  "authors": [
+   "unununnnn",
+   "unununnnn <107021589+unununnnn@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\u7968 C11\uff1a\u5c06 e-c5b-track-clearance \u4e0e e-b4-peer-diag \u8fc1\u5165 experiment.py"
+  ],
+  "additions": 48,
+  "deletions": 22
+ },
+ {
+  "url": "https://github.com/unununnnn/yopo-restart/pull/107",
+  "repo": "unununnnn/yopo-restart",
+  "user": "unununnnn",
+  "app": null,
+  "head": "restart-codex/c12-research-index",
+  "title": "\u7968 C12\uff1a\u4e3a docs/research \u751f\u6210\u7d22\u5f15\u4e0e\u68c0\u67e5\u811a\u672c",
+  "body": " `python3 scripts/results_index.py --check`\uff1a\u9000\u51fa\u7801 0\n- `git diff origin/main -- docs/results/`\uff1a\u7a7a\n- `scripts/results_index.py` \u9ed8\u8ba4\u626b\u63cf\u8f93\u51fa\u4e0e `origin/main:docs/results/INDEX.md` \u9010\u5b57\u8282\u76f8\u540c\uff081506 bytes\uff09\n\nPytest\uff08`/workspace/yopo-restart/.venv/bin/python -m pytest`\uff09\uff1a**13 passed**\n\n- `tests/test_research_index.py`\uff1a3 passed\n  - `test_research_fields_ticket_rules_and_stable_sort`\n  - `test_research_check_current_missing_stale_and_byte_stable`\n  - `test_default_results_render_is_locked_byte_for_byte`\n- `tests/test_results_index.py`\uff1a4 passed\n- `tests/test_doc_links.py`\uff1a6 passed\uff08\u65b0\u5efa `docs/research/INDEX.md` \u672a\u7834\u574f\u6587\u6863\u76f8\u5bf9\u94fe\u63a5\u68c0\u67e5\uff09",
+  "labels": [],
+  "authors": [
+   "unununnnn",
+   "unununnnn <107021589+unununnnn@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\u7968 C12\uff1a\u4e3a docs/research \u751f\u6210\u7d22\u5f15\u4e0e\u68c0\u67e5\u811a\u672c"
+  ],
+  "additions": 167,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/unununnnn/yopo-restart/pull/106",
+  "repo": "unununnnn/yopo-restart",
+  "user": "unununnnn",
+  "app": null,
+  "head": "restart-codex/c13-check-scenes",
+  "title": "\u7968 C13\uff1a\u65b0\u589e scenes/*.json \u53ea\u8bfb\u7ed3\u6784\u6821\u9a8c\u811a\u672c check_scenes.py",
+  "body": "_e_6af6dd874aac832d89ebb04103d69286\n- \u5408\u5165 `origin/main`\uff08`0a6563f`\uff09\u540e\uff0c\u5728 box \u7528\u4ed3\u5e93 venv \u590d\u6838\uff1a`/workspace/yopo-restart/.venv/bin/python -m pytest tests/test_check_scenes.py -v` \u2192 **4 passed**\uff080 failed\uff09\u3002\n- \u5f53\u524d `scenes/` \u5b9e\u8dd1\uff1a\n  - \u9ed8\u8ba4\u6a21\u5f0f `python3 scripts/check_scenes.py`\uff1aexit **0**\uff0cstdout/stderr \u5747\u65e0\u8f93\u51fa\u3002\n  - \u4e25\u683c\u6a21\u5f0f `python3 scripts/check_scenes.py --strict`\uff1aexit **0**\uff0cstdout/stderr \u5747\u65e0\u8f93\u51fa\u3002\n  - **\u73b0\u6709 warning / \u4e0d\u5408\u683c\u98de\u884c\u5361\uff1a0 \u6761\u3002** \u626b\u63cf 38 \u4e2a `scenes/*.json`\uff0c\u5176\u4e2d\u98de\u884c\u5361\u7ed3\u6784\u5747\u5b8c\u6574\uff0c\u5176\u4f59\u51e0\u4f55/\u975e\u98de\u884c JSON\uff08\u5982 `*-scene.json`\u3001`ego-density-0{14,28,42}.json`\u3001`open-area.json`\u3001`formation-6-tiers.json`\uff09\u6309\u7ea6\u5b9a\u8df3\u8fc7\uff0c\u6ca1\u6709\u8bef\u62a5\u5408\u6cd5\u98de\u884c\u5361\u3002\n  - `git diff origin/main -- scenes/` \u4e3a\u7a7a\u3002",
+  "labels": [],
+  "authors": [
+   "unununnnn",
+   "unununnnn <107021589+unununnnn@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\u7968 C13\uff1a\u65b0\u589e scenes/*.json \u53ea\u8bfb\u7ed3\u6784\u6821\u9a8c\u811a\u672c check_scenes.py"
+  ],
+  "additions": 157,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/unununnnn/yopo-restart/pull/105",
+  "repo": "unununnnn/yopo-restart",
+  "user": "unununnnn",
+  "app": null,
+  "head": "restart-codex/c14-check-host-tools",
+  "title": "\u7968 C14\uff1a\u65b0\u589e\u4e3b\u673a\u5de5\u5177\u9884\u68c0\u811a\u672c check-host-tools.py",
+  "body": "/bin/python -m pytest tests/test_check_host_tools.py -v\n============================= test session starts ==============================\nplatform linux -- Python 3.12.15, pytest-9.1.1, pluggy-1.7.0\ncollected 3 items\n\ntests/test_check_host_tools.py::test_all_required_and_optional_tools_are_found PASSED\ntests/test_check_host_tools.py::test_missing_make_fails_and_names_it PASSED\ntests/test_check_host_tools.py::test_missing_optional_tools_are_skipped PASSED\n\n============================== 3 passed in 0.23s ===============================\n```\n\n`pytest tests/test_check_host_tools.py`\uff1a3 passed\uff0c\u9000\u51fa\u7801 0\u3002",
+  "labels": [],
+  "authors": [
+   "unununnnn",
+   "unununnnn <107021589+unununnnn@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "\u7968 C14\uff1a\u65b0\u589e\u4e3b\u673a\u5de5\u5177\u9884\u68c0\u811a\u672c check-host-tools.py"
+  ],
+  "additions": 93,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/TeoSlayer/shell.online/pull/350",
+  "repo": "TeoSlayer/shell.online",
+  "user": "artemiia",
+  "app": null,
+  "head": "blog/daily-2026-11-13",
+  "title": "Publish twenty-three blog guides dated 2026-11-13 to 2026-12-16, the newest on piping a diff into a shared codex exec ru",
+  "body": "/mcp` and no bearer), and all twenty-three covers show only invented values (the 2026-12-01 and 2026-12-13 covers draw `shell.example` links), including the QR patterns drawn on the 2026-11-17 and 2026-11-26 covers.\n\n- [x] No real share links, credentials, private terminal content or deployment secrets are included.\n- [x] User-facing docs and the changelog are updated, or I explain why no update is needed. An article needs no changelog entry.\n\n## Rollout\n\nWebsite only. The posts go live after the next deploy of the site.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n\n\n\n\n\n\n\n",
+  "labels": [],
+  "authors": [
+   "artemiia",
+   "artemiia <artemii@vulturelabs.com>"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "Publish a guide to self-hosting the shell.online accounts app behind your own sign-in",
+   "Publish a guide to answering a Codex Security scan's budget prompt from a phone",
+   "Publish a guide to resuming a Claude Code session on the same shell.online link",
+   "Publish a guide to fitting an Antigravity CLI swarm board to a phone screen",
+   "Publish a guide to opening a Claude Code session on a phone from a short terminal"
+  ],
+  "additions": 2793,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/sweatshop-ai/claude-boss/pull/150",
+  "repo": "sweatshop-ai/claude-boss",
+  "user": "tiroir",
+  "app": null,
+  "head": "fix/53b-boss-run-allowlist",
+  "title": "Ticket 53b: boss-run runs only an argument list it can see completely",
+  "body": ") and `test_boss_run.py`: every one of the 12 findings is refused by construction, and normal boss usage (gh `--body-file`, gh api reads, cp, mkdir, `systemctl --user status`, plain git) still passes.\n- SKILL.md, CHANGELOG, `--selftest`, reviewer prompt, ticket `.scratch/codex-down/issues/53b-boss-run-allowlist.md` (decisions on sed, ssh, git and the rest are justified there).\n\n## What you can no longer write inside `boss-run`\n\nAny shell syntax (`$`, backtick, `;`, `&`, `|`, `<`, `>`, globs, `~`, comments, heredocs). A pipe stays outside: `boss-run \u2026 -- gh pr view 5 | tail`.\n\nNo version bump.\n",
+  "labels": [],
+  "authors": [
+   "tiroir",
+   "tiroir <202564+tiroir@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Ticket 53b: boss-run runs only an argument list it can see completely, no shell",
+   "Ticket 53b, round 1: curl/wget/tar refused by name, gh/git probe after the APPROVE and on the comman",
+   "Ticket 53b: record review rounds 1 and 2 (round 2 fell back to Opus)",
+   "Ticket 53b: positive allowlist of programs, resolved from fixed directories, exec --; gh/git subcomm",
+   "Ticket 53b: the sandbox links each tool once (git was in TOOLS and in extra_tools)"
+  ],
+  "additions": 1243,
+  "deletions": 111
+ },
+ {
+  "url": "https://github.com/sweatshop-ai/claude-boss/pull/147",
+  "repo": "sweatshop-ai/claude-boss",
+  "user": "tiroir",
+  "app": null,
+  "head": "feat/52-opus-direct",
+  "title": "Ticket 52: boss_review.py --opus-direct (Opus pass without Codex for tests/docs-only PRs)",
+  "body": "y file is a test or narrow docs (boss_merge's own classification, shared via `files_problem`). Refuses with exit 5 and names the file on any other file or any doubt (no deploy list/test_paths, compare failed/truncated/no files). The round is the provisional Opus round rule 2 accepts, bound to the head, with no Codex attempt in attempts.jsonl, no tracker line and no health sync. The comment says it is a direct pass, not a fallback. `reviewer_chain.py` gains `--skip-codex`. Ticket: .scratch/codex-down/issues/52-review-opus-direct.md\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "tiroir",
+   "tiroir <202564+tiroir@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Ticket 52: boss_review.py --opus-direct runs the Opus pass without asking Codex for a tests/docs-onl",
+   "Ticket 52: the two signature-pinning tests know opus_direct and direct_model",
+   "Ticket 52: CI green, review recorded"
+  ],
+  "additions": 633,
+  "deletions": 60
+ },
+ {
+  "url": "https://github.com/sweatshop-ai/claude-boss/pull/146",
+  "repo": "sweatshop-ai/claude-boss",
+  "user": "tiroir",
+  "app": null,
+  "head": "fix/51-gate-review-followups",
+  "title": "Ticket 51: gate review-by-risk follow-ups (empty own files, required checks, rules 2 and 4 combine)",
+  "body": "Fixes the round-3 findings left open on PR 145 (ticket 50). Ticket: .scratch/codex-down/issues/51-gate-review-by-risk-followups.md.\n\n- Empty own-files list refused whatever the status (`pr-owns-nothing`, `compare-no-files` for diverged).\n- Rule 2 needs `required_checks` from the base's deploy.json to have succeeded; no key, no rule 2.\n- Rules 2 and 4 combine for a provisional GO on a docs/tests-only PR; waived still refuses.\n- %2F verified against GitHub: works; test added.\n- SKILL.md rules 2 and 4 match the code. No version bump.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "tiroir",
+   "tiroir <202564+tiroir@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Ticket 51: the gate refuses an empty own-files list, waits for the repo's required checks, and rules"
+  ],
+  "additions": 157,
+  "deletions": 20
+ },
+ {
+  "url": "https://github.com/sweatshop-ai/claude-boss/pull/145",
+  "repo": "sweatshop-ai/claude-boss",
+  "user": "tiroir",
+  "app": null,
+  "head": "feat/50-gate-review-by-risk",
+  "title": "Ticket 50: the merge gate learns review-by-risk rules 2 and 4",
+  "body": "Teaches boss_merge.py the owner's rules 2 and 4 from ticket 49. Decisions and follow-ups: .scratch/codex-down/issues/50-gate-learns-review-by-risk.md.\n\n- --merged-base-since SHA: live head = GO'd head + merge of base, PR's own files unchanged (three compares read from GitHub).\n- Provisional GO on a deploying base merges for a tests/docs-only PR with green check runs; waived, superseded and no-round still refuse.\n- Docs are narrow: README.md, CHANGELOG.md, docs/*.md; never SKILL.md/AGENTS.md/CLAUDE.md or agent-instruction dirs.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)",
+  "labels": [],
+  "authors": [
+   "tiroir",
+   "tiroir <202564+tiroir@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Ticket 50: the merge gate learns review-by-risk rules 2 and 4",
+   "Ticket 50: instruction files are never tests; all-skipped checks are not green",
+   "Ticket 50: rule 4 refuses a merge that changes the set of the PR's own files"
+  ],
+  "additions": 479,
+  "deletions": 17
+ }
+]

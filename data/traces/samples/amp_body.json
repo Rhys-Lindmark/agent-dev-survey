@@ -1,0 +1,570 @@
+[
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1242",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "same-computer-upload-1687",
+  "title": "Stream same-computer browser uploads without default caps",
+  "body": " its same-binding lease/timer after disconnect; no demonstrated auth/locality bypass. Tracked in [issue1711](https://github.com/Kosinkadink/comfy-vibe-station/issues/1711); frozen code unchanged.\n\nFresh LOW exact-head whole-feature [PASS](https://github.com/Kosinkadink/comfy-vibe-station/issues/1687#issuecomment-7293323424). Independently repeated real Chromium field/canvas/Board above-default acceptance, proof-disabled refusal and managed saved-cap refusal with valid lease; no large JS ArrayBuffer reads. Design and final exact-head hosted gates remain owner landing conditions; no auto-merge.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Read ordered pages across mount catalogs",
+   "Send selected mount roots with asset page requests",
+   "Allow asset collections to continue pages on scroll",
+   "Preserve mount scope and depth in asset collections",
+   "Browse mounted files with explicit scope and scroll continuation"
+  ],
+  "additions": 189,
+  "deletions": 40
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster/pull/1624",
+  "repo": "Kosinkadink/Dinkster",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "same-computer-upload-1687",
+  "title": "Stream same-computer browser uploads without default caps",
+  "body": "s now packaged in shared dinkster_security for both API and supervisor consumers; managed Home records still require the supervisor and are read only for a managed generation. Native import tests now require saved limits, including streamed result413 and no publication/source mutation. After rebuilding the contributor generation, all13 targeted cases passed. Format/lint and Linux/Windows type checks passed; fresh exact-head verification/security assessment and hosted gates pending. PR is frozen and ready for review; historical PASS is not approval of this new head. Frontend remains unchanged.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Add session-bound loopback upload proof",
+   "Bind local upload proof to trusted frontend listeners",
+   "Keep saved local upload caps within enabled ceilings",
+   "Trust automatic upload origins only for served frontends",
+   "Keep upload proof origins available without supervisor"
+  ],
+  "additions": 668,
+  "deletions": 66
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1241",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "remaining-native-help-1397",
+  "title": "Use shared help for remaining native title tooltips",
+  "body": "71b90d96a3c73e7dac664aa5e27887e37d17f2a591ddcb21d991-file.png)\n![Actual App queued output status](https://ampcode.com/user-content/artifacts/d2c9199d70846a1e01f1ed0623ab09230911466d9a13a90b8d003a82355b6788-file.png)\n\n## Remaining issue scope\n\nAcceptance 1 complete runtime file/line/kind/replacement inventory, acceptance 3 other confirmed native kinds, acceptance 4 recurrence guard including dynamic assignment/forwarding, and acceptance 6 gates on each remaining unit. Shared dropdown work and accepted verdicts are not regraded. Settings textarea remains separately owned. This issue stays open.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Use shared help for remaining intrinsic title tooltips"
+  ],
+  "additions": 10,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1240",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "hide-unavailable-queue-1698",
+  "title": "Hide unavailable Queue button in Add content",
+  "body": "Dark real-app pictures at 900px\n\nBefore, no targets:\n\n![Before: unavailable Queue button is dim](https://ampcode.com/user-content/artifacts/3c4e8dbdfa2c72905fab2744b0414259fe6903c8aff2d45e8628c4c1e3b2f3af-file.png)\n\nAfter, no targets:\n\n![After: unavailable Queue button is omitted](https://ampcode.com/user-content/artifacts/15f3ad1664cd27ec5230001c9d2f32f8374b9cf2fd23b84c954ab7c547cffd91-file.png)\n\nAfter, a target is available:\n\n![After: available Queue button is full-strength](https://ampcode.com/user-content/artifacts/b3c9585ab4459e1706ef1f2b74af5209bb6e123cb82ce3563c945750ba246505-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Hide the Add content queue button without targets"
+  ],
+  "additions": 67,
+  "deletions": 17
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1239",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "stop-trust-wording-1458",
+  "title": "Say only that a machine will be signed out when its trust is stopped",
+  "body": "hing else changes.\n\n## Picture\n\nDark, from the stop-trust end-to-end test at this head.\n\n![Stop trusting confirmation with the new sentence](https://ampcode.com/user-content/temporary-files/a3b9e9e7016f62392bd03b22d8cf8a5e9b094e8566c75344349635aa2ba8572a-stop-trust-confirmation.png)\n\n## Validation\n\nAt 1fbd4a2868d9ac6d9730409c1d603e8e4d73ff9f, pushed November 30, 2026, 1:20 PM Pacific, on 270K-Plus1L:\n- typecheck and the ui-strings check pass.\n- App unit tests: 1632 passed, 6 skipped. Component tests: 1166 passed.\n- The stop-trust end-to-end test, which asserts the confirmation text: 1 passed.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Say only that a machine will be signed out when its trust is stopped"
+  ],
+  "additions": 3,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1238",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "installation-rename-dialog-1694",
+  "title": "Rename installations with the shared project dialog",
+  "body": "rget merge-base diff: no product findings.\n\nFresh no-carry [final frontend PASS](https://github.com/Kosinkadink/comfy-vibe-station/issues/1694#issuecomment-7294416432) on accd8968aca3728a50d09f03e13bc45ffa6530b1: independent85/85 mounted,1/1 public Home API and real Home/browser both widths, transport/503 failure retention, all labels, project shared consumer and fresh Home restart persistence. No findings. Exact-head whole unit/native/screenshots/aggregate all green in [hosted run](https://github.com/Kosinkadink/Dinkster-Frontend/actions/runs/46528542396). No carry across the fixture update.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Allow renaming installations in the app",
+   "Merge target branch with screenshot build repair",
+   "Supply saved project installation in rename acceptance fixture"
+  ],
+  "additions": 125,
+  "deletions": 35
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster/pull/1623",
+  "repo": "Kosinkadink/Dinkster",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "installation-rename-dialog-1694",
+  "title": "Allow renaming installations through Home",
+  "body": "mat/lint/types/production build/unit subset); app types; full backend Ruff and pyright all pass. Real Home/Chromium rename at1440/390 passes selected current name, empty field error, trimmed Enter save, Escape cancel, menu toggle/outside/Escape/selection dismissal and list/detail/status/Projects name propagation.\n\nReviewed: full merge-base diff and callers for name validation, Home persistence ownership, project-dialog extraction, failure retention and refresh semantics. No findings. Shared dialog is consumed by both project and installation rename; no new primitive/styles or binding changes.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Allow renaming installations through Home"
+  ],
+  "additions": 70,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1237",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "assets-dock-fit-1690",
+  "title": "Keep Assets label and search inside the dock",
+  "body": "registry and temporary sockets inside owner-controlled roots.\n- Reviewed the two-file diff and shared picker selectors: no findings. All three product rules are Assets-only.\n\nFresh low no-carry [PASS for the exact head](https://github.com/Kosinkadink/comfy-vibe-station/issues/1690#issuecomment-7292129328). Every selected hosted check passed. Landed on feature/node-declaration as [dock containment squash](https://github.com/Kosinkadink/Dinkster-Frontend/commit/33a1209f32aaa4aafb2dd12f5d8e9abda8db0c3a); merged tree matches the reviewed head merged onto its actual target parent. Remaining: none.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Keep Assets mount label and search inside narrow dock"
+  ],
+  "additions": 26,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1236",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "runs-empty-finished-1697",
+  "title": "Show a quiet Runs panel before the first finished run",
+  "body": "le.png)\n\nAfter, one completed gradient run:\n![Finished run](https://ampcode.com/user-content/artifacts/67726b9093a995a6253315f804782435d0cc6ae4a27aff9dde6cc40aa9623942-file.png)\n\nAfter, search with no matches:\n![No matches](https://ampcode.com/user-content/artifacts/9e8e0145707827ed4071a00c71e452dab4cd42a69357615cbc1b3a8197a2acc0-file.png)\n\n\nFresh [LOW no-carry PASS](https://github.com/Kosinkadink/comfy-vibe-station/issues/1697#issuecomment-7292179491) at the frozen head, no product findings. Hosted ready-PR unit and native-startup checks are green; screenshot and fast completion are pending.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Hide finished Runs controls until a run exists",
+   "Keep an active whitespace search mounted",
+   "Merge target Runs scope behavior for Board evidence"
+  ],
+  "additions": 56,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1235",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "fix/1696-modal-context-assets",
+  "title": "Isolate model picker context fixtures from asset requests",
+  "body": "ted0 at this head. Guards, formatting, workspace semantic types including E2E, UI build and37targeted cases passed. Full unit log retains nonfatal warnings/other fixtures' loopback refusal output; zero context-fixture fetches is established by the separate guard, not a claim that all units are network-isolated. Fresh LOW and exact ready-state native/screenshots/fast/every-kept-unit gates, current-target merge check and guarded squash/tree proof remain before landing. Source/evidence/logs retained in owner lane lanes/modal-context-1696-20261130T2100Z. No whole1437/1092/main acceptance implied.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Isolate model picker context fixtures from asset requests"
+  ],
+  "additions": 3,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1234",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "number-error-wording-1695",
+  "title": "Use plain wording for invalid decimal values",
+  "body": "ror, coral border and ordinary label are clear with no clipping or overlap. ProductNumberInput and ProductSettingRow are unchanged; the adjacent Settings category controls remain ordinary shared settings primitives. The after picture was queued to the design thread before freeze.\n\nBefore:\n![Settings prior number wording](https://ampcode.com/user-content/artifacts/7b14af9bebbb5c43ea48ec9951640c369c650741fce4dda744aeb2ed98c232b0-file.png)\n\nAfter:\n![Settings plain number wording](https://ampcode.com/user-content/artifacts/51509974a88b47072e2403b18d7a5007886a3d5df8307bf6a0f1f8ea52e68a0d-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Use plain wording for invalid decimal values"
+  ],
+  "additions": 6,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1233",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "video-preview-wording-1691",
+  "title": "Use readable video preview timing and frame counts",
+  "body": "tree f47b45aacebd04d179cfc658e5f94b64fec9a781 exactly equals git merge-tree of the squash parent and verified head.\n\nEach sheet shows 1280 before/after, then 390 before/after.\n\n![At rest, no frame selected](https://ampcode.com/user-content/artifacts/be7c4c3cdefb9b965cc0f8c04f4ef3e6dff8d02983955fcb741a380c0363c6f8-file.png)\n\n![Frame selected](https://ampcode.com/user-content/artifacts/78c39d72237ae62f0df8e5fa3eaef801f3ee40a2380952670011b347d88ee6ac-file.png)\n\n![Estimated count](https://ampcode.com/user-content/artifacts/e7d91935570af22b7b1696f240a0251caf0bcda3105f6ed6594bb39f7038495b-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Use readable video preview timing and frame counts"
+  ],
+  "additions": 80,
+  "deletions": 46
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1232",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "in-node-error-surface-1692",
+  "title": "Keep in-node field errors on the hover surface",
+  "body": "e387227f2b1e7c01e0bf9922806e5-file.png)\n\n## Validation\n\nLesserRipperPC Linux, November 30, 2026; Node26.13.1 and pnpm11.28.8. Mounted regression passed. Full workspace units passed. Local ci:fast (format/lint/types/design/raw-controls/unit subset) and app production build passed. Native setup is rerunning after correcting the lane-local model preference format version; hosted native startup gates remain. Reviewed whole target-base diff and call sites: no findings. Fresh LOW verification and hosted gates run on the frozen exact head. No baseline images changed. Target feature/node-declaration.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Keep in-node field errors on the hover surface"
+  ],
+  "additions": 98,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1231",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "shared-asset-field-1534",
+  "title": "Add the shared asset choice field to the UI gallery",
+  "body": " diff, four published pictures, UI build/types/guards and affected102/102tests. [Ready whole-unit job](https://github.com/Kosinkadink/Dinkster-Frontend/actions/runs/46515770986/job/142191057356) is green on that exact head. Native startup and product screenshots are still running at13:25Pacific. No consumer completion or landing authorization; no retry or check weakening.\n\nAt13:35Pacific, exact-head readyCI46515770986 whole kept units, native startup and product screenshots all passed. Dependent format/lint/types/unit-subset job142198516955 is running, so overall CI is not yet declared green.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Add shared asset choice field presentation",
+   "Refit shortened asset names after bundled fonts load",
+   "Refresh controls gallery references for asset fields",
+   "Merge current target while preserving asset fields and menu motion",
+   "Keep filename controls usable without font loading APIs"
+  ],
+  "additions": 113,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1230",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "filled-gesture-refusal-1689",
+  "title": "Use neutral filled blocks for refused canvas gestures",
+  "body": "nter motion, menu toggle/Escape/outside focus, stale document/registry invalidation, one/nested reader insertion and single Undo, unchanged document/Problems/heights before choice, and four 1440/900 Run/minimap/zoom clearance placements. Edge and menu captures inspected; direct image review confirms a 6px gap above the minimap at 900 bottom. Mock API/event socket, real app/controller/pointer, no native execution. Dedicated Vite stopped after checks. Existing source/tests remain unchanged. Hosted native startup and full units now successful; product screenshots and fast gate still progressing.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Use neutral filled blocks for refused canvas gestures"
+  ],
+  "additions": 25,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster/pull/1622",
+  "repo": "Kosinkadink/Dinkster",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "home-planning-shutdown-1684",
+  "title": "Reap Home planning children before shutdown",
+  "body": "hutdown, concurrent setup/development planning and cooperative mutating cancellation/failure evidence. All selected hosted gates passed except the still-progressing required Linux tests; no auto-merge until that gate is green.\n\n\n## Remaining\n1. Fresh LOW verification of the added backend criterion and exact-head hosted checks, then policy-compliant backend landing.\n2. Normal tools publication and unchanged Desktop Windows Quit acceptance remain on the issue after this backend correction lands; this PR does not change Desktop pins, timeouts or assertions, and does not dispatch/rerun workflows.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Reap Home planning children before shutdown",
+   "Finish planning cleanup when request cancellation overlaps shutdown",
+   "Cover cancelled planning requests during Home shutdown",
+   "Cancel planning before waiting for the installation job lock"
+  ],
+  "additions": 140,
+  "deletions": 11
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1229",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "intel-driver-warning-1666",
+  "title": "Show Intel driver requirements in Set up warnings",
+  "body": "25cddad-file.png)\n![Unknown Intel at 1440](https://ampcode.com/user-content/artifacts/a2d3c4db0d1d024f87083d90e6f9b7393b8c7cb7038c4f65b781b3944f44ec1b-file.png)\n![Unknown Intel at 390](https://ampcode.com/user-content/artifacts/e502746102d126571a318cc5ea6dea0968fa2154600d2e3d641d029f88ddbc18-file.png)\n![Actual tool failure at 1440](https://ampcode.com/user-content/artifacts/6146a2ca114a5185101c1e9b636246e26bcccbf4f035be0439768f8babadc728-file.png)\n![Actual tool failure at 390](https://ampcode.com/user-content/artifacts/3f2efb602084c9cf4011dce1ec2ae8a973cfea975bf153ec4f0fccfefe7a9d05-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Show the Intel driver requirement in Set up warnings"
+  ],
+  "additions": 24,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/sourcegraph/terraform-aws-executors/pull/240",
+  "repo": "sourcegraph/terraform-aws-executors",
+  "user": "marcleblanc2",
+  "app": null,
+  "head": "marc/iam-policy-example",
+  "title": "Docs: Move and fix the example IAM policy to examples/iam-policy, update example hostnames",
+  "body": "on the `m` executors in marc-dev-aws ([marc-dev-aws#159](https://github.com/sourcegraph/marc-dev-aws/pull/159)): Terraform Cloud plan has no changes; a scip-go index job on `m` completed \u2705\n  - Bug on `main`, not in this PR: the docker mirror's IAM role and instance profile are hard-coded to `sourcegraph_executors_docker_mirror`, ignoring `resource_prefix` and `randomize_resource_names`, so a second mirror in the same account fails with `EntityAlreadyExists`. The test patched those two names locally\r\n\r\n## Amp threads\r\n\r\n- https://ampcode.com/threads/T-01a22d9a-d2d2-7797-9223-fc60eddacf47\r\n\r\n\r\n\n",
+  "labels": [],
+  "authors": [
+   "Marc <7050295+marcleblanc2@users.noreply.github.com>",
+   "Marc LeBlanc <7050295+marcleblanc2@users.noreply.github.com>",
+   "marcleblanc2"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "Move the example IAM policy to examples/iam-policy and fix it",
+   "Allow ec2:DescribeInstanceTypeOfferings for #234's availability zone check",
+   "Use sourcegraph.example.com as the example Sourcegraph URL",
+   "Merge branch 'main' into marc/iam-policy-example"
+  ],
+  "additions": 183,
+  "deletions": 120
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1228",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "fix/1328-audio-control-callers",
+  "title": "Align audio browser callers with compact controls",
+  "body": "t actionable-work wake November 30 at 16:15 Pacific, hourly only while remaining-failure attribution is independently doable, ending at original December 1 at 17:53:34 Pacific expiry.\n\nRemaining: 1. Acceptance 4 wider attributed browser failures and bounded repairs. 2. Acceptance 5 successful complete containing natural Full. 3. Acceptance 6 remaining declaration gates and user acceptance before main. No main landing, deployment, Full dispatch or rerun. Next: reconcile remaining failures against current source and owners before another piece. Owner waits: containing natural Full, no deadline.\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Align audio browser callers with accepted playback controls",
+   "Clear slider keyboard ring on pointer input"
+  ],
+  "additions": 12,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1227",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "picker-look-1685",
+  "title": "Correct file picker names, actions and narrow layout",
+  "body": "1ea29838ed858424cc24cd207-file.png)\n![Assets selected, 1440](https://ampcode.com/user-content/artifacts/c37bb9993d05578d1bb91790ac4cea103e874505f56adedef098be55e4b97734-file.png)\n![Assets selected, 390](https://ampcode.com/user-content/artifacts/cf26db031a09acaf386756393b3b7fddc538988311083417cd91cdafc167ac5f-file.png)\n![Assets Names, 1440](https://ampcode.com/user-content/artifacts/d0811afb4226b75456c5f487b7e75458c719606ee92b24b013c3a3f96fa80119-file.png)\n![Assets Names, 390](https://ampcode.com/user-content/artifacts/4b0adbf559c5b479c970842f238e96efe783dad080000056296f68457da8137a-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Read ordered pages across mount catalogs",
+   "Send selected mount roots with asset page requests",
+   "Allow asset collections to continue pages on scroll",
+   "Preserve mount scope and depth in asset collections",
+   "Browse mounted files with explicit scope and scroll continuation"
+  ],
+  "additions": 568,
+  "deletions": 52
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1226",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "administration-loading-1362",
+  "title": "Keep QA administration stable while reads finish",
+  "body": "b889e29544d0118dfa8212006-file.png)\n![Access refusal](https://ampcode.com/user-content/artifacts/627b0188387c4a7946f1a469dd27fe4bf0eebb4fe6343eb77a37ec07f4c16fc2-file.png)\n![Narrow settings](https://ampcode.com/user-content/artifacts/8b8fd304a13420d7976ccafcc47111f7867c09098568caafafe2d9d38082cf34-file.png)\n![Narrow loading](https://ampcode.com/user-content/artifacts/68d90935041c973726a61d27a15ae71603552a61b846d5afa683deb40c6aaebd-file.png)\n\nBefore:\n![Immediate loading before](https://ampcode.com/user-content/artifacts/baf8c04d7221db10b29b1892de2f6edbe1fdfafc16e61d473c240268f91c8bb2-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Keep administration stable while reads finish",
+   "Scope loading assertion to administration feedback",
+   "Hold administration recordings on their final answer",
+   "State administration access refusals directly"
+  ],
+  "additions": 533,
+  "deletions": 266
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1225",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "fix/1688-runs-scope-non-workflow",
+  "title": "Hide unavailable Runs scope choice on page tabs",
+  "body": "://ampcode.com/user-content/artifacts/387583ad7bc50810dd4c2c8dc97f247cec9442150b2cb0aa0a6bb32aab6227bd-file.png)\n\n### Board after\n\n![Board after](https://ampcode.com/user-content/artifacts/3134aa9751dec0bcfdb9eef417fe988bbb80143635aa6ff2631e2f8d7d426f1b-file.png)\n\n### Workflow after returning\n\n![Workflow after returning](https://ampcode.com/user-content/artifacts/48761617e0cba3083c6e197023e8461a70366069388c176dd8741814f1d35c32-file.png)\n\n### Templates after\n\n![Templates after](https://ampcode.com/user-content/artifacts/edbfdd7352e452fc040dcb2212f9d1cd012faf2c02833388a93ce6c0f6b3166b-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Hide Runs scope choice on non-workflow tabs",
+   "Prove Board run scope and workflow selection restoration",
+   "Refresh non-workflow Runs panel screenshots"
+  ],
+  "additions": 28,
+  "deletions": 18
+ },
+ {
+  "url": "https://github.com/lordavocado/Property-Data/pull/6",
+  "repo": "lordavocado/Property-Data",
+  "user": "lordavocado",
+  "app": "amp-for-github",
+  "head": "amp/agents-tagging-docs",
+  "title": "AGENTS.md: document AI tagging in orbs and the Supabase migration",
+  "body": "o-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Clarified that `npm run scrape` retrieves live Realtor.com data and that Python scripts should be run through Poetry.\n  * Added setup guidance for listing tagging, including the required API key, restarting the API after adding it, and ensuring an active tag exists.\n  * Separated the Supabase seed command from tagging instructions and documented its one-time migration requirements.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "Nichlas Kvist <nichlaskvistj@gmail.com>",
+   "lordavocado"
+  ],
+  "trailers": [
+   "Co-authored-by: Amp <amp@ampcode.com>"
+  ],
+  "msgs": [
+   "AGENTS.md: document AI tagging in orbs and the Supabase migration"
+  ],
+  "additions": 9,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/Kosinkadink/Dinkster-Frontend/pull/1224",
+  "repo": "Kosinkadink/Dinkster-Frontend",
+  "user": "Kosinkadink",
+  "app": null,
+  "head": "model-list-1686",
+  "title": "Use shared model list failures, search and Details controls",
+  "body": "ore these corrections. The matching corrected failure, no-match, Details and search states are above.\n\n![Before: joined folder failures above the search](https://ampcode.com/user-content/artifacts/312990828e4cbd9da78484ec19e4bf546de2b546726e76191d40d370e309c468-file.png)\n![Before: two-sentence no-match](https://ampcode.com/user-content/artifacts/c4080dd18636499b0bf8ac5d86df97070630fb576c82c01c0532bc25e8339e1f-file.png)\n![Before: browser Details marker and separate Refresh row](https://ampcode.com/user-content/artifacts/383d70b606c7b1e7f5e2406eb98c794dc49f452b8901fdaf00879674e4729b08-file.png)\n",
+  "labels": [],
+  "authors": [
+   "Jedrzej Kosinski <kosinkadink1@gmail.com>",
+   "Kosinkadink"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Read ordered pages across mount catalogs",
+   "Send selected mount roots with asset page requests",
+   "Allow asset collections to continue pages on scroll",
+   "Preserve mount scope and depth in asset collections",
+   "Browse mounted files with explicit scope and scroll continuation"
+  ],
+  "additions": 219,
+  "deletions": 60
+ },
+ {
+  "url": "https://github.com/tellahq/skills/pull/37",
+  "repo": "tellahq/skills",
+  "user": "happylinks",
+  "app": "amp-for-github",
+  "head": "short-motion-tools",
+  "title": "Short: use Tella Motion for graphics, fix clipped seams with trimToPause",
+  "body": " said \"a Tella Motion document\", so the editor agent never searched for the tools and fell back to text overlays.\n- `tella-short`:\n  - animated graphics are a field in the up-front form (on by default) and an item in the final check;\n  - step 11 loads `tella-motion-design` and the skill for each graphic;\n  - a clipped seam's new `trimToPauseBefore`/`trimToPauseAfter` words are cut when the line still says the same without them.\n\nThe `trimToPause*` seam fields ship in tella-fusion together with the vendored copy.\n\nAmp-Thread-ID: https://ampcode.com/threads/T-7ba25986-adc4-4aa9-8bc0-005405043252",
+  "labels": [],
+  "authors": [
+   "Amp <amp@ampcode.com>",
+   "ampagent"
+  ],
+  "trailers": [
+   "Co-authored-by: Michiel Westerbeek <michiel@tella.com>"
+  ],
+  "msgs": [
+   "Motion design: name the Tella Motion tools; Short: load the graphics skills",
+   "Short: cut a clipped seam's trimToPause words when the line doesn't need them",
+   "Short: animated graphics as a form field and a check",
+   "Steer graphics toward Tella Motion: it looks better than a text overlay"
+  ],
+  "additions": 8,
+  "deletions": 7
+ }
+]

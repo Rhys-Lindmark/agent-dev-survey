@@ -387,7 +387,7 @@ def mean_shares(per_model):
 
 
 # Asked of every respondent but left off the site (raw answers stay in data/answers/).
-SITE_DROP = {"best_agent"}  # 2026-12-16: Rhys asked to remove it
+SITE_DROP = {"best_agent", "cutoff"}  # 2026-12-16: Rhys asked to remove both
 
 
 def score():

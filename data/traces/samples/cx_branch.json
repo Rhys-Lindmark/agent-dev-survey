@@ -1,0 +1,540 @@
+[
+ {
+  "url": "https://github.com/gudenes/padel-live-scores/pull/875",
+  "repo": "gudenes/padel-live-scores",
+  "user": "gudenes",
+  "app": null,
+  "head": "codex/video-review-release",
+  "title": "Unify admin Video Review court analysis and publish shot maps",
+  "body": "matches and stale maps are computed on demand without CV inference or production backfills. Missing or uncertain evidence stays excluded.\n\nValidation: 56 focused tests passed across mapping/publication, review preparation, worker claims, permissions and alignment; TypeScript passed. Final fresh browser verification is limited by the host disk being full; the layout was reviewed locally throughout development. Local auth/database/video helpers are excluded from this release.\n\nLocal production build could not finish under host disk pressure; Railway production build must pass before activation.\n",
+  "labels": [],
+  "authors": [
+   "Gu Denes <GuDenes@padelgod.local>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat(admin): unify video review court analysis and publish shot maps"
+  ],
+  "additions": 832,
+  "deletions": 51
+ },
+ {
+  "url": "https://github.com/mnasuharas/Docutis/pull/138",
+  "repo": "mnasuharas/Docutis",
+  "user": "mnasuharas",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/blind-pattern-transfer-20261201",
+  "title": "Add blind transfer round to guided melanoma patterns",
+  "body": "e benign source-linked clinical/dermoscopic pairs not used in the five guided comparisons.\n- Require structure, distribution, clinical context and closest-alternative selections before source diagnosis and evidence are revealed.\n- Prioritize missed structure/distribution/context observations in an optional local repeat round. No diagnostic score or clinical decision support.\n- Preserve Turkish selections across language changes and keep case content clinician review required.\n\n## Validation\n- `node --check transfer-practice.js`\n- `node --test tests/*.test.js` (462 passing)\n- `git diff --check`",
+  "labels": [],
+  "authors": [
+   "mnasuharas",
+   "mnasuharas <328857310+mnasuharas@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Add blind transfer round for melanoma patterns"
+  ],
+  "additions": 297,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/hiloopai/silmaril-lean/pull/6633",
+  "repo": "hiloopai/silmaril-lean",
+  "user": "imbrem",
+  "app": null,
+  "head": "codex/pldi25-example18-cps-caller-adapter",
+  "title": "Adapt finite CPS callers to growing-pool selections",
+  "body": "d multi-loop dependents.\n- Layout check and frozen archive hash verification.\n- Exact-head scoped `make check`, transitive axiom audit, and hosted CI recorded before merge.\n\nBuilds on #6621 and uses the existing growing bridge APIs. All code changes are in CPS-specific modules.\n\n<!-- codesmith:footer -->\n---\n<sup><a href=\"https://app.blacksmith.sh/hiloopai/codesmith/silmaril-lean/pr/6633?autoLogin=true&ref=codesmith_pr_footer\">Open in [code]smith</a> \u00b7 Need help on this PR? Tag <code>@codesmith-bot</code> with what you need.</sup>\n\n<!-- codesmith:autofix:disabled -->\n<!-- /codesmith:footer -->",
+  "labels": [],
+  "authors": [
+   "imbrem",
+   "imbrem <44735514+imbrem@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Adapt finite CPS callers to growing-pool selections"
+  ],
+  "additions": 507,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/lsr-explore/a11y-road/pull/106",
+  "repo": "lsr-explore/a11y-road",
+  "user": "lsr-explore",
+  "app": null,
+  "head": "codex/booking-team-criteria",
+  "title": "feat: map WCAG criteria to booking and team examples",
+  "body": "## Summary\n\n<!-- Brief description of what this PR does and why -->\n\n## Why is this change needed\n\n-\n\n## How to test\n\n-\n\n## Checklist\n\n- [ ] Quality checks pass (`pnpm check:all`)\n- [ ] Changes are scoped to what was requested\n- [ ] No secrets or sensitive data included\n",
+  "labels": [],
+  "authors": [
+   "Laurie Reynolds <lauriesreynolds@gmail.com>",
+   "lsr-explore"
+  ],
+  "trailers": [],
+  "msgs": [
+   "feat: map WCAG criteria to booking and team examples",
+   "feat: add booking and team sidebar examples"
+  ],
+  "additions": 225,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/azerothl/Rbitnet/pull/219",
+  "repo": "azerothl/Rbitnet",
+  "user": "azerothl",
+  "app": null,
+  "head": "codex/qwen3-paged-q8-experiment",
+  "title": "perf(qwen): prototype CPU Q8 paged KV",
+  "body": " 186 \u00e0 648 Mio, mais son pr\u00e9remplissage passe de 4 832 \u00e0 12 960 ms et les sorties gloutonnes changent. Le test Rust couvre la causalit\u00e9 et les fronti\u00e8res de pages. Cette variante reste en brouillon.\n\nProgress on #205. D\u00e9tach\u00e9e de #211.\n\n[Rapport et mesures du commit de r\u00e9f\u00e9rence](https://github.com/azerothl/Rbitnet/blob/fb4a31c7c9407ec857dcc24f9646c64d8fdcf099/docs/benchmarks/2026-11-30-backlog/README.md). Les compilations et mesures cit\u00e9es ci-dessous portent sur ce commit commun. Apr\u00e8s d\u00e9coupage, les diffs ont \u00e9t\u00e9 v\u00e9rifi\u00e9s avec Git et les validations de chaque PR restent \u00e0 lire s\u00e9par\u00e9ment.\n\r\n",
+  "labels": [],
+  "authors": [
+   "azerothl",
+   "azerothl <loic.peaudecerf@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "perf(qwen): prototype CPU Q8 paged KV",
+   "Merge current main before opening pull request",
+   "Sync with main after the dependency audit fix"
+  ],
+  "additions": 164,
+  "deletions": 38
+ },
+ {
+  "url": "https://github.com/philstilwell/logfall/pull/4",
+  "repo": "philstilwell/logfall",
+  "user": "philstilwell",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/logfall-private-research-20261130",
+  "title": "Stop automatic public writes of unreviewed headline research",
+  "body": "The previous weekly scout committed unreviewed leads directly to the public repository. The unified editorial workflow keeps new research private until a specific draft is approved, so this removes the duplicate schedule and write permission. The collector remains available as a manual read-only check, without saving or printing its research publicly.\n\nNo article or existing report content changes. Site CI validates the proposed commit; local workers remain retained until the cloud handover is verified.",
+  "labels": [],
+  "authors": [
+   "Phil Stilwell <236952419+philstilwell@users.noreply.github.com>",
+   "philstilwell"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Keep headline research private under the unified cloud workflow"
+  ],
+  "additions": 9,
+  "deletions": 36
+ },
+ {
+  "url": "https://github.com/azerothl/Rbitnet/pull/218",
+  "repo": "azerothl/Rbitnet",
+  "user": "azerothl",
+  "app": null,
+  "head": "codex/q4k-cpu-benchmarks",
+  "title": "perf(cpu): prototype Q4_K \u00d7 Q8_K and profile worker bands",
+  "body": "c les m\u00eames sorties. Les mesures se recouvrent. Les compteurs ne distinguent pas le r\u00e9veil des threads du co\u00fbt de lancement et de retour du pool. Les options restent d\u00e9sactiv\u00e9es par d\u00e9faut.\n\nProgress on #202 and #203. D\u00e9tach\u00e9e de #211.\n\n[Rapport et mesures du commit de r\u00e9f\u00e9rence](https://github.com/azerothl/Rbitnet/blob/fb4a31c7c9407ec857dcc24f9646c64d8fdcf099/docs/benchmarks/2026-11-30-backlog/README.md). Les compilations et mesures cit\u00e9es ci-dessous portent sur ce commit commun. Apr\u00e8s d\u00e9coupage, les diffs ont \u00e9t\u00e9 v\u00e9rifi\u00e9s avec Git et les validations de chaque PR restent \u00e0 lire s\u00e9par\u00e9ment.\n\r\n",
+  "labels": [],
+  "authors": [
+   "azerothl",
+   "azerothl <loic.peaudecerf@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "perf(cpu): prototype Q4_K \u00d7 Q8_K and profile worker bands",
+   "Merge current main before opening pull request",
+   "Sync with main after the dependency audit fix"
+  ],
+  "additions": 134,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/ismaelngoie/pelvicfloor/pull/21",
+  "repo": "ismaelngoie/pelvicfloor",
+  "user": "ismaelngoie",
+  "app": null,
+  "head": "codex/cora-privacy-1-2-8",
+  "title": "Correct Cora privacy disclosures across 1.2.7 and 1.2.8",
+  "body": "es remain non-AI.\n\nPrimary references:\n\n- [Firebase privacy and retention](https://firebase.google.com/support/privacy/)\n- [Google training and data-retention commitments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)\n- [Gemini 3.1 Flash-Lite capabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-flash-lite)\n- [Conditional abuse monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring)\n- [Firebase AI monitoring](https://firebase.google.com/docs/ai-logic/monitoring)\n",
+  "labels": [],
+  "authors": [
+   "Ismael Ngoie <ismaelngoie@icloud.com>",
+   "ismaelngoie"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Draft version-specific Cora 1.2.8 privacy disclosures",
+   "Clarify remaining Firebase technical service diagnostics",
+   "Cover live Cora 1.2.7 and upcoming 1.2.8 privacy practices"
+  ],
+  "additions": 182,
+  "deletions": 65
+ },
+ {
+  "url": "https://github.com/gianlucaferro/piracanjuba-next/pull/124",
+  "repo": "gianlucaferro/piracanjuba-next",
+  "user": "gianlucaferro",
+  "app": null,
+  "head": "codex/supermercado-floresta",
+  "title": "Supermercado Floresta em Cristian\u00f3polis",
+  "body": "permercado Floresta in Cristian\u00f3polis with two store locations, directions, phone links, contact options, a digital flyer, and Instagram.\n  * Added Supermercado Floresta to the advertising page examples and site listings.\n* **Style**\n  * Improved header spacing, text visibility, and navigation tap targets across screen sizes.\n* **Documentation**\n  * Documented local search findings, page and offer decisions, image credits, and deployment checks.\n* **Tests**\n  * Added checks for the new page and its advertising-page listing.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "Gianluca Ferro <268524850+gianlucaferro@users.noreply.github.com>",
+   "gianlucaferro"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Publica landing do Supermercado Floresta em Cristian\u00f3polis",
+   "Refina contatos, navega\u00e7\u00e3o e acessibilidade ap\u00f3s revis\u00e3o",
+   "Verifica a lista de setores e melhora o contraste no rodap\u00e9"
+  ],
+  "additions": 395,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/azerothl/Rbitnet/pull/217",
+  "repo": "azerothl/Rbitnet",
+  "user": "azerothl",
+  "app": null,
+  "head": "codex/bitnet-i2s-prefill-cpu-cuda",
+  "title": "perf(bitnet): batch I2_S prefill on CPU and CUDA",
+  "body": "s demand\u00e9s.\n- La validation sur huit tours reste sous les 20 tok/s requis. Les tests de parit\u00e9 du kernel et le repli avec une ancienne DLL sont document\u00e9s dans le rapport.\n\nProgress on #188, #195, #196, #197 and #198. D\u00e9tach\u00e9e de #211.\n\n[Rapport et mesures du commit de r\u00e9f\u00e9rence](https://github.com/azerothl/Rbitnet/blob/fb4a31c7c9407ec857dcc24f9646c64d8fdcf099/docs/benchmarks/2026-11-30-backlog/README.md). Les compilations et mesures cit\u00e9es ci-dessous portent sur ce commit commun. Apr\u00e8s d\u00e9coupage, les diffs ont \u00e9t\u00e9 v\u00e9rifi\u00e9s avec Git et les validations de chaque PR restent \u00e0 lire s\u00e9par\u00e9ment.\n\r\n",
+  "labels": [],
+  "authors": [
+   "azerothl",
+   "azerothl <loic.peaudecerf@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "perf(bitnet): batch I2_S prefill on CPU and CUDA",
+   "Merge current main before opening pull request",
+   "Sync with main after the dependency audit fix"
+  ],
+  "additions": 3037,
+  "deletions": 140
+ },
+ {
+  "url": "https://github.com/simnJS/AnyPS5/pull/538",
+  "repo": "simnJS/AnyPS5",
+  "user": "mjnhbg3",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/fix-kyty-windows-setting-name-case",
+  "title": "fix(kyty): match setting names by Windows environment rules",
+  "body": "d under Silent stubs in their library's [technical debt](https://github.com/boykopovar/AnyPS5/tree/main/docs/dev/debt) file\n- [x] No notes, investigation `.md` files or images added to the repository (attach them to this PR)\n- [x] New third-party code is a submodule built from source\n- [x] Generic behaviour, not specific to one title\n- [x] Depends on: none\n- [x] Fixes: none\n- [x] Unblocks: none\n- [x] GPUs tested: n/a\n- [x] AI-assisted: yes\n\nThe target branch is `AnyKyty` at `818895cd7e4694a7afd4938e6d4e2e660549516c`; the required branch overlap check found no matching open PR files or exports.",
+  "labels": [
+   "automerge"
+  ],
+  "authors": [
+   "mjnhbg3",
+   "mjnhbg3 <dukekesten@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(kyty): match setting names by Windows environment rules"
+  ],
+  "additions": 57,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/azerothl/Rbitnet/pull/216",
+  "repo": "azerothl/Rbitnet",
+  "user": "azerothl",
+  "app": null,
+  "head": "codex/require-native-mtp",
+  "title": "fix(inference): reject synthetic multi-token prediction",
+  "body": "rat.\n\n## Validation\n\nLes neuf tests du scheduler passent dans la validation du lot. Un serveur lanc\u00e9 avec MTP activ\u00e9 a signal\u00e9 l\u2019erreur attendue sur `/ready`. La t\u00eate MTP native reste \u00e0 impl\u00e9menter.\n\nProgress on #200. D\u00e9tach\u00e9e de #211.\n\n[Rapport et mesures du commit de r\u00e9f\u00e9rence](https://github.com/azerothl/Rbitnet/blob/fb4a31c7c9407ec857dcc24f9646c64d8fdcf099/docs/benchmarks/2026-11-30-backlog/README.md). Les compilations et mesures cit\u00e9es ci-dessous portent sur ce commit commun. Apr\u00e8s d\u00e9coupage, les diffs ont \u00e9t\u00e9 v\u00e9rifi\u00e9s avec Git et les validations de chaque PR restent \u00e0 lire s\u00e9par\u00e9ment.\n\r\n",
+  "labels": [],
+  "authors": [
+   "azerothl",
+   "azerothl <loic.peaudecerf@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(inference): reject synthetic multi-token prediction",
+   "Merge current main before opening pull request",
+   "chore(deps): resolve current RustSec audit advisories",
+   "Integrate the shared Rust audit dependency fix"
+  ],
+  "additions": 77,
+  "deletions": 148
+ },
+ {
+  "url": "https://github.com/ansqhd5774-Choi/zgmini-pc-control/pull/5020",
+  "repo": "ansqhd5774-Choi/zgmini-pc-control",
+  "user": "ansqhd5774-Choi",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/4654-public-run-provenance-main-20261201",
+  "title": "fix(4654): align Public workflow observer provenance",
+  "body": "eserve GitHub-hosted/read-only permissions.\n\n## Security / operational boundary\n- GitHub-hosted Observer jobs only; GET-only read ports.\n- No self-hosted Runner dispatch, PC access, Writer/Controller install, incident write authority, retry authority, or permission expansion.\n- Existing Private path is unchanged.\n\n## Validation\nThis branch is based directly on latest Main `3f997eadaa2592d463c4f466a0f09ce7e328d3ef` (zero commits behind). Requires focused regression and source CI on this exact head before merge.\n\nThe previous PRs were hundreds of commits behind and are not merged by this change.",
+  "labels": [],
+  "authors": [
+   "ansqhd5774-Choi",
+   "ansqhd5774-Choi <ansqhd5774@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(4654): pin public observer run provenance",
+   "fix(4654): pin public observer run provenance",
+   "fix(4654): pin public observer run provenance",
+   "fix(4654): pin public observer run provenance",
+   "fix(4654): pin public observer run provenance"
+  ],
+  "additions": 113,
+  "deletions": 25
+ },
+ {
+  "url": "https://github.com/afrotty07/QuestFull/pull/25",
+  "repo": "afrotty07/QuestFull",
+  "user": "afrotty07",
+  "app": null,
+  "head": "codex/shelf-three-homecoming",
+  "title": "13\u518a\u306e\u6d6e\u4e0a\u304b\u30893\u756a\u306e\u672c\u68da\u3078\u306e\u7740\u5730\u307e\u3067\u3092\u4e00\u7d9a\u304d\u306e\u30ab\u30e1\u30e9\u3067\u8ffd\u3046",
+  "body": "3D\u7248\u306e\u6700\u5f8c\u306b\u3001100\u53f0\u306e\u68da\u3092\u898b\u6e21\u3059\u4f4d\u7f6e\u306713\u518a\u304c\u3044\u3063\u305b\u3044\u306b\u6d6e\u304b\u3073\u307e\u3059\u3002\u30ab\u30e1\u30e9\u306f\u672c\u3092\u8ffd\u3044\u306a\u304c\u3089\u4e2d\u592e\u306e\u901a\u8def\u3078\u4e0b\u308a\u30013\u756a\u306e\u68da\u3092\u659c\u3081\u304b\u3089\u6b63\u9762\u3078\u6620\u3057\u307e\u3059\u3002\u672c\u304c\u7a7a\u304d\u5834\u6240\u3078\u6ed1\u308a\u8fbc\u307f\u3001\u5e30\u308a\u7d42\u308f\u3063\u305f\u68da\u3092\u305d\u306e\u307e\u307e\u898b\u305b\u3066\u304b\u3089\u304a\u793c\u306b\u9032\u307f\u307e\u3059\u3002\n\n- Chrome 1440\u00d7800\u3067\u30bf\u30a4\u30c8\u30eb\u304b\u3089\u30ad\u30fc\u30ef\u30fc\u30c9\u307e\u3067\u30d7\u30ec\u30a4\u3057\u3001\u6700\u521d\u306e\u7740\u5730\u307e\u3067\u306b\u30ab\u30e1\u30e9\u304c\u68da\u306b\u5bc4\u308b\u3053\u3068\u3001100\u518a\u305d\u308d\u3063\u305f\u77ac\u9593\u306b\u69cb\u56f3\u304c\u98db\u3070\u306a\u3044\u3053\u3068\u3092\u78ba\u8a8d\n- WebKit 1280\u00d7720\u3067\u300c\u8996\u5dee\u52b9\u679c\u3092\u6e1b\u3089\u3059\u300d\u8a2d\u5b9a\u3092\u78ba\u8a8d\n- \u6a2a\u9577\u30fb\u7e26\u9577\u306e\u753b\u9762\u6bd4\u7387\u3067\u6d6e\u4e0a\u304b\u3089\u7740\u5730\u307e\u3067\u3092\u63cf\u753b\u3057\u3066\u78ba\u8a8d\n",
+  "labels": [],
+  "authors": [
+   "\u30a2\u30d5\u30ed\u30c3\u30c6\u30a3 <afrotty@MacBook-Pro-24.local>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "13\u518a\u304c\u6d6e\u304b\u3076\u5168\u666f\u304b\u30893\u756a\u306e\u68da\u3078\u306e\u5e30\u9084\u3092\u8ffd\u3046"
+  ],
+  "additions": 44,
+  "deletions": 27
+ },
+ {
+  "url": "https://github.com/ddutchie/cairn/pull/352",
+  "repo": "ddutchie/cairn",
+  "user": "ddutchie",
+  "app": null,
+  "head": "codex/session-pane-listener-fixes",
+  "title": "Fix duplicate session panes and Electron listener warnings",
+  "body": "## What does this PR do?\n\nKeeps a single mounted coding pane when startup restore and manual resume both finish for the same session. Preserves the existing pane's live transcript and shares one Electron listener per session event channel in each renderer.\n\n## Verification\n\n- [x] 12 focused preload, session store, session pane, conversation, and IPC tests\n- [x] `npm run type-check:all`\n- [x] Lint on changed TypeScript files\n- [x] `npm run compile`\n",
+  "labels": [],
+  "authors": [
+   "Gerard Slee <ddutchie@gmail.com>",
+   "ddutchie"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Fix duplicate session panes and share session event listeners"
+  ],
+  "additions": 99,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/739",
+  "repo": "EAKerber/MobiliPresenter2D",
+  "user": "EAKerber",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/loc006-lineage-refresh-20261130",
+  "title": "docs(arc13): refresh current Admin candidate lineage after #738",
+  "body": "sifications unreviewed.\n\n## Evidence\n\n- Product development base: `483384c37b6af11ba118f3ffcb97b5383f51f944`.\n- Product PR #738 exact-head ARC-13 and plan checks passed; post-merge ARC-13 passed.\n- Product main and Design System main are pinned and unchanged.\n\n## Scope and limits\n\n- Documentation only; no application source, workflow, or generated inventory change.\n- The 245 IDs have source-review overlays, but 12 remain unknown/held and all 1,035 generated inventory entries remain unreviewed.\n- No runtime, visual, screen-reader, or hosted Admin evidence is inferred.\n- LOC-006 remains partial.",
+  "labels": [],
+  "authors": [
+   "EAKerber",
+   "Eduardo Alves Kerber <62451548+EAKerber@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "docs(arc13): refresh current admin candidate lineage",
+   "docs(plan): reconcile LOC-006 after review batch two",
+   "docs(arc13): align lineage validation evidence",
+   "docs(plan): align LOC-006 lineage pin",
+   "docs(plan): pin final LOC-006 lineage blob"
+  ],
+  "additions": 409,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/ChuchoCoder/ChuchoTriz/pull/140",
+  "repo": "ChuchoCoder/ChuchoTriz",
+  "user": "ChuchoCoder",
+  "app": null,
+  "head": "codex/ratios-intraday-day-toggles",
+  "title": "Mostrar cinco ruedas en el widget D\u00f3lar intradiario",
+  "body": "onsultas en ambas versiones. El sondeo con el widget visible conserv\u00f3 el mismo ritmo. Cambiar de rueda reutiliza las barras cargadas.\n\n| Mediana y rango | Base | Candidato |\n| --- | --- | --- |\n| Apertura hasta hist\u00f3rico visible | 766 ms (766\u2013886) | 785 ms (783\u2013816) |\n| Selecci\u00f3n medida hasta el segundo cuadro | 17,1 ms (14,3\u201320,2) | 13,7 ms (13,4\u201318,2) |\n| Tiempo de script en un sondeo con actualizaci\u00f3n | 14,29 ms (13,70\u201315,83) | 14,32 ms (13,59\u201318,51) |\n\nLas cifras incluyen el procesamiento de barras simuladas. La disponibilidad y las latencias del broker requieren datos de Matriz en vivo.\r\n",
+  "labels": [],
+  "authors": [
+   "Chucho Trader <92539284+ChuchoCoder@users.noreply.github.com>",
+   "ChuchoCoder"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Mostrar cinco ruedas en el widget D\u00f3lar intradiario",
+   "Ajustar hist\u00f3rico y legibilidad del widget compacto",
+   "Mejorar el contraste del eje de brecha en claro",
+   "Esperar el layout angosto en la prueba de Presets"
+  ],
+  "additions": 228,
+  "deletions": 91
+ },
+ {
+  "url": "https://github.com/azerothl/Rbitnet/pull/215",
+  "repo": "azerothl/Rbitnet",
+  "user": "azerothl",
+  "app": null,
+  "head": "codex/release-installer-smoke",
+  "title": "fix(install): preserve user files and smoke-test release archives",
+  "body": "hors ligne et la conservation d\u2019un fichier utilisateur \u00e0 la d\u00e9sinstallation ont \u00e9t\u00e9 v\u00e9rifi\u00e9s sous Windows. Les archives publi\u00e9es, le PATH et le parcours complet sur Linux et macOS restent \u00e0 valider.\n\nProgress on #190. D\u00e9tach\u00e9e de #211.\n\n[Rapport et mesures du commit de r\u00e9f\u00e9rence](https://github.com/azerothl/Rbitnet/blob/fb4a31c7c9407ec857dcc24f9646c64d8fdcf099/docs/benchmarks/2026-11-30-backlog/README.md). Les compilations et mesures cit\u00e9es ci-dessous portent sur ce commit commun. Apr\u00e8s d\u00e9coupage, les diffs ont \u00e9t\u00e9 v\u00e9rifi\u00e9s avec Git et les validations de chaque PR restent \u00e0 lire s\u00e9par\u00e9ment.\n\r\n",
+  "labels": [],
+  "authors": [
+   "azerothl",
+   "azerothl <loic.peaudecerf@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(install): preserve user files and smoke-test release archives",
+   "Merge current main before opening pull request",
+   "chore(deps): resolve current RustSec audit advisories",
+   "Integrate the shared Rust audit dependency fix"
+  ],
+  "additions": 77,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/AnonChihaya0908/ubc-assignment-manager/pull/119",
+  "repo": "AnonChihaya0908/ubc-assignment-manager",
+  "user": "AnonChihaya0908",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/fix-windows-update",
+  "title": "Fix Windows in-app update handoff and recovery",
+  "body": "vious version if startup fails.\n- Show separate download and restart states, report concrete failure reasons, and bound the wait for restart.\n\n## Verification\n\n- Ran the complete local test suite (84 tests).\n- In a temporary D: copy of the v1.3.11 portable release, used its bundled Windows runtime and the actual update button with a local release fixture. Verified install and dashboard reload, version mismatch with the old process still running, and a failed new launch with the previous version restored and relaunched.\n- Verified the temporary app data matched byte for byte in all three cases.",
+  "labels": [],
+  "authors": [
+   "AnonChihaya0908",
+   "AnonChihaya0908 <98530241+AnonChihaya0908@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Fix Windows in-app update handoff and recovery"
+  ],
+  "additions": 240,
+  "deletions": 77
+ },
+ {
+  "url": "https://github.com/AviaryDevs/solovey-ui/pull/373",
+  "repo": "AviaryDevs/solovey-ui",
+  "user": "MalenkiySolovey",
+  "app": null,
+  "head": "codex/zapret-fixed-native-v2ray-outer",
+  "title": "Admit fixed mKCP and XHTTP Zapret transport bindings",
+  "body": "ad and download can share the grant only when the download inherits the dialer and matches server, port and outer protocol. An independent detour or incompatible scope is rejected. Official keeps the saved configuration while reporting the unavailable native transports.\n\nPin Frontend `v0.1.66` for the matching operator guidance. Exact composition verified for Full/Core and Official/Extended; the relevant Go code and tests are unchanged from the focused Linux mKCP/XHTTP loopback, generation, handoff and broker coverage checks. This is not an installed NFQUEUE qualification for those transports.",
+  "labels": [],
+  "authors": [
+   "MalenkiySolovey",
+   "MalenkiySolovey <147066644+MalenkiySolovey@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Admit fixed mKCP and XHTTP outbound transports for Zapret",
+   "Merge remote-tracking branch 'origin/main' into codex/zapret-fixed-native-v2ray-outer",
+   "Pin the qualified native transport editor"
+  ],
+  "additions": 253,
+  "deletions": 44
+ },
+ {
+  "url": "https://github.com/azerothl/Rbitnet/pull/214",
+  "repo": "azerothl/Rbitnet",
+  "user": "azerothl",
+  "app": null,
+  "head": "codex/fix-bitnet-prefix-kv",
+  "title": "fix(inference): restore all dense prefix KV layouts",
+  "body": "\u00e9n\u00e9r\u00e9s concordent en HTTP et SSE, y compris apr\u00e8s annulation. Un test Rust couvre la restauration des repr\u00e9sentations. Le sc\u00e9nario mesur\u00e9 utilise deux prompts et ne remplit pas toutes les entr\u00e9es du cache.\n\nRefs #208. D\u00e9tach\u00e9e de #211.\n\n[Rapport et mesures du commit de r\u00e9f\u00e9rence](https://github.com/azerothl/Rbitnet/blob/fb4a31c7c9407ec857dcc24f9646c64d8fdcf099/docs/benchmarks/2026-11-30-backlog/README.md). Les compilations et mesures cit\u00e9es ci-dessous portent sur ce commit commun. Apr\u00e8s d\u00e9coupage, les diffs ont \u00e9t\u00e9 v\u00e9rifi\u00e9s avec Git et les validations de chaque PR restent \u00e0 lire s\u00e9par\u00e9ment.\n\r\n",
+  "labels": [],
+  "authors": [
+   "azerothl",
+   "azerothl <loic.peaudecerf@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(inference): restore all dense prefix KV layouts",
+   "Merge current main before opening pull request",
+   "chore(deps): resolve current RustSec audit advisories",
+   "Integrate the shared Rust audit dependency fix"
+  ],
+  "additions": 109,
+  "deletions": 67
+ },
+ {
+  "url": "https://github.com/constellation-model-genealogy-hackathon/model-genealogy-artifacts/pull/5",
+  "repo": "constellation-model-genealogy-hackathon/model-genealogy-artifacts",
+  "user": "d0rbu",
+  "app": null,
+  "head": "codex/campaign-throughput",
+  "title": "Parallelize campaign verification and Parquet finalization",
+  "body": ", and atomic Batch page commits.\n- Build Parquet shards directly from packed token columns with byte-for-byte parity on the same snapshot.\n- Add pipeline telemetry and a calibrated offline replay with separate offered and committed rates.\n- Address the independent review findings for Batch admission and reconciliation, malformed replies, reserve activation, and status while late imports continue.\n\n## Validation\n\n- Run the offline CPU suite, focused recovery regressions, Ruff, and the cohort review parity check.\n- Verify the paced replay with the pinned tokenizer and mocked provider responses.\n",
+  "labels": [],
+  "authors": [
+   "d0rbu",
+   "d0rbu <hacperu2010@gmail.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Parallelize campaign verification and Parquet finalization"
+  ],
+  "additions": 2486,
+  "deletions": 408
+ },
+ {
+  "url": "https://github.com/princesspikachuu/kalshi-scanner-data/pull/372",
+  "repo": "princesspikachuu/kalshi-scanner-data",
+  "user": "myceliummeadows-collab",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/favorites-allocator-deploy-evidence",
+  "title": "Document verified allocator rollout and remaining reliability checks",
+  "body": "Record actual PR #370/#371 Linux validation, the one Render configuration rollout, execution-lock takeover, confirmed two-arena telemetry and early DEMO activity. Distinguish generated orders from fills and startup memory from sustained improvement. Explicitly document that the requested scheduled runner was deleted and therefore no longer supplies unattended Render alerts; native Cloudflare alerts remain.\n\nDocumentation only; merge with [skip render] to avoid resetting the worker during the extended observation window. No additional deployment or configuration change required.",
+  "labels": [],
+  "authors": [
+   "Codex <codex@openai.com>",
+   "codex"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Record tested allocator rollout and remaining verification"
+  ],
+  "additions": 33,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/jorgewreis/website-tjba-ios1vcrime-2026/pull/694",
+  "repo": "jorgewreis/website-tjba-ios1vcrime-2026",
+  "user": "jorgewreis",
+  "app": "chatgpt-codex-connector",
+  "head": "codex/oficios-header-trim",
+  "title": "fix: simplify a\u00e7\u00f5es da lista de Of\u00edcios",
+  "body": "## Resumo\n- Remove do cabe\u00e7alho os links para a p\u00e1gina antiga e para Regra de aloca\u00e7\u00e3o; mant\u00e9m Configurar fluxos e Novo cadastro.\n- Move Ver processo, Ver detalhes e Editar para o menu de op\u00e7\u00f5es da linha, seguindo o padr\u00e3o das p\u00e1ginas de cartas.\n- Mant\u00e9m como a\u00e7\u00e3o direta somente Concluir envio ou Concluir juntada.\n- Restringe Editar aos of\u00edcios pendentes sem subtarefas conclu\u00eddas.\n\n## Verifica\u00e7\u00f5es\n- `php -l app/views/internal/cartorio-oficios-v2-list.php` \u2014 passou.\n- `node --check public/assets/js/modules/cartorio/oficios-v2.js` \u2014 passou.\n- `git diff --check` \u2014 passou.",
+  "labels": [],
+  "authors": [
+   "Jorge Reis <jorgew.reis@outlook.com>",
+   "jorgewreis"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix: refine cartorio offices row actions",
+   "chore(release-notes): atualizar draft (for 3d8cc037) [skip version] [skip draft]"
+  ],
+  "additions": 38,
+  "deletions": 15
+ },
+ {
+  "url": "https://github.com/jeremybanka/atom.io/pull/1801",
+  "repo": "jeremybanka/atom.io",
+  "user": "jeremybanka",
+  "app": null,
+  "head": "codex/1563-konva-stage-hmr",
+  "title": "Preserve Konva Transformer handles and verify Stage HMR",
+  "body": "0. The real Stage fixture now contains a cached draggable shape and a Transformer on a separate layer. Chromium verifies that native pan/zoom, the Stage surface, focus, and model state survive child edits. It interrupts a real drag and a real transform, checks retired listeners and caches, and checks layer canvas and draw cleanup.\n\nThe initial transform test exposed missing native anchor nodes. The adapter now leaves the Transformer's internal children under Konva ownership. The full HMR suite, package type checks, and 494 SPA unit tests passed locally, with 100% unit coverage.\n\nCloses #1563.\n",
+  "labels": [
+   "Review effort 3/5"
+  ],
+  "authors": [
+   "Jeremy Banka <hello@jeremybanka.com>",
+   "jeremybanka"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Preserve Konva Transformer handles and verify Stage HMR",
+   "Release a retired Transformer cursor before detaching its layer",
+   "Test cursor ownership for direct and nested Konva Transformers"
+  ],
+  "additions": 272,
+  "deletions": 34
+ }
+]

@@ -1,0 +1,583 @@
+[
+ {
+  "url": "https://github.com/DmaloneMN/Autonomous-Finance-Copilot/pull/7",
+  "repo": "DmaloneMN/Autonomous-Finance-Copilot",
+  "user": "DmaloneMN",
+  "app": "copilot-swe-agent",
+  "head": "copilot/fix-deploy-actions-job",
+  "title": "Investigate failed Azure deployment",
+  "body": "The `deploy / deploy` job failed because Azure reported insufficient capacity in `eastus2` and could not find the configured Foundry account in `rg-afc-shared`.\n\n- **Changes:** None yet. The affected resource and the Foundry account\u2019s actual resource group need confirmation before a safe fix can be made.",
+  "labels": [],
+  "authors": [
+   "DmaloneMN",
+   "DmaloneMN <87717617+DmaloneMN@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Initial plan"
+  ],
+  "additions": 0,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/mpoeckl/agents-on-the-critical-path/pull/24",
+  "repo": "mpoeckl/agents-on-the-critical-path",
+  "user": "mpoeckl",
+  "app": "copilot-swe-agent",
+  "head": "copilot/m2-2-service-foundation-http-layer",
+  "title": "Add shared HTTP foundation and decision-service skeleton",
+  "body": "oint and optional database readiness check.\n- **Containers and CI:** Adds a shared, digest-pinned, non-root Dockerfile and checks the service image's health and runtime user.\n- **Dependencies:** Adds FastAPI and its instrumentation for HTTP handling, Uvicorn for serving, and `mssql-python` for database readiness.\n\n## Documents implemented\n\nSections 6.7, 9.2, 9.3, 10.1, 15.2, 15.4 and 15.5.\n\n## Tests\n\nAdds coverage for HTTP boundaries, authentication, correlation and readiness.\n\n## Documentation deviations\n\nNone.\n\n## Open questions\n\nNone.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #23",
+  "labels": [],
+  "authors": [
+   "mpoeckl",
+   "mpoeckl <24653456+mpoeckl@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Add shared service foundation and decision service",
+   "Cover database readiness and correlate HTTP spans",
+   "Return content-free problems for HTTP errors",
+   "Document service route security and telemetry"
+  ],
+  "additions": 1077,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/mpoeckl/agents-on-the-critical-path/pull/22",
+  "repo": "mpoeckl/agents-on-the-critical-path",
+  "user": "mpoeckl",
+  "app": "copilot-swe-agent",
+  "head": "copilot/m2-1-contracts-decision-objects",
+  "title": "Define decision and audit export contracts",
+  "body": "traints.\n\n## Documents implemented\n\nSections 5.1-5.8, 6.8, 10.1-10.5 and 15.3-15.4.\n\n## Documentation deviations\n\nNone. Section 5.8 now states the self-approval exclusions as mandatory, matching the `const: true` fields.\n\n## Follow-ups\n\n- The comparison of the read-back deadline with the hand-off validity is enforced when decision types are loaded (M2-3a).\n- The ledger digest in the audit export bundle is carried exactly as the database produces it; the schema is opened for further digest fields together with the export endpoint (M2-8a).\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #21",
+  "labels": [],
+  "authors": [
+   "mpoeckl",
+   "mpoeckl <24653456+mpoeckl@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Add decision and audit contracts",
+   "Enforce decision contract safety guardrails",
+   "Merge remote-tracking branch 'origin/main' into copilot/m2-1-contracts-decision-objects",
+   "Address decision contract review feedback"
+  ],
+  "additions": 3216,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/DmaloneMN/Autonomous-Finance-Copilot/pull/6",
+  "repo": "DmaloneMN/Autonomous-Finance-Copilot",
+  "user": "DmaloneMN",
+  "app": "copilot-swe-agent",
+  "head": "copilot/fix-github-actions-job-build",
+  "title": "Correct Azure OIDC credential setup guidance",
+  "body": "The deployment build job failed at Azure login because its federated credential did not match GitHub\u2019s ID-based OIDC subject.\n\n- **Setup:** Document the subject format with immutable owner and repository IDs.\n- **Recovery:** Add instructions for comparing and updating existing credentials, including `AADSTS700213` troubleshooting.",
+  "labels": [],
+  "authors": [
+   "DmaloneMN",
+   "DmaloneMN <87717617+DmaloneMN@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Correct Azure OIDC credential setup guidance"
+  ],
+  "additions": 32,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/githubnext/gh-cao/pull/22021",
+  "repo": "githubnext/gh-cao",
+  "user": "pelikhan",
+  "app": "copilot-swe-agent",
+  "head": "copilot/self-carereactive-ui-skill-lifecycle-sync",
+  "title": "Synchronize reactive UI skill with current lifecycle and style loading",
+  "body": "The reactive UI skill omitted current source-lifecycle classifications, `untracked`, and the built-site style split. This update aligns its guidance with the implementation.\n\n- **Element lifecycle:** Document async and page-bound source registries, their presenter accessors, and separate empty and unavailable handling.\n- **Reactive state:** Describe `untracked` for incidental reads that must not widen effect dependencies.\n- **Styles:** Document eager and deferred styles, deferred loading, and override ordering.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #22007",
+  "labels": [],
+  "authors": [
+   "pelikhan",
+   "pelikhan <4175913+pelikhan@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Synchronize reactive UI skill guidance"
+  ],
+  "additions": 4,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/githubnext/gh-cao/pull/22020",
+  "repo": "githubnext/gh-cao",
+  "user": "pelikhan",
+  "app": "copilot-swe-agent",
+  "head": "copilot/classify-playwright-lighthouse-failures",
+  "title": "Classify Dashboard CI failures at 30ccfb4",
+  "body": " failed in three Playwright shards and Lighthouse, leaving `inspect-refresh` acceptance unsupported.\n\n- **Classification:** All four jobs remain unclassified. The logs show mixed assertion failures and timeouts, including an IndexedDB input-row limit in Lighthouse; no shared root cause is established.\n- **Acceptance:** The candidate remains unset, so no passing candidate-SHA `cid.yml` run is recorded. `inspect-refresh` remains unknown.\n- **Changes:** No repository files were changed; the findings are diagnostic evidence for follow-up.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #22014",
+  "labels": [],
+  "authors": [
+   "pelikhan",
+   "pelikhan <4175913+pelikhan@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Initial plan"
+  ],
+  "additions": 0,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Camerata-Academica-Freibug-e-V/nextcloud-server/pull/26",
+  "repo": "Camerata-Academica-Freibug-e-V/nextcloud-server",
+  "user": "rotdrop",
+  "app": "copilot-swe-agent",
+  "head": "copilot/distribution-skeleton",
+  "title": "build: package the distribution skeleton",
+  "body": " auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Added a command to create a versioned archive of the Nextcloud core skeleton, along with its SHA256 checksum.\n  * The archive uses the official release matching the checkout and can reuse a verified cached server archive.\n* **Documentation**\n  * Updated tooling guidance to cover both support-app and core-skeleton distribution checks, including how to create the skeleton archive.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+  "labels": [],
+  "authors": [
+   "rotdrop",
+   "rotdrop <1494769+rotdrop@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "build(core): package distribution skeleton"
+  ],
+  "additions": 151,
+  "deletions": 23
+ },
+ {
+  "url": "https://github.com/a1mery/spfx-copilot-enabler/pull/24",
+  "repo": "a1mery/spfx-copilot-enabler",
+  "user": "a1mery",
+  "app": "copilot-swe-agent",
+  "head": "copilot/detect-script",
+  "title": "Implement SPFx project detection and `detect.json` output",
+  "body": "ops with upgrade guidance or actionable errors when requirements are not met.\n\n- **Project signals:** Read SPFx and React versions, detect Fluent UI from source imports, and record PnPjs version.\n- **Host and component checks:** Capture Teams hosts and Copilot components with manifest evidence; require `--webpart` when multiple webparts exist.\n- **Artifact and corpus:** Validate `detect.json` against its schema and add expected snapshots for successful corpus cases.\n\n```sh\nnode detect.mjs --repo ./my-spfx-project --out ./.spfx-copilot\n```\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #5",
+  "labels": [],
+  "authors": [
+   "a1mery",
+   "a1mery <7100077+a1mery@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Implement detect core and CLI",
+   "Add detect tests and corpus snapshots",
+   "Verify requested detect review fixes",
+   "Verify bundle and expanded detect tests"
+  ],
+  "additions": 15341,
+  "deletions": 5
+ },
+ {
+  "url": "https://github.com/ivoarnet/family-butler-v2/pull/177",
+  "repo": "ivoarnet/family-butler-v2",
+  "user": "ivoarnet",
+  "app": "copilot-swe-agent",
+  "head": "copilot/study-planner-module",
+  "title": "Add household Study Planner for tests and learning objectives",
+  "body": " announce a test date later.\n- **Printable slips:** Generate an individual objectives sheet for each child in the household.\n- **API and storage:** Add an authenticated household endpoint and owner-checked, revision-aware persistence.\n\nExample test record before the date is announced:\n\n```json\n{\n  \"title\": \"Fractions quiz\",\n  \"subject\": \"Math\",\n  \"testDate\": null,\n  \"objectives\": [\"Compare fractions\", \"Simplify fractions\"]\n}\n```\n\n![Study Planner screenshot](https://github.com/user-attachments/assets/9b3b6f8e-d06d-47fa-b365-8b866b528a79)\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #176",
+  "labels": [],
+  "authors": [
+   "ivoarnet",
+   "ivoarnet <226033720+ivoarnet@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Add household Study Planner module",
+   "Add child school settings to Study Planner",
+   "Apply theme-aware action icon styles",
+   "Document dark-mode action icon update"
+  ],
+  "additions": 1256,
+  "deletions": 28
+ },
+ {
+  "url": "https://github.com/Kane610/axis/pull/929",
+  "repo": "Kane610/axis",
+  "user": "Kane610",
+  "app": null,
+  "head": "copilot/replace-pre-commit-with-prek",
+  "title": "Replace pre-commit with prek",
+  "body": "-extra requirements-test --extra requirements-dev pytest -o addopts='' tests/test_tooling_safety.py -q` \u2014 15 passed.\n- `uv run --locked --extra requirements-test --extra requirements-dev ruff check tests/test_tooling_safety.py` \u2014 passed.\n- `uv run --locked --extra requirements-dev prek validate-config .pre-commit-config.yaml` \u2014 passed.\n- `bash -n script/setup.sh` \u2014 passed.\n- The existing setup test assertion was updated; no product-code behavior was added.\n- The advisory `ty` commit hook reported diagnostics in untouched files; it did not fail. The required Ruff, mypy, and test checks passed.\n",
+  "labels": [],
+  "authors": [
+   "Kane610",
+   "Kane610 <Kane610@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Replace pre-commit with prek"
+  ],
+  "additions": 18,
+  "deletions": 143
+ },
+ {
+  "url": "https://github.com/junwei4/portfolio-site/pull/13",
+  "repo": "junwei4/portfolio-site",
+  "user": "junwei4",
+  "app": "copilot-swe-agent",
+  "head": "copilot/soft-transparent-rays",
+  "title": "Soften and reveal background light rays",
+  "body": "## Summary\n\n- Replace the repeating background wedges with softer, varied teal rays.\n- Increase page-shell transparency slightly so more of the backdrop shows through.\n\n## Validation\n\n- Rendered the updated page locally for visual inspection.\n- git diff --check",
+  "labels": [],
+  "authors": [
+   "junwei4",
+   "junwei4 <123125340+junwei4@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Soften background light rays"
+  ],
+  "additions": 5,
+  "deletions": 2
+ },
+ {
+  "url": "https://github.com/Thrash-Technologies/Official-Website/pull/1",
+  "repo": "Thrash-Technologies/Official-Website",
+  "user": "muhammadzaini213",
+  "app": "copilot-swe-agent",
+  "head": "copilot/build-github-pages-website",
+  "title": "Build a branded GitHub Pages site for Thrash Technologies",
+  "body": " the repository root on pushes to `main` or manual runs. Enable GitHub Actions as the Pages source in repository settings.\n- **Project links:** Link each showcase card to its GitHub repository and provide a link to browse all organization repositories.\n\n```yaml\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n```\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n\n\n<!-- START COPILOT ORIGINAL PROMPT -->\n\n\n\n<details>\n\n<summary>Original prompt</summary>\n\n> build a github pages website for this organization, add the project from this organization as showcase. follow the styyling too\n\n\n</details>\n\n",
+  "labels": [],
+  "authors": [
+   "muhammadzaini213",
+   "muhammadzaini213 <163093916+muhammadzaini213@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Build branded GitHub Pages organization site"
+  ],
+  "additions": 353,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/RichardTorresRivera/proyecto-taller-aplicaciones-sociales/pull/1",
+  "repo": "RichardTorresRivera/proyecto-taller-aplicaciones-sociales",
+  "user": "RichardTorresRivera",
+  "app": "copilot-swe-agent",
+  "head": "copilot/fix-verificar-job-failure",
+  "title": "Documentar PG_POOL_MAX en el contrato OpenAPI",
+  "body": "## Tarea y requisitos\n- Tarea de spec: T012-01\n- RF/RNF cubiertos: RF-1201\n- Agent Trace (ruta al JSON): `docs/agent-trace/openapi-pool-runtime.json`\n\n## Evidencia\n- Tests, typecheck, lint, build: Verificador OpenAPI, `npm test`, `npm run typecheck` y `npm run lint` pasan; CI remoto pendiente de nueva ejecuci\u00f3n.\n- Migraciones inmutables y cobertura: Sin cambios.\n- Para infraestructura: Bicep build, what-if y despliegue (indicar pendientes): Sin cambios de infraestructura.\n- Para RNF-303: grupos Flex, conexiones auxiliares, cuota y carga medida: No aplica.",
+  "labels": [],
+  "authors": [
+   "RichardTorresRivera",
+   "RichardTorresRivera <135189095+RichardTorresRivera@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "fix(api): document pool runtime variable"
+  ],
+  "additions": 26,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/burkeholland/markdoc/pull/2629",
+  "repo": "burkeholland/markdoc",
+  "user": "burkeholland",
+  "app": "copilot-swe-agent",
+  "head": "copilot/task-686963-1342860460-47a8871b-74a6-58b0-8a75-91d563f8a54b",
+  "title": "Improve Markdoc search discovery",
+  "body": "Markdoc\u2019s homepage lacked a clear search title and canonical URL, crawler endpoints returned 404, and the sign-in page could be indexed.\n\n- **Homepage:** Describe Markdoc as a collaborative Markdown editor and canonicalize campaign URLs to the homepage.\n- **Crawlers:** Add a robots file and a homepage-only sitemap.\n- **Sign-in:** Add `noindex` while preserving document link previews.",
+  "labels": [],
+  "authors": [
+   "burkeholland",
+   "burkeholland <686963+burkeholland@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Improve search discovery metadata"
+  ],
+  "additions": 66,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/jvoytek/cookie-sanity/pull/341",
+  "repo": "jvoytek/cookie-sanity",
+  "user": "jvoytek",
+  "app": "copilot-swe-agent",
+  "head": "copilot/avoid-initializing-hidden-chart-mobile",
+  "title": "Skip mounting the dashboard projection chart below the `md` breakpoint",
+  "body": "witched to Nuxt's `LazyInventoryProjectionChart` so the chart's code loads only when the chart is shown.\n  - Whether lazy loading gives a measurable gain beyond the conditional mount is not established. It can be dropped if measurement shows no benefit.\n\n- **Tests (`pages/index.test.ts`)**\n  - The tests cover a small viewport (chart absent) and a desktop viewport (chart present).\n  - They also cover resizing in both directions, with `isMobile` toggled.\n  - The chart is stubbed, so the tests check mounting only, not its data or controls.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #337",
+  "labels": [],
+  "authors": [
+   "jvoytek",
+   "jvoytek <8864493+jvoytek@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Apply remaining changes"
+  ],
+  "additions": 66,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/ivoarnet/family-butler-v2/pull/175",
+  "repo": "ivoarnet/family-butler-v2",
+  "user": "ivoarnet",
+  "app": "copilot-swe-agent",
+  "head": "copilot/extend-ai-usage-limit",
+  "title": "Document how to increase household AI usage limits",
+  "body": "The household AI request limit may be too low. Document how to raise it through server-side Azure settings.\n\n- **Configuration:** Explain that the default is 100 requests per household per rolling 24 hours, and that the per-user default of 40 also applies.\n- **Example:** `AGENT_HOUSEHOLD_DAILY_LIMIT=250`; increase `AGENT_USER_DAILY_LIMIT` as needed.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #174",
+  "labels": [],
+  "authors": [
+   "ivoarnet",
+   "ivoarnet <226033720+ivoarnet@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Document household AI usage limit configuration",
+   "Clarify request-count versus token limits"
+  ],
+  "additions": 4,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/quamotion/dotnet-packaging/pull/285",
+  "repo": "quamotion/dotnet-packaging",
+  "user": "qmfrederik",
+  "app": "copilot-swe-agent",
+  "head": "copilot/fix-warning-netsdk1206",
+  "title": "Use portable Windows RID for native lzma asset",
+  "body": "`Packaging.Targets` packages its Windows native library under `win7-x64`, causing NETSDK1206 on .NET 8+ and preventing default runtime asset selection.\n\n- **Package layout:** Move `lzma.dll` to `runtimes/win-x64/native`.\n- **Native loading:** Update the loader to use the matching portable RID path.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #265",
+  "labels": [],
+  "authors": [
+   "qmfrederik",
+   "qmfrederik <9918129+qmfrederik@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Use portable Windows RID for native lzma asset"
+  ],
+  "additions": 4,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/MikeSmith12/excel-report-demo/pull/1",
+  "repo": "MikeSmith12/excel-report-demo",
+  "user": "MikeSmith12",
+  "app": "copilot-swe-agent",
+  "head": "copilot/empty-repository",
+  "title": "Remove starter files for an empty repository",
+  "body": "The repository should remain empty rather than contain build or project scaffolding.\n\n- **Changes**\n  - Remove the placeholder README and Java-specific `.gitignore`.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n\n\n<!-- START COPILOT ORIGINAL PROMPT -->\n\n\n\n<details>\n\n<summary>Original prompt</summary>\n\n> Don't build anything.  I just want an empty repository with an address.\n\n\n</details>\n\n",
+  "labels": [],
+  "authors": [
+   "MikeSmith12",
+   "MikeSmith12 <42154441+MikeSmith12@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Remove starter files for empty repository"
+  ],
+  "additions": 0,
+  "deletions": 26
+ },
+ {
+  "url": "https://github.com/Azure/azure-sdk-for-net/pull/65245",
+  "repo": "Azure/azure-sdk-for-net",
+  "user": "jorgerangel-msft",
+  "app": "copilot-swe-agent",
+  "head": "copilot/make-system-clientmodel-ga",
+  "title": "Promote System.ClientModel configuration and DI APIs to GA; keep the credential resolver APIs experimental",
+  "body": "https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md#sdk-generation-guidelines)\n- [ ] If an SDK is being regenerated based on a new swagger spec, a link to the pull request containing these swagger spec changes has been included above.\n- [ ] The generate.cmd file for the SDK has been updated with the version of AutoRest, as well as the commitid of your swagger spec or link to the swagger spec, used to generate the code.\n- [ ] The `*.csproj` and `AssemblyInfo.cs` files have been updated with the new version of the SDK.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #65244\n",
+  "labels": [],
+  "authors": [
+   "Jorge Rangel <jorgerangel@microsoft.com>",
+   "jorgerangel-msft",
+   "jorgerangel-msft <102122018+jorgerangel-msft@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Promote non-resolver SCME0002 configuration and DI APIs to GA",
+   "Merge remote-tracking branch 'origin/main' into copilot/make-system-clientmodel-ga",
+   "Align configuration API graduation with experimental attribute guidelines",
+   "Apply focused configuration API review cleanup"
+  ],
+  "additions": 293,
+  "deletions": 65
+ },
+ {
+  "url": "https://github.com/DanDoesGamedev/dandoesgamedev.github.io/pull/1",
+  "repo": "DanDoesGamedev/dandoesgamedev.github.io",
+  "user": "newwby",
+  "app": "copilot-swe-agent",
+  "head": "copilot/gh-action-update-theme",
+  "title": "Sync shared theme tokens from the portfolio site",
+  "body": "Keep this GitHub Pages site\u2019s theme aligned with updates to `newwby.github.io`.\n\n- **Automated sync:** Add a scheduled and manually triggerable workflow that copies upstream `tokens.css` and commits only when it changes.\n- **Documentation:** Note the sync source and cadence in the README.\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n\n\n<!-- START COPILOT ORIGINAL PROMPT -->\n\n\n\n<details>\n\n<summary>Original prompt</summary>\n\n> GitHub page site - needs a GH Action to match theme with https://newwby.github.io/ on any updates to that site theme\n\n\n</details>\n\n",
+  "labels": [],
+  "authors": [
+   "newwby",
+   "newwby <60653155+newwby@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Add scheduled upstream theme sync"
+  ],
+  "additions": 46,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/github/gh-aw/pull/82650",
+  "repo": "github/gh-aw",
+  "user": "pelikhan",
+  "app": "copilot-swe-agent",
+  "head": "copilot/push-to-pull-request-branch",
+  "title": "Investigate signed rebasing of pull request branches",
+  "body": "PR branch updates cannot currently rebase onto a moved base while retaining signed commits and protecting against intervening branch updates.\n\n- **Status:** No implementation changes were made.\n- **Open question:** How should the agent\u2019s checked-out revision be authenticated for non-triggering target PRs before force-updating their branches?\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\n- Fixes #82648",
+  "labels": [],
+  "authors": [
+   "pelikhan",
+   "pelikhan <4175913+pelikhan@users.noreply.github.com>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "Initial plan"
+  ],
+  "additions": 0,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/Sesughun/games/pull/1",
+  "repo": "Sesughun/games",
+  "user": "Sesughun",
+  "app": "copilot-swe-agent",
+  "head": "copilot/revenue-reality-check",
+  "title": "Add Sunny Sprint runner and leaderboard",
+  "body": "tier merged, combo bonuses.\n> ```\n> \n> **Stack tower**\n> ```\n> A block slides left-right; tap to drop it. Overhang gets cut off, so the tower\n> narrows with misses. Perfect placement gives a streak bonus and the block grows\n> back slightly. Camera scrolls up. Background color shifts every 10 floors.\n> ```\n> \n> **Idle clicker**\n> ```\n> Tap a big character to earn coins. 8 upgrades (auto-tapper, multiplier, etc.)\n> with exponential cost curves. Offline earnings on return, doubled via rewarded\n> ad. Save to localStorage and sync to the server with a generated player ID.\n> ```\n> \n> \n\n\n</details>\n\n",
+  "labels": [],
+  "authors": [
+   "Sesughun",
+   "Sesughun <115801860+Sesughun@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Scaffold runner stack and leaderboard API",
+   "Implement Sunny Sprint runner and privacy flow"
+  ],
+  "additions": 2688,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/mbalous/nbt-android-auto/pull/80",
+  "repo": "mbalous/nbt-android-auto",
+  "user": "mbalous",
+  "app": null,
+  "head": "copilot/qnx-abi-audit",
+  "title": "Improve open QNX ABI checks and byte-order conversions",
+  "body": "der conversions and cover C/C++ use.\n- Extend ABI probes for file, socket and threading layouts; document the unsupported 64-bit file-offset mode.\n\n## How was it tested?\n- [ ] Builds in the QNX 6.5 VM (VM unavailable)\n- [ ] Tested on a car\n- [x] Not tested on a car: experimental toolchain; no vehicle access requested\n- Host regression tests and GCC 4.4.2 QNX cross-compilation.\n\n## Checklist\n- [x] No passwords, keys, head-unit libraries or private logs in the diff\n- [x] Docs updated if behaviour or setup changed\n- [x] I agree that this contribution is licensed under PolyForm Noncommercial 1.0.0",
+  "labels": [],
+  "authors": [
+   "mbalous",
+   "mbalous <mbalous@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Improve open QNX ABI checks and byte-order conversions",
+   "Merge origin/main"
+  ],
+  "additions": 76,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/ridiferd/CutiAPI/pull/1",
+  "repo": "ridiferd/CutiAPI",
+  "user": "ridiferd",
+  "app": "copilot-swe-agent",
+  "head": "copilot/api-pengajuan-cuti-pegawai",
+  "title": "Perkuat validasi API pengajuan cuti",
+  "body": "l satu tes per kriteria 2 dan 3.\n> ### Tags\n> .NET 11; demo; US-1024\n> ### Acceptance Criteria\n> 1.  `POST /api/cuti` menerima nama pegawai, tanggal mulai, dan jumlah hari.\n> 2.  Jumlah hari harus 1 sampai 12, dan tanggal mulai tidak boleh di masa lalu.\n> 3.  Sisa cuti dicek ke database secara async.\n> 4.  Endpoint tercantum di dokumen OpenAPI.\n> 5.  Ada tes unit untuk kasus valid dan tidak valid.\r\n> \n\n\n</details>\n\n\n\n<!-- START COPILOT CODING AGENT SUFFIX -->\n\nWork item: [AB#800](https://ridife.visualstudio.com/8a7a919c-1711-469d-983d-cd9f4ca40ed5/_workitems/edit/800)\r\nCreated via Azure DevOps",
+  "labels": [],
+  "authors": [
+   "ridiferd",
+   "ridiferd <65213950+ridiferd@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Harden leave validation and use repository abstraction"
+  ],
+  "additions": 99,
+  "deletions": 12
+ },
+ {
+  "url": "https://github.com/WhiteMonkeyFlow/EcoDroid/pull/1",
+  "repo": "WhiteMonkeyFlow/EcoDroid",
+  "user": "WhiteMonkeyFlow",
+  "app": "copilot-swe-agent",
+  "head": "copilot/fix-github-actions-job-build",
+  "title": "Fix Android SDK setup in debug APK workflow",
+  "body": "The build job fails because `setup-android` attempts to install the obsolete `tools` package.\n\n- **SDK setup:** Override the default packages with `platform-tools`, Android 35, and build tools 34.0.0.",
+  "labels": [],
+  "authors": [
+   "WhiteMonkeyFlow",
+   "WhiteMonkeyFlow <339711192+WhiteMonkeyFlow@users.noreply.github.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Initial plan",
+   "Fix Android SDK packages in build workflow"
+  ],
+  "additions": 2,
+  "deletions": 0
+ }
+]

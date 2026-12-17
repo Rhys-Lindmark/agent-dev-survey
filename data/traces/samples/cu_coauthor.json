@@ -1,0 +1,586 @@
+[
+ {
+  "url": "https://github.com/Carmelo-Rose/deepseek-harness/pull/287",
+  "repo": "Carmelo-Rose/deepseek-harness",
+  "user": "Carmelo-Rose",
+  "app": "cursor",
+  "head": "cursor/turn-error-recovery-followup-4896",
+  "title": "\u5931\u8d25\u884c\u53ea\u7559\u6700\u65b0\u6062\u590d\uff0c\u5e76\u6536\u7d27\u6210\u5458\u91cd\u8bd5",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-76248d98-b8fe-5294-a194-060753444896&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent",
+   "\u9ad8\u7ea7\u5f00\u53d1\u5de5\u7a0b\u5e08 <senior-dev@agents.local>"
+  ],
+  "trailers": [
+   "Co-authored-by: Carmelo-Rose <Carmelo-Rose@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "fix(ui-chat): \u53ea\u8ba9\u6700\u65b0\u5931\u8d25\u884c\u53ef\u6062\u590d\uff0c\u5e76\u6536\u7d27\u6210\u5458\u91cd\u8bd5",
+   "fix(ui-chat): \u6309\u8bbe\u8ba1\u6536\u7d27\u5931\u8d25\u884c\u6309\u94ae\u7684\u4e3b\u6b21\u548c\u7b49\u5f85\u6001",
+   "fix(ui-chat): align turn error code under details; no hover while busy",
+   "fix(ui-chat): \u4fee\u68c0\u6d4b\u62a5\u51fa\u7684\u5931\u8d25\u884c\u65ad\u8a00\u548c\u6d4b\u8bd5\u6869"
+  ],
+  "additions": 674,
+  "deletions": 91
+ },
+ {
+  "url": "https://github.com/Carmelo-Rose/deepseek-harness/pull/286",
+  "repo": "Carmelo-Rose/deepseek-harness",
+  "user": "Carmelo-Rose",
+  "app": "cursor",
+  "head": "cursor/input-chips-narrow-layout-baf2",
+  "title": "\u7a84\u5c4f\u8f93\u5165\u82af\u7247\u4fdd\u7559\u6587\u5b57\uff0c\u6a21\u578b\u4e0d\u652f\u6301\u65f6\u7f6e\u7070",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-0f079549-6db6-5c86-9847-ff27d161baf2&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Carmelo-Rose",
+   "Cursor Agent <cursoragent@cursor.com>",
+   "JalenHe_4 <554221991@qq.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Carmelo-Rose <Carmelo-Rose@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "\u7a84\u5c4f\u8f93\u5165\u82af\u7247\u4fdd\u7559\u6587\u5b57\uff0c\u6a21\u578b\u4e0d\u652f\u6301\u65f6\u7f6e\u7070",
+   "\u4fee\u6b63\u751f\u56fe\u82af\u7247\u5305\u88f9\u5c42\u7684\u7f29\u8fdb",
+   "\u8ba9\u7f6e\u7070\u82af\u7247\u628a\u63d0\u793a\u6c14\u6ce1\u6302\u5230\u6309\u94ae\u4e0a",
+   "\u53bb\u6389\u9759\u6001\u5206\u6bb5\u591a\u4f59\u7684 ref \u65ad\u8a00\uff0c\u5e76\u7ed9\u70b9\u51fb\u6869\u6807\u51fa\u4e8b\u4ef6\u7c7b\u578b"
+  ],
+  "additions": 745,
+  "deletions": 266
+ },
+ {
+  "url": "https://github.com/Carmelo-Rose/deepseek-harness/pull/285",
+  "repo": "Carmelo-Rose/deepseek-harness",
+  "user": "Carmelo-Rose",
+  "app": "cursor",
+  "head": "cursor/compliance-report-copy-0a32",
+  "title": "\u8fdd\u7981\u68c0\u6d4b\u62a5\u544a\u6309\u5206\u7ec4\u8bf4\u660e\u672a\u6838\u5bf9\u9879\uff0c\u5e76\u53bb\u6389\u5b9e\u9a8c\u89d2\u6807",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-695f8455-508c-519f-a4e0-9d9299320a32&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [
+   "runner:\u670d\u52a1\u673a",
+   "runner:\u5f00\u53d1\u673a"
+  ],
+  "authors": [
+   "Carmelo-Rose",
+   "Cursor Agent <cursoragent@cursor.com>",
+   "JalenHe_4 <554221991@qq.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Carmelo-Rose <Carmelo-Rose@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "\u8fdd\u7981\u68c0\u6d4b\u6309\u5206\u7ec4\u8bf4\u660e\u672a\u6838\u5bf9\u9879\uff0c\u5e76\u53bb\u6389\u5b9e\u9a8c\u89d2\u6807\u3002",
+   "\u8865\u4e0a\u8fdd\u7981\u68c0\u6d4b\u62a5\u544a\u8fd9\u6279\u6f0f\u6389\u7684\u6d4b\u8bd5\u3001\u7f29\u8fdb\u548c\u7ffb\u8bd1\u914d\u5bf9\u3002",
+   "Merge origin/main into the compliance report copy branch.",
+   "Merge origin/main into the compliance report copy branch.",
+   "fix(product-compliance): keep the workbook picker on an unmatched product"
+  ],
+  "additions": 281,
+  "deletions": 72
+ },
+ {
+  "url": "https://github.com/redhat-cop/vault-config-operator/pull/425",
+  "repo": "redhat-cop/vault-config-operator",
+  "user": "raffaelespazzoli",
+  "app": null,
+  "head": "fixes-416",
+  "title": "fix: omit EC2-only AWS auth role fields for IAM and allow optional cl\u2026",
+  "body": "\u2026ient credentials (#416)\n\nVault rejects disallow_reauthentication, allow_instance_migration, and role_tag on non-ec2 roles; also allow AWSAuthEngineClientConfig without AWSCredentials so IRSA/default chains work.\n\nfixes: #416 \n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\nrh-pre-commit.version: 2.4.0\nrh-pre-commit.check-secrets: ENABLED",
+  "labels": [],
+  "authors": [
+   "Raffaele Spazzoli <raffaele.spazzoli@gmail.com>",
+   "raffaelespazzoli"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "fix: omit EC2-only AWS auth role fields for IAM and allow optional client credentials (#416)"
+  ],
+  "additions": 80,
+  "deletions": 4
+ },
+ {
+  "url": "https://github.com/hiwavebrowser/hiwave-macos/pull/1159",
+  "repo": "hiwavebrowser/hiwave-macos",
+  "user": "cursor[bot]",
+  "app": null,
+  "head": "coverage/auto-develop-nov14",
+  "title": "test: portable pins for head raw-text, GR7 cyclic percent, FX1 flex min",
+  "body": "n-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/automations/b4f4396a-b83a-11f1-977f-f6b8f2fcf9b2\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/view-automation-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/view-automation-light.png\"><img alt=\"View Automation\" width=\"141\" height=\"28\" src=\"https://cursor.com/assets/images/view-automation-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [
+   "r2-pass",
+   "r1-clear"
+  ],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: petec4244 <petec4244@gmail.com>"
+  ],
+  "msgs": [
+   "test: portable pins for head raw-text, GR7 cyclic percent, FX1 flex min"
+  ],
+  "additions": 221,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/payam-foundation/dotvpn-wire/pull/32",
+  "repo": "payam-foundation/dotvpn-wire",
+  "user": "davodm",
+  "app": null,
+  "head": "chore/dual-license",
+  "title": "chore: dual-license under AGPL-3.0-only or PolyForm-Noncommercial-1.0.0",
+  "body": "dotvpn-client and dotvpn-android are AGPL-3.0-only and link this module, so\nit must be available under AGPL. SPDX headers on every Go file, CI check\nfor them, and workflow_dispatch on release-please.\n\nSigned-off-by: davodm <irdavidnet@gmail.com>\nCo-authored-by: Cursor <cursoragent@cursor.com>\n",
+  "labels": [],
+  "authors": [
+   "davodm",
+   "davodm <irdavidnet@gmail.com>"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "chore: dual-license under AGPL-3.0-only or PolyForm-Noncommercial-1.0.0"
+  ],
+  "additions": 763,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/muffin-project/muffin-agent/pull/953",
+  "repo": "muffin-project/muffin-agent",
+  "user": "GiustoPiedimonte",
+  "app": "cursor",
+  "head": "cursor/dead-memory-tables-rich-media-0c9b",
+  "title": "Stop creating unused memory tables and refuse oversized inbound rich media",
+  "body": "ht=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-b2516c05-95f6-5517-b911-7e0e94ae0c9b&cursor_ref=pr_footer&cursor_cta=open_in_cursor\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursor@agent.invalid>",
+   "Giusto Piedimonte <37446329+GiustoPiedimonte@users.noreply.github.com>",
+   "GiustoPiedimonte",
+   "Grok Bot <grok-bot@agent.invalid>"
+  ],
+  "trailers": [
+   "Co-authored-by: Giusto Piedimonte <GiustoPiedimonte@users.noreply.github.com>"
+  ],
+  "msgs": [
+   "Stop creating unused memory tables and refuse oversized inbound rich media",
+   "Merge branch 'dev' into cursor/dead-memory-tables-rich-media-0c9b",
+   "Merge remote-tracking branch 'origin/dev' into cursor/dead-memory-tables-rich-media-0c9b",
+   "style: apply Biome formatting and import order after merging dev"
+  ],
+  "additions": 634,
+  "deletions": 121
+ },
+ {
+  "url": "https://github.com/brz-anderson/brza-workflow/pull/1",
+  "repo": "brz-anderson/brza-workflow",
+  "user": "brz-anderson",
+  "app": "cursor",
+  "head": "cursor/pln-025-feedbacks-f7d0",
+  "title": "feat(notes): g\u00eanero work/feedbacks/ no checador (PLN-025/P2)",
+  "body": "t=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>\n\n<!-- CURSOR_SUMMARY -->\n---\n\n> [!NOTE]\n> **Low Risk**\n> Scoped to documentation and note-validation rules with dedicated tests; no auth, indexing, or commit-path changes beyond the checker.\n> \n> <sup>Reviewed by [Cursor Bugbot](https://cursor.com/bugbot) for commit 02fe2a51bd021137f56cc61991a80d2a1612e536. Configure [here](https://www.cursor.com/dashboard/bugbot).</sup>\n<!-- /CURSOR_SUMMARY -->",
+  "labels": [],
+  "authors": [
+   "Bob The Builder <bob@brza.dev>",
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent"
+  ],
+  "trailers": [
+   "Co-authored-by: Anderson Pereira Brzezinski <contato@brza.dev>"
+  ],
+  "msgs": [
+   "feat(notes): o g\u00eanero work/feedbacks/ entra na norma e no checador (PLN-025/P2)",
+   "fix(notes): o feedback l\u00ea o corpo, e o init copia a pasta (PLN-025/P2)",
+   "fix(notes): coment\u00e1rio e docstring do feedback descrevem a regra"
+  ],
+  "additions": 234,
+  "deletions": 9
+ },
+ {
+  "url": "https://github.com/Dodaios/Dodaios/pull/1663",
+  "repo": "Dodaios/Dodaios",
+  "user": "rubenluetke",
+  "app": "claude",
+  "head": "claude/release-version-5-2-0-ni8pq6",
+  "title": "fix(readme): the contributor wall credits co-authors of commits too",
+  "body": "-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-light.svg\"><img alt=\"Autofix with [code]smith\" src=\"https://pr-comments-assets.blacksmith.sh/codesmith/autofix-with-codesmith-dark-3x.png\" width=\"190\" height=\"28\"></picture></a>\n<sup><a href=\"https://app.blacksmith.sh/Dodaios/codesmith/Dodaios/pr/1663?autoLogin=true&ref=codesmith_pr_footer\">Open in [code]smith</a> \u00b7 Need help on this PR? Tag <code>@codesmith-bot</code> with what you need.</sup>\n\n<!-- codesmith:autofix:disabled -->\n<!-- /codesmith:footer -->",
+  "labels": [
+   "auto-merge"
+  ],
+  "authors": [
+   "Claude <noreply@anthropic.com>",
+   "claude"
+  ],
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  ],
+  "msgs": [
+   "fix(readme): the contributor wall credits co-authors of commits too"
+  ],
+  "additions": 335,
+  "deletions": 6
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/160",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "archive-ai-iam",
+  "title": "Stop publishing the archived explore-ai and explore-iam docs",
+  "body": "ource, and local edits to\nthe archived copies kept showing up as changes to publish.\n\nThis removes the two folders from the index (the local files stay),\ndrops their re-allow rules so the default-deny .gitignore ignores\nthem, takes them out of the sync-repo stage list, and points the\ncatalog, Workspace Map index and C4 skill links to explore-workspace.\n\nReferences:\n- https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories\n- https://git-scm.com/docs/gitignore\n- https://github.com/felixzhu97/explore-workspace\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Stop publishing the archived explore-ai and explore-iam docs"
+  ],
+  "additions": 19,
+  "deletions": 7415
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/159",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "three-license",
+  "title": "Update Explore Three license to Apache-2.0",
+  "body": "The project repo moved from MIT to Apache-2.0, but the published\nREADME still named MIT.\n\nReferences:\n- https://www.apache.org/licenses/LICENSE-2.0\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Update Explore Three license to Apache-2.0"
+  ],
+  "additions": 1,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/158",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "portfolio-story-map",
+  "title": "Sync Explore Portfolio story map and drop unused PNGs",
+  "body": "le epics, so readers could not see which\nstories exist or whether they ship. The rendered C4 PNGs are not\nlinked from any published page, so they only add a second copy of the\nPlantUML sources to keep in sync.\n\nThis gives every epic numbered stories (US-01 to US-23) with status,\nremoves the unlinked PNG renders so the .puml files stay the single\nsource, and switches the README license from MIT to Apache-2.0.\n\nReferences:\n- https://www.jpattonassociates.com/user-story-mapping/\n- https://c4model.com/\n- https://www.apache.org/licenses/LICENSE-2.0\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Sync Explore Portfolio story map and drop unused PNGs"
+  ],
+  "additions": 432,
+  "deletions": 188
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/157",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "ml-story-map",
+  "title": "Sync Explore ML story map, UI port and license",
+  "body": "The Model Test UI now serves on port 4210 in the project repo, but the\npublished README, Glossary and C4 diagrams still said 4200. The story\nmap also had no per-epic story files.\n\nThis updates the port in all published docs, adds the epic files for\nmodular services, the unified app and the operator console, and\nswitches the README license from MIT to Apache-2.0.\n\nReferences:\n- https://www.jpattonassociates.com/user-story-mapping/\n- https://c4model.com/\n- https://www.apache.org/licenses/LICENSE-2.0\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Sync Explore ML story map, UI port and license"
+  ],
+  "additions": 291,
+  "deletions": 31
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/156",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "commerce-story-map",
+  "title": "Sync Explore Commerce story map and license",
+  "body": "ll listed the storefront, checkout and\nadmin epics as planned, while the product already ships them. The AI\nagent BFF epic had no number, and the order lifecycle work that comes\nnext was not on the map.\n\nThis marks US-01 to US-09 as done, renames the BFF epic to E4, adds\nE5 (order lifecycle and payment boundary) and E6 (order living docs)\nas planned, and switches the README license from MIT to Apache-2.0 to\nmatch the project repo.\n\nReferences:\n- https://www.jpattonassociates.com/user-story-mapping/\n- https://www.apache.org/licenses/LICENSE-2.0\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Sync Explore Commerce story map and license"
+  ],
+  "additions": 337,
+  "deletions": 49
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/155",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "naming-standards",
+  "title": "Add naming standards and references for all products",
+  "body": ". The naming plan adopts Google\nAIP for REST, adds field validation and a standard-edition rule,\nrequires annotating the followed standard at every definition site,\nand lists the renames for every product, including two public env\nvars that leak personal data. The migration plan points phases 6-8 at\nthe matching lists.\n\nReferences:\n- http://www.npc.gov.cn/c2/c30834/202108/t20210820_313088.html\n- https://www.iso.org/standard/64758.html\n- https://google.aip.dev/136\n- https://www.rfc-editor.org/rfc/rfc9429\n- https://www.rfc-editor.org/rfc/rfc6648\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Add naming standards and references for all products"
+  ],
+  "additions": 595,
+  "deletions": 0
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/154",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "record-archive",
+  "title": "Record the early archive of explore-ai and explore-iam",
+  "body": "Both original repositories were archived on 2026-11-14, a week before\nthe planned end of the explore-ai observation period, because phase 5\nwas merged and production checked out. The plan still scheduled step\n4.5 for 2026-11-21 and listed both repositories under phase 9.4.\n\nAn archived repository stays readable, so Render and Vercel can still\nbuild from it and the rollback path is unchanged.\n\nReferences:\n- https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Record the early archive of explore-ai and explore-iam"
+  ],
+  "additions": 4,
+  "deletions": 3
+ },
+ {
+  "url": "https://github.com/felixzhu97/explore/pull/152",
+  "repo": "felixzhu97/explore",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "record-phase-5",
+  "title": "Record how phase 5 was built",
+  "body": "All phase 5 pull requests are merged and production was checked after\nthe merge, but the plan still said phase 5 was in progress. It now\nrecords what each step actually did, how it was verified, what is left\nover, and the lessons from moving IAM onto typed ids.\n\nReferences:\n- https://www.domainlanguage.com/ddd/reference/\n- https://www.rfc-editor.org/rfc/rfc9457\n- https://michaelfeathers.silvrback.com/characterization-testing\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Record how phase 5 was built"
+  ],
+  "additions": 31,
+  "deletions": 1
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/39",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "ios-ci-skip-docs",
+  "title": "Skip iOS CI for docs-only changes",
+  "body": "OS build and\nsimulator test run, because the iOS path filters matched every file\nin the app folder. Markdown files no longer trigger the iOS workflows.\n\nA new push to a pull request now cancels the older iOS run for the\nsame branch, so superseded commits stop using macOS runner time. Runs\non main always finish.\n\nReferences:\n- https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions\n- https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Skip iOS CI for docs-only changes"
+  ],
+  "additions": 14,
+  "deletions": 8
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/36",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "shared-kernel-iam",
+  "title": "Move IAM entities onto the shared kernel with typed ids",
+  "body": "es and still pass, covering round trips for\nevery aggregate, version increments and audit timestamps. Token claims,\nSCIM ids and API responses keep the raw id string. Uniqueness checks\nand the role lookup query now compare id values, not id objects.\n\nReferences:\n- https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2\n- https://docs.jboss.org/hibernate/orm/7.0/userguide/html_single/Hibernate_User_Guide.html\n- https://martinfowler.com/bliki/ValueObject.html\n- https://michaelfeathers.silvrback.com/characterization-testing\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Move IAM entities onto the shared kernel with typed ids"
+  ],
+  "additions": 1001,
+  "deletions": 348
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/35",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "shared-provisioning",
+  "title": "Share SCIM provisioning helpers and test the IAM push contract",
+  "body": "int, with the IAM user id stored as the account subject.\n\nMalformed filters now answer \"invalid filter\" instead of the SDK\nmessage, which can repeat the caller's filter value. The iam push\nlistener test no longer seeds the demo user, whose late push to the\ntest target made it flaky.\n\nReferences:\n\n- https://datatracker.ietf.org/doc/html/rfc7644\n- https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html\n- https://docs.gradle.org/current/userguide/java_testing.html\n- https://martinfowler.com/bliki/ContractTest.html\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Share SCIM provisioning helpers and test the IAM push contract"
+  ],
+  "additions": 599,
+  "deletions": 373
+ },
+ {
+  "url": "https://github.com/RustPython/RustPython/pull/9834",
+  "repo": "RustPython/RustPython",
+  "user": "youknowdot",
+  "app": null,
+  "head": "fix/int-str-limit-exact-20261114",
+  "title": "Fix decimal digit boundaries without copying oversized integers",
+  "body": "edit to Jacob-Met for the source PR and regression cases. Our follow-up commit is authored by youknowdot and carries its own assistance disclosure.\n\nCI result: exact head `b4476738` passed all executed checks in [run 43589169077](https://github.com/RustPython/RustPython/actions/runs/43589169077), including Linux/macOS/Windows/WASI snippet/CPython jobs, three OS Rust test jobs, Ubuntu Clippy, Miri, WASM package/demo, lint, doc and shear. CodSpeed also passed. Conditional cargo-check/Clippy jobs and pyperformance were skipped, not claimed as executed. This does not claim local C-API validation.\n",
+  "labels": [],
+  "authors": [
+   "Cursor Agent <cursoragent@cursor.com>",
+   "cursoragent",
+   "youknowdot",
+   "youknowdot <dot@youknowone.org>"
+  ],
+  "trailers": [],
+  "msgs": [
+   "fix(int): allow maximum-length decimal conversions",
+   "perf(int): use power-of-ten threshold at digit boundary",
+   "fix(int): avoid rejecting multi-digit estimate errors",
+   "Merge original #9823 history and avoid oversized integer copies"
+  ],
+  "additions": 37,
+  "deletions": 10
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/34",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "shared-identity",
+  "title": "Validate IAM bearer tokens with Spring Boot resource server properties",
+  "body": " issuer is blank by default, so validation and the\nSCIM endpoint stay off until it is set; local development sets it in\n.env. The rule that only token callers need a scope moves to\nshared/identity as BearerTokenScopeAuthorization.\n\nrender.yaml drops the old switch because a blank issuer already turns\nvalidation off in production.\n\nReferences:\n\n- https://docs.spring.io/spring-boot/reference/web/spring-security.html\n- https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html\n- https://www.rfc-editor.org/rfc/rfc6750\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Validate IAM bearer tokens with Spring Boot resource server properties"
+  ],
+  "additions": 215,
+  "deletions": 136
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/33",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "shared-errors",
+  "title": "Return API errors as RFC 9457 problem details",
+  "body": "rrors.\nSpring Boot renders the standard Spring MVC failures.\n\nShared handlers name a mistyped parameter without echoing its value,\nand iam's ResponseStatusException reasons are fixed strings now that\nthey reach clients. The ai web app and the iam console read detail\nfirst and still accept the old fields, so either side can deploy\nfirst.\n\nReferences:\n\n- https://www.rfc-editor.org/rfc/rfc9457\n- https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html\n- https://docs.spring.io/spring-boot/reference/web/servlet.html\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Return API errors as RFC 9457 problem details"
+  ],
+  "additions": 759,
+  "deletions": 719
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/32",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "shared-kernel-ai",
+  "title": "Move the ai entity base classes into shared/kernel",
+  "body": "older copy of\nthe same idea. Moving ai's version unchanged makes it the shared\nkernel that iam can adopt next. The owner-aware subclasses stay in ai\nbecause only ai has owners.\n\nThe mapping is unchanged: the Liquibase schema still validates\nagainst every entity. The frozen feature cycles were recorded again\nbecause their class names moved, and five of the ten cycles went\naway with the base classes leaving ai's common package.\n\nReferences:\n\n- https://www.domainlanguage.com/ddd/reference/\n- https://martinfowler.com/eaaCatalog/layerSupertype.html\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Move the ai entity base classes into shared/kernel"
+  ],
+  "additions": 61,
+  "deletions": 45
+ },
+ {
+  "url": "https://github.com/felixzhu97/lab/pull/31",
+  "repo": "felixzhu97/lab",
+  "user": "felixzhu97",
+  "app": null,
+  "head": "shared-architecture-rules",
+  "title": "Share the layer rules between ai and iam",
+  "body": "ever checked that the domain stays\nfree of infra, and ai never checked for cycles between features. Both\nnow run the same rules from shared/architecture, with the root\npackage as a parameter and a fix hint in every message.\n\niam passes all of them. ai has ten existing cycles between features,\nso that rule is frozen: new cycles fail, and fixed ones drop out of\nthe store.\n\nReferences:\n\n- https://www.archunit.org/userguide/html/000_Index.html#_freezing_arch_rules\n- https://docs.gradle.org/current/userguide/java_testing.html#sec:java_test_fixtures\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n\n",
+  "labels": [],
+  "authors": [
+   "felix.zhu <z1434866867@gmail.com>",
+   "felixzhu97"
+  ],
+  "trailers": [
+   "Co-authored-by: Cursor <cursoragent@cursor.com>"
+  ],
+  "msgs": [
+   "Share the layer rules between ai and iam"
+  ],
+  "additions": 649,
+  "deletions": 130
+ }
+]
