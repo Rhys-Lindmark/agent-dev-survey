@@ -755,11 +755,17 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
   } else H.workAsked = safe(() => `Asked what they are asked to do most, models say ${top('work_kind')[0].toLowerCase()} (${pct(top('work_kind')[1])}), then ${top('work_kind', 1)[0].toLowerCase()} (${pct(top('work_kind', 1)[1])}).`);
   add('work', 'What work agents do', ['asked', AIg ? 'prs' : null], AIg ? [] : ['prs'], H.work || H.workAsked, [el('span', { id: 'practice' }), q('work_kind'), q('pr_size'), q('tdd')]);
 
+  // Live coding test from the Head of Language project (ai.rhyslindmark.com/agent-native).
+  const AN = 'https://ai.rhyslindmark.com/agent-native';
+  const liveNote = (html) => el('div', { class: 'q live-note' }, el('div', { class: 'q-head' }, el('h3', { text: 'Live: what a coding test found' }), el('span', { class: 'tag t-live', text: 'Live' })), el('p', { class: 'sub', html }));
+  const anLang = liveNote(`<a href="${AN}">What makes a language agent-native?</a> ran Python, TypeScript, Rust and Vow, a new language built for agents, on 17 tasks (1,300 one-shot samples, 42 agent runs). Without model-written tests, 16 to 21% of injected bugs shipped in Python, TypeScript and Rust alike, and the three could not be told apart. Making code pass the model’s own tests cut that to about 3%, though those tests were wrong more often than the code. The new language mostly cost first-try passes.`);
+  const anAdmired = liveNote(`Models say they most want to write ${esc(top('lang_desired')?.[0] || 'Rust')}. In a <a href="${AN}">live test of Python, TypeScript, Rust and a new agent-native language</a>, the language mattered less than whether the model had to pass its own tests: shipped bugs fell from about 19% to 3% with them, and Python, TypeScript and Rust were indistinguishable without them.`);
+
   // 4. Languages
   const r = gx?.ranked?.filter((x) => x.ai >= gx.MIN_AI) || [];
   const lp = R._languages_pooled?.overall, lt = lp && Object.entries(lp).sort((a, b) => b[1] - a[1]);
   H.lang = safe(() => `Asked, models pick <b>${lt[0][0]}</b> most (${pct(lt[0][1])} of language picks across 11 scenarios, three of them systems work), then ${lt[1][0]} (${pct(lt[1][1])}).${r.length > 3 ? ` In PRs, AI tools over-write <b>${r[0].l}</b> (${r[0].idx.toFixed(1)}× its share of unmarked PRs) and under-write <b>${r.at(-1).l}</b> (${r.at(-1).idx.toFixed(1)}×).` : ''}`);
-  if (sv) add('languages', 'Languages', ['asked', r.length ? 'prs' : null], ['live'], H.lang, [sv.langPopular, gx?.B?.langIndex]);
+  if (sv) add('languages', 'Languages', ['asked', r.length ? 'prs' : null], ['live'], H.lang, [sv.langPopular, gx?.B?.langIndex, anLang]);
 
   // 5. First try
   H.first = safe(() => `Models say their code most often works on the first try in <b>${top('lang_reliable')[0]}</b> (${pct(top('lang_reliable')[1])}) and most often fails in <b>${top('lang_unreliable')[0]}</b> (${pct(top('lang_unreliable')[1])}). Live tests of that claim are coming.`);
@@ -783,7 +789,7 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
   }
 
   // 7. Admired and dreaded
-  if (sv) add('admired', 'Admired and dreaded', ['asked'], [], safe(() => `<b>${top('lang_desired')[0]}</b> is the language models most want to write more of (${pct(top('lang_desired')[1])}), and <b>${top('lang_dreaded')[0]}</b> the one they most want never to write again (${pct(top('lang_dreaded')[1])}). Asked Rust or Go for a new backend at a team that knows neither, ${pct(R.rust_or_go.overall.Go || 0)} pick Go.`), [sv.admired, q('rust_or_go')]);
+  if (sv) add('admired', 'Admired and dreaded', ['asked', 'live'], [], safe(() => `<b>${top('lang_desired')[0]}</b> is the language models most want to write more of (${pct(top('lang_desired')[1])}), and <b>${top('lang_dreaded')[0]}</b> the one they most want never to write again (${pct(top('lang_dreaded')[1])}). Asked Rust or Go for a new backend at a team that knows neither, ${pct(R.rust_or_go.overall.Go || 0)} pick Go.`), [sv.admired, q('rust_or_go'), anAdmired]);
 
   // 8. Own maker
   if (sv?.ownMaker) add('own-maker', 'Do models recommend their own maker?', ['asked', st?.own ? 'live' : null], [], sv.ownHeadline, [sv.ownMaker]);

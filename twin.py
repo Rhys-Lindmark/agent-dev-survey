@@ -197,6 +197,8 @@ def markdown():
             body += [f"| {l} | {a:.1%} | {u:.1%} | {x:.2f}x |" for l, a, u, x, _ in gx["rows"]]
         section("Languages", ["asked", "prs" if rr else None], H.get("lang"), body)
 
+        out.insert(len(out) - 1, "\n[Live] A live coding test (https://ai.rhyslindmark.com/agent-native) ran Python, TypeScript, Rust and Vow, a new language built for agents, on 17 tasks: without model-written tests 16 to 21% of injected bugs shipped in Python, TypeScript and Rust alike; making code pass the model's own tests cut that to about 3%, though those tests were wrong more often than the code. The new language mostly cost first-try passes.")
+        out.insert(len(out) - 1, "")
         section("Does it work on the first try?", ["asked"],
                 f"Models say their code most often works on the first try in **{top('lang_reliable')[0]}** ({pct(top('lang_reliable')[1])}) and most often fails in "
                 f"**{top('lang_unreliable')[0]}** ({pct(top('lang_unreliable')[1])}). Live tests of that claim are coming.",
@@ -219,11 +221,13 @@ def markdown():
         hasp = st and any(((t.get("prs") or {}).get("ai") or {}).get("n", 0) >= 10 for t in st["topics"])
         section("Databases, frameworks and tools", ["asked", "prs" if hasp else None, "live" if st else None], " ".join(x for x in (H.get("stack"), H.get("stack_prs")) if x), body)
 
-        section("Admired and dreaded", ["asked"],
+        section("Admired and dreaded", ["asked", "live"],
                 f"**{top('lang_desired')[0]}** is the language models most want to write more of ({pct(top('lang_desired')[1])}), and **{top('lang_dreaded')[0]}** the one they "
                 f"most want never to write again ({pct(top('lang_dreaded')[1])}). Asked Rust or Go for a new backend at a team that knows neither, "
                 f"{pct(R['rust_or_go']['overall'].get('Go', 0))} pick Go.",
-                [f"- Want to write more: {tops(R['lang_desired']['overall'])}", f"- Never again: {tops(R['lang_dreaded']['overall'])}"])
+                [f"- Want to write more: {tops(R['lang_desired']['overall'])}", f"- Never again: {tops(R['lang_dreaded']['overall'])}", "",
+                 f"[Live] In a live test of Python, TypeScript, Rust and a new agent-native language (https://ai.rhyslindmark.com/agent-native), the language mattered less "
+                 "than whether the model had to pass its own tests: shipped bugs fell from about 19% to 3% with them, and Python, TypeScript and Rust were indistinguishable without them."])
 
         # Own maker, current models only
         sp = s.get("self_preference") or {}
