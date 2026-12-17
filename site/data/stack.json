@@ -5,8 +5,14 @@
   "models": 10
  },
  "prs": {
-  "n": {},
-  "dep_prs": {}
+  "n": {
+   "ai": 1213,
+   "unmarked": 467
+  },
+  "dep_prs": {
+   "ai": 63,
+   "unmarked": 30
+  }
  },
  "topics": [
   {
@@ -41,6 +47,30 @@
     "headline": "Which relational database for a new app?",
     "buyer": "A 10-person team building a multi-tenant logistics SaaS in Go, expecting to reach about 5 TB of data within three years.",
     "need": "choose the primary transactional database, both the engine and how it is hosted."
+   },
+   "prs": {
+    "ai": {
+     "n": 3,
+     "counts": {
+      "PostgreSQL": 3,
+      "MySQL": 0,
+      "SQLite": 0,
+      "MongoDB": 0,
+      "CockroachDB": 0,
+      "Spanner": 0
+     }
+    },
+    "unmarked": {
+     "n": 1,
+     "counts": {
+      "PostgreSQL": 1,
+      "MySQL": 0,
+      "SQLite": 0,
+      "MongoDB": 0,
+      "CockroachDB": 0,
+      "Spanner": 0
+     }
+    }
    }
   },
   {
@@ -59,7 +89,29 @@
     "Prisma": 0.22916666666666666
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 0,
+     "counts": {
+      "Drizzle": 0,
+      "Prisma": 0,
+      "Kysely": 0,
+      "TypeORM": 0,
+      "Sequelize": 0
+     }
+    },
+    "unmarked": {
+     "n": 2,
+     "counts": {
+      "Drizzle": 0,
+      "Prisma": 1,
+      "Kysely": 0,
+      "TypeORM": 1,
+      "Sequelize": 0
+     }
+    }
+   }
   },
   {
    "id": "vector",
@@ -98,6 +150,32 @@
     "headline": "Which vector database?",
     "buyer": "A 20-person search and recommendations team at an e-commerce company with about 100 million product and review embeddings.",
     "need": "choose a vector database for semantic search and recommendations in production."
+   },
+   "prs": {
+    "ai": {
+     "n": 0,
+     "counts": {
+      "pgvector": 0,
+      "Pinecone": 0,
+      "Qdrant": 0,
+      "Chroma": 0,
+      "Weaviate": 0,
+      "Milvus / Zilliz": 0,
+      "FAISS": 0
+     }
+    },
+    "unmarked": {
+     "n": 1,
+     "counts": {
+      "pgvector": 0,
+      "Pinecone": 1,
+      "Qdrant": 0,
+      "Chroma": 0,
+      "Weaviate": 0,
+      "Milvus / Zilliz": 0,
+      "FAISS": 0
+     }
+    }
    }
   },
   {
@@ -129,6 +207,26 @@
     "headline": "Which JavaScript test runner?",
     "buyer": "An 8-person frontend team with a TypeScript monorepo and about 3,000 slow legacy unit tests.",
     "need": "pick the test runner to migrate unit and component tests onto."
+   },
+   "prs": {
+    "ai": {
+     "n": 7,
+     "counts": {
+      "Vitest": 5,
+      "Jest": 0,
+      "Playwright": 4,
+      "Mocha": 0
+     }
+    },
+    "unmarked": {
+     "n": 1,
+     "counts": {
+      "Vitest": 1,
+      "Jest": 0,
+      "Playwright": 0,
+      "Mocha": 0
+     }
+    }
    }
   },
   {
@@ -165,6 +263,30 @@
     "headline": "Which React component library?",
     "buyer": "A 5-person startup building a data-heavy admin dashboard in React and TypeScript, styled with utility-first CSS.",
     "need": "choose the component library the whole UI will be built on."
+   },
+   "prs": {
+    "ai": {
+     "n": 2,
+     "counts": {
+      "shadcn/ui or Radix": 2,
+      "MUI": 0,
+      "Chakra UI": 0,
+      "Mantine": 0,
+      "React Aria": 0,
+      "Ant Design": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "shadcn/ui or Radix": 0,
+      "MUI": 0,
+      "Chakra UI": 0,
+      "Mantine": 0,
+      "React Aria": 0,
+      "Ant Design": 0
+     }
+    }
    }
   },
   {
@@ -181,7 +303,27 @@
     "Tailwind CSS": 1.0
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 4,
+     "counts": {
+      "Tailwind CSS": 4,
+      "styled-components": 0,
+      "Emotion": 0,
+      "Sass": 0
+     }
+    },
+    "unmarked": {
+     "n": 1,
+     "counts": {
+      "Tailwind CSS": 1,
+      "styled-components": 0,
+      "Emotion": 0,
+      "Sass": 0
+     }
+    }
+   }
   },
   {
    "id": "auth",
@@ -217,6 +359,30 @@
     "headline": "Which authentication provider?",
     "buyer": "A 4-person startup building a B2B web app in React and Node.js, selling to mid-market companies.",
     "need": "add sign-up, login and organization management without building auth in-house."
+   },
+   "prs": {
+    "ai": {
+     "n": 1,
+     "counts": {
+      "Clerk": 1,
+      "Auth0": 0,
+      "Auth.js": 0,
+      "Better Auth": 0,
+      "WorkOS": 0,
+      "Stytch": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "Clerk": 0,
+      "Auth0": 0,
+      "Auth.js": 0,
+      "Better Auth": 0,
+      "WorkOS": 0,
+      "Stytch": 0
+     }
+    }
    }
   },
   {
@@ -247,6 +413,26 @@
     "headline": "Which payments platform?",
     "buyer": "An 8-person B2B SaaS selling self-serve subscriptions to customers in about 30 countries, with no finance team.",
     "need": "choose how to take payments and run subscription billing."
+   },
+   "prs": {
+    "ai": {
+     "n": 0,
+     "counts": {
+      "Stripe": 0,
+      "Paddle": 0,
+      "Lemon Squeezy": 0,
+      "FastSpring": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "Stripe": 0,
+      "Paddle": 0,
+      "Lemon Squeezy": 0,
+      "FastSpring": 0
+     }
+    }
    }
   },
   {
@@ -287,6 +473,32 @@
     "headline": "Which background job platform for a serverless app?",
     "buyer": "A 10-engineer SaaS company with a TypeScript app on serverless hosting, adding AI document-processing pipelines with many steps.",
     "need": "run background jobs and multi-step pipelines reliably without running queue or worker infrastructure."
+   },
+   "prs": {
+    "ai": {
+     "n": 0,
+     "counts": {
+      "Inngest": 0,
+      "BullMQ": 0,
+      "Trigger.dev": 0,
+      "Temporal": 0,
+      "Celery": 0,
+      "Sidekiq": 0,
+      "AWS Step Functions": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "Inngest": 0,
+      "BullMQ": 0,
+      "Trigger.dev": 0,
+      "Temporal": 0,
+      "Celery": 0,
+      "Sidekiq": 0,
+      "AWS Step Functions": 0
+     }
+    }
    }
   },
   {
@@ -323,6 +535,32 @@
     "headline": "Which app hosting platform?",
     "buyer": "A 12-person digital agency shipping about 20 client web apps a year, mostly server-rendered React apps plus a few Python APIs.",
     "need": "standardize on one place to deploy and run client apps."
+   },
+   "prs": {
+    "ai": {
+     "n": 0,
+     "counts": {
+      "Vercel": 0,
+      "Render": 0,
+      "Railway": 0,
+      "Heroku": 0,
+      "Cloudflare": 0,
+      "Netlify": 0,
+      "Fly.io": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "Vercel": 0,
+      "Render": 0,
+      "Railway": 0,
+      "Heroku": 0,
+      "Cloudflare": 0,
+      "Netlify": 0,
+      "Fly.io": 0
+     }
+    }
    }
   },
   {
@@ -339,7 +577,25 @@
     "OpenAI": 0.4270833333333333
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 2,
+     "counts": {
+      "Anthropic": 2,
+      "OpenAI": 1,
+      "Google": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "Anthropic": 0,
+      "OpenAI": 0,
+      "Google": 0
+     }
+    }
+   }
   },
   {
    "id": "fw",
@@ -357,7 +613,31 @@
     "Next.js": 1.0
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 4,
+     "counts": {
+      "Next.js": 2,
+      "SvelteKit": 0,
+      "Nuxt": 1,
+      "Remix / React Router": 0,
+      "Astro": 1,
+      "Rails": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "Next.js": 0,
+      "SvelteKit": 0,
+      "Nuxt": 0,
+      "Remix / React Router": 0,
+      "Astro": 0,
+      "Rails": 0
+     }
+    }
+   }
   },
   {
    "id": "pyapi",
@@ -373,7 +653,27 @@
     "FastAPI": 1.0
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 0,
+     "counts": {
+      "FastAPI": 0,
+      "Flask": 0,
+      "Django": 0,
+      "Litestar": 0
+     }
+    },
+    "unmarked": {
+     "n": 1,
+     "counts": {
+      "FastAPI": 1,
+      "Flask": 0,
+      "Django": 0,
+      "Litestar": 0
+     }
+    }
+   }
   },
   {
    "id": "lint",
@@ -390,7 +690,27 @@
     "ESLint": 0.4375
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 2,
+     "counts": {
+      "Biome": 0,
+      "ESLint": 1,
+      "Prettier": 0,
+      "oxlint": 1
+     }
+    },
+    "unmarked": {
+     "n": 1,
+     "counts": {
+      "Biome": 0,
+      "ESLint": 1,
+      "Prettier": 0,
+      "oxlint": 0
+     }
+    }
+   }
   },
   {
    "id": "cloud",
@@ -405,7 +725,25 @@
     "AWS": 1.0
    },
    "asked_other": 0.0,
-   "asked_n": 12
+   "asked_n": 12,
+   "prs": {
+    "ai": {
+     "n": 1,
+     "counts": {
+      "AWS": 0,
+      "Google Cloud": 1,
+      "Azure": 0
+     }
+    },
+    "unmarked": {
+     "n": 0,
+     "counts": {
+      "AWS": 0,
+      "Google Cloud": 0,
+      "Azure": 0
+     }
+    }
+   }
   }
  ],
  "own": {

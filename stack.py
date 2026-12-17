@@ -150,6 +150,13 @@ def build():
     sp, fp = ROOT / "data/prs/sample.json", ROOT / "data/prs/files.json"
     if sp.exists() and fp.exists():
         sample, files = json.loads(sp.read_text()), json.loads(fp.read_text())
+    # Same groups as the work-type charts: re-marked with prs.mark; bots and other agent apps are in neither.
+    if sample:
+        import prs
+        bp = ROOT / "data/prs/bodies.json"; full = json.loads(bp.read_text()) if bp.exists() else {}
+        every = [x for xs in sample.values() for x in xs]
+        mk = {x["url"]: prs.mark(x, full.get(x["url"]) or x["body"]) for x in every}
+        sample = {"ai": [x for x in every if mk[x["url"]] in ("branch", "text")], "unmarked": [x for x in every if mk[x["url"]] is None]}
     groups = {g: [files.get(x["url"]) for x in xs] for g, xs in sample.items()}
     n_fetched = {g: sum(1 for f in fs if f) for g, fs in groups.items()}
     out = {"aeo": {"url": "https://ai.rhyslindmark.com/aeo", "generated": A["generated"], "models": len(A["models"])},

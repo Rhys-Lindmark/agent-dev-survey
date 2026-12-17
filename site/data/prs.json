@@ -1,0 +1,223 @@
+{
+ "days": [
+  "2026-09-01",
+  "2026-11-30"
+ ],
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "kinds_order": [
+  "Web frontend",
+  "Web backend / APIs",
+  "Full-stack web apps",
+  "Data and analytics",
+  "ML / AI applications",
+  "Scripts and automation",
+  "Mobile apps",
+  "Systems / infrastructure",
+  "Debugging / bug fix",
+  "Explaining code / docs",
+  "Tests only",
+  "Dependencies, config or CI only",
+  "Refactor",
+  "Other"
+ ],
+ "groups": {
+  "ai": {
+   "n": 1213,
+   "n_classified": 1213.0,
+   "kinds": {
+    "Scripts and automation": 62.53,
+    "Debugging / bug fix": 251.81,
+    "Explaining code / docs": 107.83,
+    "Web frontend": 208.23,
+    "Full-stack web apps": 102.28,
+    "Systems / infrastructure": 56.98,
+    "Dependencies, config or CI only": 101.86,
+    "Other": 123.56,
+    "Refactor": 31.43,
+    "Mobile apps": 34.55,
+    "Web backend / APIs": 58.03,
+    "Data and analytics": 20.74,
+    "ML / AI applications": 31.45,
+    "Tests only": 21.75
+   },
+   "sizes": {
+    "200 to 500 lines": 231.19,
+    "Under 50 lines": 258.89,
+    "50 to 200 lines": 291.82,
+    "Over 500 lines": 431.09
+   },
+   "median_lines": 238,
+   "js_locks": {
+    "npm": 56.88,
+    "pnpm": 6.24,
+    "Yarn": 0.54
+   },
+   "js_lock_prs": 63.66,
+   "js_lock_n": 58,
+   "py_locks": {
+    "pip (requirements.txt)": 12.26,
+    "uv": 7.63
+   },
+   "py_lock_prs": 19.89,
+   "py_lock_n": 14,
+   "touch_tests": 652.24,
+   "n_repos": 1195,
+   "top_repo": [
+    "lefttosolve2/open-math-agents",
+    3
+   ]
+  },
+  "ai_unweighted": {
+   "n": 1213,
+   "n_classified": 1213.0,
+   "kinds": {
+    "Scripts and automation": 63.0,
+    "Debugging / bug fix": 265.0,
+    "Explaining code / docs": 104.0,
+    "Web frontend": 233.0,
+    "Full-stack web apps": 115.0,
+    "Systems / infrastructure": 54.0,
+    "Dependencies, config or CI only": 76.0,
+    "Other": 126.0,
+    "Refactor": 27.0,
+    "Mobile apps": 32.0,
+    "Web backend / APIs": 41.0,
+    "Data and analytics": 30.0,
+    "ML / AI applications": 25.0,
+    "Tests only": 22.0
+   },
+   "sizes": {
+    "200 to 500 lines": 217.0,
+    "Under 50 lines": 251.0,
+    "50 to 200 lines": 298.0,
+    "Over 500 lines": 447.0
+   },
+   "median_lines": 245,
+   "js_locks": {
+    "npm": 48.0,
+    "pnpm": 9.0,
+    "Yarn": 1.0
+   },
+   "js_lock_prs": 58.0,
+   "js_lock_n": 58,
+   "py_locks": {
+    "pip (requirements.txt)": 9.0,
+    "uv": 5.0
+   },
+   "py_lock_prs": 14.0,
+   "py_lock_n": 14,
+   "touch_tests": 672.0,
+   "n_repos": 1195,
+   "top_repo": [
+    "lefttosolve2/open-math-agents",
+    3
+   ]
+  },
+  "people": {
+   "n": 467,
+   "n_classified": 467.0,
+   "kinds": {
+    "Debugging / bug fix": 98.0,
+    "Full-stack web apps": 28.0,
+    "Scripts and automation": 27.0,
+    "Refactor": 12.0,
+    "Other": 51.0,
+    "Web frontend": 48.0,
+    "Dependencies, config or CI only": 53.0,
+    "ML / AI applications": 7.0,
+    "Explaining code / docs": 56.0,
+    "Mobile apps": 5.0,
+    "Systems / infrastructure": 24.0,
+    "Web backend / APIs": 37.0,
+    "Tests only": 17.0,
+    "Data and analytics": 4.0
+   },
+   "sizes": {
+    "Under 50 lines": 145.0,
+    "200 to 500 lines": 75.0,
+    "Over 500 lines": 150.0,
+    "50 to 200 lines": 97.0
+   },
+   "median_lines": 187,
+   "js_locks": {
+    "npm": 20.0,
+    "Yarn": 1.0,
+    "Bun": 1.0,
+    "pnpm": 1.0
+   },
+   "js_lock_prs": 23.0,
+   "js_lock_n": 23,
+   "py_locks": {
+    "Poetry": 2.0,
+    "uv": 4.0,
+    "pip (requirements.txt)": 2.0
+   },
+   "py_lock_prs": 8.0,
+   "py_lock_n": 8,
+   "touch_tests": 228.0,
+   "n_repos": 460,
+   "top_repo": [
+    "merge-demo/mergequeue-bazel",
+    4
+   ]
+  }
+ },
+ "sampled": {
+  "n": 1973,
+  "ai": 1213,
+  "people": 467,
+  "moved_to_ai": 212,
+  "other_agent": 110,
+  "bot": 183,
+  "branch": 950,
+  "text": 263,
+  "route_odds": 2.45,
+  "pop_branch_share": 0.423,
+  "weights_month": "2026-11"
+ },
+ "gaps": {
+  "web_frontend": {
+   "diff": 0.0689,
+   "ci95": [
+    0.0313,
+    0.1076
+   ]
+  },
+  "deps_config_ci": {
+   "diff": -0.0295,
+   "ci95": [
+    -0.0659,
+    0.0092
+   ]
+  },
+  "over_500": {
+   "diff": 0.0342,
+   "ci95": [
+    -0.0226,
+    0.0898
+   ]
+  },
+  "under_50": {
+   "diff": -0.0971,
+   "ci95": [
+    -0.1496,
+    -0.0447
+   ]
+  },
+  "lines_50_200": {
+   "diff": 0.0329,
+   "ci95": [
+    -0.0157,
+    0.0816
+   ]
+  },
+  "touch_tests": {
+   "diff": 0.0495,
+   "ci95": [
+    -0.0108,
+    0.1075
+   ]
+  }
+ },
+ "check": "A blind hand-check of 100 sampled PRs agreed with the classifier on 79 (91 counting calls where either label is defensible). It found no lean on web frontend; the classifier overuses \u201cOther\u201d and \u201cDebugging\u201d, never picks systems / infrastructure, and sends a few dependency and CI PRs to \u201cOther\u201d, which slightly understates dependency work in both groups."
+}

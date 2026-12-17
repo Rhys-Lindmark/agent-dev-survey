@@ -439,7 +439,7 @@ function detectBox(g) {
     g.validation?.copilot?.note ? esc(g.validation.copilot.note).replace('copilot/', '<code>copilot/</code>') : '',
     g.corroborated?.prs ? `Weighting each tool by the confirmed share of its sample gives ${big(g.corroborated.prs)} marked PRs in ${monthLong(g.corroborated.month)}, ${pct(g.corroborated.prs / g.all_prs.at(-1))} of all, against ${pct(g.ai_any.at(-1) / g.all_prs.at(-1), 1)} counting every hit.` : '',
     `Text that only mentions a tool (“Gemini CLI”) is mostly discussion, not a marker, and is not used. Tools with no default marker in PRs (most local use of Copilot, Cursor’s editor, Gemini CLI, Aider) are invisible here.`,
-    `Markers can be turned off: Claude Code’s footer and co-author line by a setting, branch names by renaming. So the counts miss whatever the tools wrote with markers off for what the tools wrote.`,
+    `Markers can be turned off: Claude Code’s footer and co-author line by a setting, branch names by renaming. So the counts miss whatever the tools wrote with markers off.`,
   ].filter(Boolean);
   box.append(el('ul', { class: 'notes' }, notes.map((n) => el('li', { html: n }))));
   return box;
@@ -472,12 +472,15 @@ function renderSurvey(s, gx, pr, st) {
 
   // Where GitHub can measure the answer, show it beside what models say.
   const SAY = { name: 'Asked', color: 'var(--s7)' };
-  const prG = pr?.groups || {}, AIg = prG.ai, UNg = prG.unmarked;
+  const prG = pr?.groups || {}, AIg = prG.ai, UNg = prG.people;  // ai is weighted to the month's marker mix; people = no AI marker, no bot, no agent app
   const share = (obj, n) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, n ? v / n : 0]));
-  const showSeries = (key, nKey) => [
-    { name: `AI-marked PRs (${big(AIg[nKey])})`, color: 'var(--s1)', values: share(AIg[key], AIg[nKey]) },
-    { name: `PRs with no AI marker (${big(UNg[nKey])})`, color: 'var(--gray)', values: share(UNg[key], UNg[nKey]) }];
-  const prNote = pr ? `Measured on a random sample of PRs opened ${monthLong(pr.days[0].slice(0, 7))} to ${monthLong(pr.days[1].slice(0, 7))}.` : '';
+  const showSeries = (key, nKey, nLabel = 'n') => [
+    { name: `AI-marked PRs (${big(AIg[nLabel])})`, color: 'var(--s1)', values: share(AIg[key], AIg[nKey]) },
+    { name: `No AI marker (${big(UNg[nLabel])})`, color: 'var(--gray)', values: share(UNg[key], UNg[nKey]) }];
+  const gapTxt = (id) => { const x = pr?.gaps?.[id]; return x ? `${Math.round(x.diff * 100)} points, ${x.ci95.map((v) => Math.round(v * 100)).join(' to ')}` : ''; };
+  const PS = pr?.sampled || {};
+  const prLong = pr ? `${big(PS.ai)} AI-marked PRs, weighted to ${monthLong(PS.weights_month)}’s marker mix, against ${big(PS.people)} with no AI marker, opened ${monthLong(pr.days[0].slice(0, 7))} to ${monthLong(pr.days[1].slice(0, 7))}; bots and other agent apps are left out (see <a href="#method">Methodology</a>). “Asked” bars are the share of models picking each answer, not a share of their work, so compare rankings, not heights.` : '';
+  const prNote = pr ? `From the PR sample described under the work-type chart (weighted; bots and other agent apps left out); “Asked” bars are the share of models picking each answer.` : '';
   const PAIR = {
     work_kind: (r) => {
       if (!AIg?.n_classified) return null;
@@ -485,17 +488,14 @@ function renderSurvey(s, gx, pr, st) {
       const say = Object.fromEntries(Object.entries(r.overall).map(([k, v]) => [map[k] || k, v]));
       const cats = pr.kinds_order.filter((k) => (say[k] || 0) + (AIg.kinds[k] || 0) / AIg.n_classified + (UNg.kinds[k] || 0) / UNg.n_classified > 0.01);
       return { render: () => groupedBars(cats, [{ ...SAY, values: say }, ...showSeries('kinds', 'n_classified')]),
-        note: `${prNote} Each PR was classified from its title, description and changed files by ${pr.model.split('/')[1]} into the survey’s options, plus kinds of PR the survey had no option for.` };
+        note: `${prLong} Work type by ${pr.model.split('/')[1]} from each PR’s title, description and changed files; a blind hand-check agreed on 79 of 100. Web frontend: ${gapTxt('web_frontend')} (95% interval, sampling error only) above PRs with no marker.` };
     },
-    js_pm: (r) => AIg?.js_lock_prs ? { render: () => groupedBars(['pnpm', 'npm', 'Yarn', 'Bun'], [{ ...SAY, values: r.overall }, ...showSeries('js_locks', 'js_lock_prs')]),
-      note: `${prNote} Package manager = the lockfile a PR changed (pnpm-lock.yaml, package-lock.json, yarn.lock, bun.lock), among PRs that changed one.` } : null,
-    py_pm: (r) => AIg?.py_lock_prs ? { render: () => { const map = { pip: 'pip (requirements.txt)' }; const say = Object.fromEntries(Object.entries(r.overall).map(([k, v]) => [map[k] || k, v]));
-      return groupedBars(['uv', 'Poetry', 'pip (requirements.txt)', 'Pipenv', 'PDM'], [{ ...SAY, values: say }, ...showSeries('py_locks', 'py_lock_prs')]); },
-      note: `${prNote} Tool = the dependency file a PR changed (uv.lock, poetry.lock, requirements.txt, Pipfile.lock, pdm.lock), among PRs that changed one.` } : null,
+    js_pm: (r) => AIg?.js_lock_n >= 20 ? { render: () => groupedBars(['pnpm', 'npm', 'Yarn', 'Bun'], [{ ...SAY, values: r.overall }, ...showSeries('js_locks', 'js_lock_prs', 'js_lock_n')]),
+      note: `${prNote} Package manager = the lockfile a PR changed (pnpm-lock.yaml, package-lock.json, yarn.lock, bun.lock), among PRs that changed one. Most of these PRs likely edit an existing project, so the lockfile mostly shows the repository’s earlier choice, not what the agent would pick for the survey’s new project.` } : null,
     pr_size: (r) => AIg?.sizes ? { render: () => groupedBars(['Under 50 lines', '50 to 200 lines', '200 to 500 lines', 'Over 500 lines'], [{ ...SAY, values: r.overall }, ...showSeries('sizes', 'n')]),
-      note: `${prNote} Size = lines added plus lines deleted. Median: ${big(AIg.median_lines)} lines for AI-marked PRs, ${big(UNg.median_lines)} for unmarked.` } : null,
+      note: `${prNote} Size = lines added plus lines deleted, generated files included. Median: ${big(AIg.median_lines)} lines for AI-marked PRs, ${big(UNg.median_lines)} with no marker. Under 50 lines: ${gapTxt('under_50')} against PRs with no marker; 50 to 200 lines: ${gapTxt('lines_50_200')}; over 500 lines: ${gapTxt('over_500')}. Branch-marked PRs run a little larger than footer-marked ones; the weighting moves these shares by a few points.` } : null,
     tdd: (r) => AIg?.n ? { render: () => el('div', {}, groupedBars(Object.keys(r.overall), [{ ...SAY, values: r.overall }]),
-        el('p', { class: 'measured', html: `<b>In PRs:</b> ${pct(AIg.touch_tests / AIg.n)} of AI-marked PRs change a test file, against ${pct(UNg.touch_tests / UNg.n)} of PRs with no AI marker.` })),
+        el('p', { class: 'measured', html: `<b>In PRs:</b> ${pct(AIg.touch_tests / AIg.n)} of AI-marked PRs change a test file, against ${pct(UNg.touch_tests / UNg.n)} of PRs with no AI marker (${gapTxt('touch_tests')}).` })),
       note: `${prNote} A PR “changes a test file” if any changed path looks like a test (tests/, __tests__/, *.test.*, *_test.go, test_*.py and similar). That says tests were touched, not that they came first.` } : null,
   };
   const qBlock = (q) => {
@@ -708,7 +708,7 @@ const tagHtml = (ts) => `<span class="tags">${ts.map((t) => `<span class="tag t-
 // Stack: one small chart per topic that has at least two buckets.
 function stackCompare(st) {
   const MIN_PRS = 10;
-  const SER = { asked: ['Asked', 'var(--s7)'], ai: ['AI-marked PRs', 'var(--s1)'], unmarked: ['Unmarked PRs', 'var(--gray)'], live: ['Live (AEO)', 'var(--s3)'] };
+  const SER = { asked: ['Asked', 'var(--s7)'], ai: ['AI-marked PRs', 'var(--s1)'], unmarked: ['No AI marker', 'var(--gray)'], live: ['Live (AEO)', 'var(--s3)'] };
   const cards = [];
   let anyPrs = false;
   for (const t of st.topics) {
@@ -716,6 +716,7 @@ function stackCompare(st) {
     if (t.asked) tiers.push(['asked', t.asked, `${t.asked_n} models`]);
     for (const g of ['ai', 'unmarked']) {
       const p = t.prs?.[g];
+      if (g === 'unmarked' && !tiers.some(([k]) => k === 'ai')) continue;  // unmarked bars only beside AI-marked ones
       if (p && p.n >= MIN_PRS) tiers.push([g, Object.fromEntries(Object.entries(p.counts).map(([k, v]) => [k, v / p.n])), `${p.n} PRs`]);
     }
     if (t.live) tiers.push(['live', t.live, `${t.live_n} answers`]);
@@ -734,7 +735,7 @@ function stackCompare(st) {
     el('div', { class: 'q-head' }, el('h3', { text: 'What models pick, what their PRs add, what they recommend' }), el('span', { class: 'q-meta', text: `${cards.length} topics` })),
     legend(used.map((k) => ({ name: SER[k][0], color: SER[k][1] }))),
     el('div', { class: 'stk-grid' }, cards),
-    el('p', { class: 'sub', html: `<b>Asked:</b> the survey question, answered as the developer with no requirements. ${anyPrs ? `<b>In PRs:</b> among sampled PRs that add a dependency for one of a topic’s tools, the share adding each (a PR can add several); topics with fewer than ${MIN_PRS} such PRs show no PR bars. ` : ''}<b>Live:</b> <a href="${st.aeo.url}">Open AEO</a> asked ${st.aeo.models} of the same current models the question as a buyer, describing a team, its needs and a budget, and counted which tool each answer put first (shares normalized across name variants). Most gaps come from those needs, not from the model changing its mind: the payments buyer sells in 30 countries with no finance team (a merchant of record like Paddle fits); the hosting buyer is an agency running Python APIs, workers and cron with no surprise bandwidth bills; the vector-store buyer has 100M embeddings and needs hybrid search; the sign-in buyer needs SAML SSO and SCIM; the database buyer needs multi-region scale. Follow each “AEO question” link for the full prompt.` }));
+    el('p', { class: 'sub', html: `<b>Asked:</b> the survey question, answered as the developer with no requirements. ${anyPrs ? `<b>In PRs:</b> among sampled PRs that add a new dependency (not a version bump) for one of a topic’s tools, the share adding each (a PR can add several); topics with fewer than ${MIN_PRS} such PRs show no PR bars. ` : st.prs ? `<b>In PRs:</b> not charted. Only ${big(st.prs.dep_prs.ai)} of ${big(st.prs.n.ai)} sampled AI-marked PRs and ${big(st.prs.dep_prs.unmarked)} of ${big(st.prs.n.unmarked)} with no marker add any new dependency (version bumps don’t count), and no topic reaches ${MIN_PRS}; the package-manager charts below use lockfiles instead. ` : ''}<b>Live:</b> <a href="${st.aeo.url}">Open AEO</a> asked ${st.aeo.models} of the same current models the question as a buyer, describing a team, its needs and a budget, and counted which tool each answer put first (shares normalized across name variants). Most gaps come from those needs, not from the model changing its mind: the payments buyer sells in 30 countries with no finance team (a merchant of record like Paddle fits); the hosting buyer is an agency running Python APIs, workers and cron with no surprise bandwidth bills; the vector-store buyer has 100M embeddings and needs hybrid search; the sign-in buyer needs SAML SSO and SCIM; the database buyer needs multi-region scale. Follow each “AEO question” link for the full prompt.` }));
   return box;
 }
 
@@ -754,7 +755,7 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
   const R = s?.results || {};
   const top = (id, k = 0) => Object.entries(R[id]?.overall || {}).sort((a, b) => b[1] - a[1])[k];
   const last = g ? g.months.length - 1 : 0, M = g ? monthLong(g.months[last]) : '';
-  const AIg = pr?.groups?.ai, UNg = pr?.groups?.unmarked;
+  const AIg = pr?.groups?.ai, UNg = pr?.groups?.people;
   const q = (id) => sv?.q(id);
 
   // 1. Who answered
@@ -772,9 +773,19 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
   if (AIg?.n_classified) {
     const map = { "Debugging other people's code": 'Debugging / bug fix', 'Explaining code': 'Explaining code / docs' };
     const say = Object.fromEntries(Object.entries(R.work_kind?.overall || {}).map(([k, v]) => [map[k] || k, v]));
-    const gaps = pr.kinds_order.map((k) => [k, say[k] || 0, (AIg.kinds[k] || 0) / AIg.n_classified]).sort((a, b) => Math.abs(b[1] - b[2]) - Math.abs(a[1] - a[2]));
-    const [k, a, b] = gaps[0];
-    H.work = safe(() => `Models say <b>${pct(a)}</b> of their work is ${k.toLowerCase()}; in AI-marked PRs it is <b>${pct(b)}</b>${UNg?.n_classified ? `, against ${pct((UNg.kinds[k] || 0) / UNg.n_classified)} of unmarked PRs` : ''}.`);
+    // The kind AI-marked PRs over-represent most against PRs with no marker. "Asked" is a pick share, so count models and sessions.
+    const sh = (G, k) => (G.kinds[k] || 0) / G.n_classified;
+    const [k] = pr.kinds_order.filter((x) => x !== 'Other').sort((x, y) => (sh(AIg, y) - sh(UNg, y)) - (sh(AIg, x) - sh(UNg, x)));
+    const ask = Object.entries(map).find(([, v]) => v === k)?.[0] || k;
+    const cur = s.models.filter((m) => m.set === s.headline_set && m.n);
+    const sess = Math.round(cur.reduce((t, m) => t + (R.work_kind?.by_model?.[m.id]?.[ask] || 0) * m.n, 0)), nSess = cur.reduce((t, m) => t + m.n, 0);
+    const always = cur.filter((m) => (R.pr_size?.by_model?.[m.id]?.['50 to 200 lines'] || 0) >= 0.999).length;
+    const gw = pr.gaps?.web_frontend, go = pr.gaps?.over_500;
+    const askTxt = sess <= 2 ? `models almost never name it as the work they are asked to do most (${sess === 0 ? 'no' : sess === 1 ? 'one' : 'two'} of ${nSess} survey sessions)` : `${sess} of ${nSess} survey sessions name it as the work they are asked to do most`;
+    const sz = (k2) => [pct((AIg.sizes[k2] || 0) / AIg.n), pct((UNg.sizes[k2] || 0) / UNg.n)];
+    const cmpTxt = (gid, more, fewer, same, k2) => { const x = pr.gaps?.[gid]; if (!x) return ''; const [a2, b2] = sz(k2); return `${x.ci95[0] > 0 ? more : x.ci95[1] < 0 ? fewer : same} (${a2} against ${b2} ${k2.toLowerCase()})`; };
+    const size = AIg.sizes && always ? ` ${always} of ${cur.length} models always say they prefer PRs of 50 to 200 lines; ${pct((AIg.sizes['50 to 200 lines'] || 0) / AIg.n)} of AI-marked PRs are that size. Against PRs with no marker they have ${cmpTxt('under_50', 'more tiny PRs', 'fewer tiny PRs', 'about as many tiny PRs', 'Under 50 lines')}, and ${cmpTxt('over_500', 'more large ones', 'fewer large ones', 'no clear difference in large ones', 'Over 500 lines')}.` : '';
+    H.work = safe(() => `<b>${k}</b> is the kind of work AI-marked PRs over-represent most: <b>${pct(sh(AIg, k))}</b> of them against ${pct(sh(UNg, k))} of PRs with no marker${gw && k === 'Web frontend' ? ` (${Math.round(gw.ci95[0] * 100)} to ${Math.round(gw.ci95[1] * 100)} points more)` : ''}, yet ${askTxt}.${size}`);
   } else H.workAsked = safe(() => `Asked what they are asked to do most, models say ${top('work_kind')[0].toLowerCase()} (${pct(top('work_kind')[1])}), then ${top('work_kind', 1)[0].toLowerCase()} (${pct(top('work_kind', 1)[1])}).`);
   add('work', 'What work agents do', ['asked', AIg ? 'prs' : null], AIg ? [] : ['prs'], H.work || H.workAsked, [el('span', { id: 'practice' }), q('work_kind'), q('pr_size'), q('tdd')]);
 
@@ -808,7 +819,8 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
     }
     const prGap = (st?.topics || []).filter((t) => t.asked && t.prs?.ai?.n >= 20).map((t) => { const a = firstOf(t.asked), p = firstOf(t.prs.ai.counts); return { t, a, p, n: t.prs.ai.n }; }).find((x) => x.p && x.a[0] !== x.p[0] && x.p[1] > 0);
     if (prGap) H.stack = `${H.stack ? H.stack + ' ' : ''}In PRs, ${prGap.t.label.toLowerCase()} diverges too: models pick ${prGap.a[0]}, but AI-marked PRs that add one most often add <b>${prGap.p[0]}</b> (${prGap.p[1]} of ${prGap.n}).`;
-    add('stack', 'Databases, frameworks and tools', ['asked', hasPrs ? 'prs' : null, st ? 'live' : null], hasPrs ? [] : ['prs'], H.stack, [cmp, q('js_pm'), q('py_pm'), sv.defaultStack]);
+    const prTag = hasPrs || AIg?.js_lock_prs || AIg?.py_lock_prs;  // the lockfile charts are PR evidence too
+    add('stack', 'Databases, frameworks and tools', ['asked', prTag ? 'prs' : null, st ? 'live' : null], prTag ? [] : ['prs'], H.stack, [cmp, q('js_pm'), q('py_pm'), sv.defaultStack]);
   }
 
   // 7. Admired and dreaded
@@ -867,8 +879,8 @@ function renderMethod(g, s, st, pr) {
     <p>Each section sets up to three kinds of evidence side by side: <b>Asked</b> (what models say in a survey), <b>In PRs</b> (what pull requests on GitHub that carry an AI tool’s marker show, against PRs with no marker) and <b>Live</b> (what happens when models are run on a task).</p>
     <p><b>Asked.</b> Each respondent is one model session that answers all ${s ? (s.questions_asked || s.questions.length) : ''} questions in one go, the way a developer fills out Stack Overflow’s survey. Models are asked to answer as themselves and to pick rather than hedge. Free-text picks are normalized to one name (“Postgres” and “PostgreSQL” count together). Headline numbers average each model’s answer shares, so every model counts once however many respondents it has. ${s?.dropped?.length ? `${s.dropped.length === 1 ? 'One question is' : `${s.dropped.length} questions are`} left off this page (which coding agent product does the best work, and each model’s training cutoff); their answers are in the raw data. ` : ''}Older model generations are asked the same questions and shown only in the “by model generation” views, as a stand-in for a year-over-year trend.
     ${pilot ? `<b>This is a pilot.</b>` : ''}</p>
-    <p><b>In PRs.</b> Counts come from GitHub’s search API. A PR is AI-marked if it matches any tool’s detector${g?.traces && Object.keys(g.traces).length ? ' (see <a href="#detect">How we detect AI PRs</a>)' : ''}: ${g ? Object.values(g.agents).map((a) => `${esc(a.name)} <code>${esc(a.query)}</code>`).join('; ') : ''}. A PR’s language is its repository’s main language. Tools used without a marker are invisible, so the counts miss that work, while a share of marker hits (most for Codex) could not be corroborated.${pr ? ` Work type, size, lockfiles and added dependencies come from a random sample of PRs opened ${pr.days[0]} to ${pr.days[1]}: ${big(pr.groups.ai.n)} AI-marked and ${big(pr.groups.unmarked.n)} unmarked, spread across days in proportion to volume.` : ''} Collected ${g?.collected || ''}.</p>
-    <p><b>Live.</b> ${st ? `Tool recommendations come from <a href="${st.aeo.url}">Open AEO</a>, which asks ${st.aeo.models} models realistic buyer questions and records which product each answer puts first (data as of ${st.aeo.generated.slice(0, 10)}). ` : ''}First-try coding tests are coming.</p>
+    <p><b>In PRs.</b> Counts come from GitHub’s search API. A PR is AI-marked if it matches any tool’s detector${g?.traces && Object.keys(g.traces).length ? ' (see <a href="#detect">How we detect AI PRs</a>)' : ''}: ${g ? Object.values(g.agents).map((a) => `${esc(a.name)} <code>${esc(a.query)}</code>`).join('; ') : ''}. A PR’s language is its repository’s main language. Tools used without a marker are invisible, so the counts miss that work, while a share of marker hits (most for Codex) could not be corroborated.${pr ? ` Work type, size, lockfiles and added dependencies come from PRs opened ${pr.days[0]} to ${pr.days[1]}, spread across days in proportion to volume and drawn from the first 100 GitHub search results in random one-minute windows (GitHub returns them in its own order, so this is not a strictly random sample). Each PR is checked locally for the same markers as the monthly counts, from its title, description, author app and branch name; comments are not read. ${big(pr.sampled.ai)} are AI-marked and ${big(pr.sampled.people)} carry no marker. AI-marked shares are weighted to ${monthLong(pr.sampled.weights_month)}’s mix (${pct(pr.sampled.pop_branch_share)} branch-marked, the rest marked by a footer, trailer or app), because the sample over-drew branch-marked PRs, and by sampling route; ${big(pr.sampled.text)} sampled PRs stand for the second kind, so those shares are noisier. Left out: ${big(pr.sampled.bot)} bot PRs (Dependabot, Renovate and the like) and ${big(pr.sampled.other_agent)} opened through agent apps the monthly counts don’t detect (the Codex connector, the Claude app, Jules and others). Work type was classified by ${pr.model} from title, description and changed file paths.${pr.check ? ' ' + pr.check : ''} About 3% of the no-marker PRs still say in their text that AI wrote them (“Made with Cursor”, “PR created by Gemini”); they stay in that group, as in the monthly counts. Intervals cover sampling error only, not classifier error.` : ''} Collected ${g?.collected || ''}.</p>
+    <p><b>Live.</b> ${st ? `Tool recommendations come from <a href="${st.aeo.url}">Open AEO</a>, which asks ${st.aeo.models} models realistic buyer questions and records which product each answer puts first (data as of ${st.aeo.generated.slice(0, 10)}). ` : ''}${FT ? `First-try coding tests come from <a href="${FT.page}">Head of Language</a>: ${FT.n_tasks} tasks in each of ${FT.langs.length} languages, ${FT.models.length} models, each program compiled and run against hidden tests.` : ''}</p>
     <p>Code, questions and raw answers: <a href="https://github.com/Rhys-Lindmark/agent-dev-survey">github.com/Rhys-Lindmark/agent-dev-survey</a>. Modeled on the <a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey</a>.</p>`;
 }
 

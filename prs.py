@@ -78,13 +78,42 @@ def deps_added(fs):
         name = f["filename"].rsplit("/", 1)[-1]
         if name not in MANIFESTS or not f.get("patch"): continue
         pat = DEP_PATTERNS[name]
+        added, removed = set(), set()  # a name on both a - and a + line is a version bump, not a new dependency
         for line in f["patch"].splitlines():
-            if not line.startswith("+") or line.startswith("+++"): continue
-            m = pat.search(line)
+            if line.startswith(("+++", "---")) or line[:1] not in "+-": continue
+            m = pat.search("+" + line[1:])
             if m:
                 d = next(g for g in m.groups() if g).lower()
-                if d not in NOT_DEPS: out.add(d)
+                if d not in NOT_DEPS: (added if line[0] == "+" else removed).add(d)
+        out |= added - removed
     return sorted(out)
+
+
+def bodies():
+    """Fetch full bodies for unmarked PRs whose stored body hit the 1,500-character cut, so an end-of-body footer is not missed."""
+    s = json.loads((DIR / "sample.json").read_text()); bp = DIR / "bodies.json"
+    have = json.loads(bp.read_text()) if bp.exists() else {}
+    todo = [x for g in s.values() for x in g if len(x["body"]) >= 1500 and x["url"] not in have
+            and (g == "unmarked" or not (x.get("head") or "").startswith(HEADS))]
+    for i, x in enumerate(todo):
+        pr = gh(f"repos/{x['repo']}/pulls/{x['number']}"); time.sleep(1.0)
+        have[x["url"]] = None if pr is None else (pr.get("body") or "")
+        if i % 50 == 0: bp.write_text(json.dumps(have)); print(f"bodies {i}/{len(todo)}", flush=True)
+    bp.write_text(json.dumps(have)); print("bodies done", len(have))
+
+
+def redeps():
+    """Refetch PRs whose stored deps may include version bumps and recompute them with deps_added."""
+    fp = DIR / "files.json"; have = json.loads(fp.read_text()); s = json.loads((DIR / "sample.json").read_text())
+    todo = [x for g in s.values() for x in g if (have.get(x["url"]) or {}).get("deps")]
+    before = sum(len(have[x["url"]]["deps"]) for x in todo); fixed = 0
+    for i, x in enumerate(todo):
+        fs = gh(f"repos/{x['repo']}/pulls/{x['number']}/files", per_page="100"); time.sleep(1.0)
+        if fs is None: continue
+        have[x["url"]]["deps"] = deps_added(fs); fixed += 1
+    fp.write_text(json.dumps(have))
+    print(f"redeps: {fixed}/{len(todo)} refetched; dependency names {before} -> {sum(len(have[x['url']]['deps']) for x in todo)}; "
+          f"PRs with any new dependency {sum(1 for x in todo if have[x['url']]['deps'])}")
 
 
 TEST_RE = re.compile(r"(^|/)(tests?|__tests__|spec)/|[._-](test|spec)\.[a-z]+$|_test\.(go|py|rs)$|(^|/)test_[^/]+\.py$", re.I)
@@ -227,29 +256,107 @@ def size_bucket(n):
     return "Under 50 lines" if n < 50 else "50 to 200 lines" if n <= 200 else "200 to 500 lines" if n <= 500 else "Over 500 lines"
 
 
+# Re-marking at build time (2026-12-16 red-team): the sampler's text check missed Claude Code's real footer,
+# "Generated with [Claude Code](…)", so footer-only PRs landed in "unmarked". These match the monthly detectors.
+MARK_RE = re.compile(r"generated with \[?claude code|noreply@anthropic\.com|cursoragent@cursor\.com|app\.devin\.ai/sessions", re.I)
+MARK_APPS = {"copilot-swe-agent", "cursor", "devin-ai-integration"}
+# Agent apps outside the monthly detectors: visibly AI, so in neither comparison group.
+OTHER_AGENT_APPS = {"claude", "chatgpt-codex-connector", "google-labs-jules", "arena-ai-coding-agent", "kiro-agent", "qwen-coding-agent",
+                    "silitics-agent", "capy-ai", "mistralai"}
+BOT_RE = re.compile(r"\[bot\]$|[-_]bot$|^bot[-_]|Bot$")
+BRANCH_TRACES = ("cc_branch", "cx_branch", "cu_branch", "cp_branch", "dv_branch")
+
+
+def mark(x, body):
+    """'branch' / 'text' (body, title or app marker, no agent branch) / 'other_agent' / 'bot' / None (no AI marker)."""
+    if (x.get("head") or "").startswith(HEADS): return "branch"
+    if MARK_RE.search(f"{x['title']} {body}") or x.get("user") in APP_USERS or x.get("app") in MARK_APPS: return "text"
+    if x.get("app") in OTHER_AGENT_APPS: return "other_agent"
+    if BOT_RE.search(x.get("user") or ""): return "bot"
+    return None
+
+
+def summarize(xs, f, k, w=None):
+    """Shares for one group; w = per-PR weights (default 1). Counts are weighted, scaled to sum to len(xs)."""
+    w = w or {x["url"]: 1.0 for x in xs}
+    sc = len(xs) / sum(w[x["url"]] for x in xs)
+    W = lambda x: w[x["url"]] * sc
+    kinds, sizes, js, py = Counter(), Counter(), Counter(), Counter(); tests = 0.0; jsn = pyn = 0
+    for x in xs:
+        fx = f[x["url"]]
+        if x["url"] in k: kinds[KINDS[k[x["url"]]]] += W(x)
+        sizes[size_bucket(fx["add"] + fx["del"])] += W(x)
+        tools = {LOCKS[n] for n in {q.rsplit("/", 1)[-1] for q in fx["paths"]} if n in LOCKS}
+        jsn += any(t in JS_LOCKS for t in tools); pyn += any(t not in JS_LOCKS for t in tools)
+        for t in tools: (js if t in JS_LOCKS else py)[t] += W(x)
+        tests += W(x) * any(TEST_RE.search(q) for q in fx["paths"])
+    lines = sorted(((f[x["url"]]["add"] + f[x["url"]]["del"]), W(x)) for x in xs)
+    half, run, med = len(xs) / 2, 0.0, None
+    for n_, wt in lines:
+        run += wt
+        if run >= half: med = n_; break
+    rd = lambda c: {a: round(v, 2) for a, v in c.items()}
+    repos = Counter(x["repo"] for x in xs)
+    return {"n": len(xs), "n_classified": round(sum(kinds.values()), 2), "kinds": rd(kinds), "sizes": rd(sizes), "median_lines": med,
+            "js_locks": rd(js), "js_lock_prs": round(sum(js.values()), 2), "js_lock_n": jsn, "py_locks": rd(py), "py_lock_prs": round(sum(py.values()), 2),
+            "py_lock_n": pyn, "touch_tests": round(tests, 2), "n_repos": len(repos), "top_repo": repos.most_common(1)[0] if repos else None}
+
+
+def boot(ai, people, f, k, m, pop_b, rw, reps=2000):
+    """95% intervals for AI-minus-people gaps, resampling each AI stratum and the people group (weights as in build)."""
+    rnd = random.Random(2027)
+    B = [x for x in ai if m[x["url"]] == "branch"]; T = [x for x in ai if m[x["url"]] != "branch"]
+    stats = {
+        "web_frontend": lambda x: k.get(x["url"]) == "Web frontend",
+        "deps_config_ci": lambda x: k.get(x["url"]) == "Dependencies, config or CI only",
+        "over_500": lambda x: f[x["url"]]["add"] + f[x["url"]]["del"] > 500,
+        "under_50": lambda x: f[x["url"]]["add"] + f[x["url"]]["del"] < 50,
+        "lines_50_200": lambda x: 50 <= f[x["url"]]["add"] + f[x["url"]]["del"] <= 200,
+        "touch_tests": lambda x: any(TEST_RE.search(q) for q in f[x["url"]]["paths"]),
+    }
+    mean = lambda xs, fn: sum(rw.get(x["url"], 1.0) * fn(x) for x in xs) / sum(rw.get(x["url"], 1.0) for x in xs)
+    def est(b, t, pp, fn): return pop_b * mean(b, fn) + (1 - pop_b) * mean(t, fn) - mean(pp, fn)
+    out = {}
+    for name, fn in stats.items():
+        ds = sorted(est(rnd.choices(B, k=len(B)), rnd.choices(T, k=len(T)), rnd.choices(people, k=len(people)), fn) for _ in range(reps))
+        out[name] = {"diff": round(est(B, T, people, fn), 4), "ci95": [round(ds[int(0.025 * reps)], 4), round(ds[int(0.975 * reps)], 4)]}
+    return out
+
+
 def build():
     s = json.loads((DIR / "sample.json").read_text()); f = json.loads((DIR / "files.json").read_text())
     k = json.loads((DIR / "kinds.json").read_text()) if (DIR / "kinds.json").exists() else {}
-    out = {"days": [str(d) for d in DAYS], "model": MODEL, "kinds_order": list(KINDS.values()), "groups": {}}
-    for g, xs in s.items():
-        xs = [x for x in xs if f.get(x["url"])]
-        kinds = Counter(KINDS[k[x["url"]]] for x in xs if x["url"] in k)
-        sizes = Counter(size_bucket(f[x["url"]]["add"] + f[x["url"]]["del"]) for x in xs)
-        locks, js, py = Counter(), Counter(), Counter()
-        tests = 0
-        for x in xs:
-            names = {p.rsplit("/", 1)[-1] for p in f[x["url"]]["paths"]}
-            tools = {LOCKS[n] for n in names if n in LOCKS}
-            for t in tools: (js if t in JS_LOCKS else py)[t] += 1
-            tests += any(TEST_RE.search(p) for p in f[x["url"]]["paths"])
-        lines = sorted(f[x["url"]]["add"] + f[x["url"]]["del"] for x in xs)
-        out["groups"][g] = {"n": len(xs), "n_classified": sum(kinds.values()), "kinds": dict(kinds), "sizes": dict(sizes),
-                            "median_lines": lines[len(lines) // 2] if lines else None,
-                            "js_locks": dict(js), "js_lock_prs": sum(js.values()), "py_locks": dict(py), "py_lock_prs": sum(py.values()),
-                            "touch_tests": tests}
-    OUT.write_text(json.dumps(out, indent=1)); print("wrote", OUT)
-
+    bp = DIR / "bodies.json"; full = json.loads(bp.read_text()) if bp.exists() else {}
+    g = json.loads((ROOT / "site/data/github.json").read_text())
+    every = [x for xs in s.values() for x in xs if f.get(x["url"])]
+    m = {x["url"]: mark(x, full.get(x["url"]) or x["body"]) for x in every}
+    ai = [x for x in every if m[x["url"]] in ("branch", "text")]
+    people = [x for x in every if m[x["url"]] is None]
+    # Weight the AI sample to the month's marker mix: branch-marked vs marked only by text or app.
+    tr = g.get("traces") or {}
+    pop_b = sum((tr.get(t) or {}).get("count", 0) for t in BRANCH_TRACES) / g["ai_any"][-1]
+    nb = sum(1 for x in ai if m[x["url"]] == "branch"); nt = len(ai) - nb
+    # Inclusion odds by sampling route (AI quota vs unmarked quota), from the Sep-Nov volumes the sampler split by.
+    i0, i1 = g["months"].index(DAYS[0].strftime("%Y-%m")), g["months"].index(DAYS[1].strftime("%Y-%m")) + 1
+    pop_ai = sum(g["ai_any"][i0:i1]); pop_un = sum(g["all_prs"][i0:i1]) - pop_ai
+    route = {x["url"]: grp for grp, xs in s.items() for x in xs}
+    odds = {"ai": len(s["ai"]) / pop_ai, "unmarked": len(s["unmarked"]) / pop_un}
+    rw = {x["url"]: 1 / odds[route[x["url"]]] for x in ai if m[x["url"]] == "text"}
+    tsum = sum(rw.values())
+    w = {x["url"]: (pop_b / nb if m[x["url"]] == "branch" else (1 - pop_b) * rw[x["url"]] / tsum) for x in ai}
+    moved = sum(1 for x in s["unmarked"] if f.get(x["url"]) and m[x["url"]] in ("branch", "text"))
+    out = {"days": [str(d) for d in DAYS], "model": MODEL, "kinds_order": list(KINDS.values()), "groups": {
+               "ai": summarize(ai, f, k, w), "ai_unweighted": summarize(ai, f, k), "people": summarize(people, f, k)},
+           "sampled": {"n": len(every), "ai": len(ai), "people": len(people), "moved_to_ai": moved,
+                       "other_agent": sum(1 for v in m.values() if v == "other_agent"), "bot": sum(1 for v in m.values() if v == "bot"),
+                       "branch": nb, "text": nt, "route_odds": round(odds["ai"] / odds["unmarked"], 2), "pop_branch_share": round(pop_b, 3), "weights_month": g.get("traces_month")},
+           "gaps": boot(ai, people, f, k, m, pop_b, rw),
+           # 2026-12-16 blind hand-check, 50 PRs per group (seed 7) of the original split; labels in the session scratchpad, not the repo
+           "check": "A blind hand-check of 100 sampled PRs agreed with the classifier on 79 (91 counting calls where either label is defensible). "
+                    "It found no lean on web frontend; the classifier overuses “Other” and “Debugging”, never picks systems / infrastructure, "
+                    "and sends a few dependency and CI PRs to “Other”, which slightly understates dependency work in both groups."}
+    OUT.write_text(json.dumps(out, indent=1)); print("wrote", OUT, out["sampled"])
 
 if __name__ == "__main__":
     if sys.argv[1] == "estimate": classify(limit=40)  # pilot: prints the cost per 1,000 and the projected rest
-    else: {"sample": sample, "files": files, "classify": classify, "build": build}[sys.argv[1]]()
+    else: {"sample": sample, "files": files, "redeps": redeps, "bodies": bodies, "classify": classify, "build": build}[sys.argv[1]]()

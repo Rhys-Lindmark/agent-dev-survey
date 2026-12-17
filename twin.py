@@ -60,7 +60,7 @@ def markdown():
            "Source: https://github.com/Rhys-Lindmark/agent-dev-survey · Data: https://github.com/Rhys-Lindmark/agent-dev-survey/tree/main/data/answers", "",
            "Each section sets up to three kinds of evidence side by side:", "",
            "- **Asked**: what models say in the survey. Self-report: what a model says it would do, not what it does.",
-           "- **In PRs**: what GitHub pull requests that carry an AI tool's marker show, against PRs with no marker; plus other exhaust (instruction files, SDK downloads, revenue). A lower bound, tilted toward tools that mark by default.",
+           "- **In PRs**: what GitHub pull requests that carry an AI tool's marker show, against PRs with no marker; plus other exhaust (instruction files, SDK downloads, revenue). Undercounts AI work, most for tools that leave no marker by default.",
            "- **Live**: what models recommend when run on a described buyer's question (Open AEO, 10 of the same models), and first-try coding tests in seven languages (compiled and run against hidden tests). The recommendations are still the model's words, under a buyer's requirements.", ""]
     if s:
         out += [f"{s['respondents']} survey sessions from {sum(1 for m in models.values() if m['n'])} AI models answered "
@@ -93,14 +93,33 @@ def markdown():
         if len(rr) > 3:
             H["lang"] += f" In PRs, AI tools over-write **{rr[0][0]}** ({rr[0][3]:.1f}× its share of unmarked PRs) and under-write **{rr[-1][0]}** and **{rr[-2][0]}** ({rr[-1][3]:.2f}× and {rr[-2][3]:.2f}×), by share of marked vs unmarked PRs."
 
-    AIg, UNg = (pr or {}).get("groups", {}).get("ai"), (pr or {}).get("groups", {}).get("unmarked")
+    PG = (pr or {}).get("groups", {})
+    AIg, UNg, RAWg = PG.get("ai"), PG.get("people"), PG.get("ai_unweighted")  # ai weighted to the month's marker mix; people = no marker, no bot, no agent app
+    PS, GP = (pr or {}).get("sampled") or {}, (pr or {}).get("gaps") or {}
+    gapf = lambda i: f"{round(GP[i]['diff'] * 100)} points, {' to '.join(str(round(v * 100)) for v in GP[i]['ci95'])}" if i in GP else "–"
     if AIg and AIg.get("n_classified"):
         mp = {"Debugging other people's code": "Debugging / bug fix", "Explaining code": "Explaining code / docs"}
         say = {mp.get(k, k): v for k, v in (R.get("work_kind", {}).get("overall") or {}).items()}
-        gaps = sorted(((k, say.get(k, 0), AIg["kinds"].get(k, 0) / AIg["n_classified"]) for k in pr["kinds_order"]), key=lambda x: -abs(x[1] - x[2]))
-        k, a, b = gaps[0]
-        H["work"] = f"Models say **{pct(a)}** of their work is {k.lower()}; in AI-marked PRs it is **{pct(b)}**" + (
-            f", against {pct(UNg['kinds'].get(k, 0) / UNg['n_classified'])} of unmarked PRs." if UNg and UNg.get("n_classified") else ".")
+        sh = lambda G, k: G["kinds"].get(k, 0) / G["n_classified"]
+        k = max((x for x in pr["kinds_order"] if x != "Other"), key=lambda x: sh(AIg, x) - sh(UNg, x))
+        ask = next((q for q, v in mp.items() if v == k), k)
+        cur = [m for m in s["models"] if m["set"] == s["headline_set"] and m["n"]]
+        sess = round(sum((R["work_kind"].get("by_model", {}).get(m["id"], {}).get(ask, 0)) * m["n"] for m in cur)); nsess = sum(m["n"] for m in cur)
+        always = sum(1 for m in cur if R.get("pr_size", {}).get("by_model", {}).get(m["id"], {}).get("50 to 200 lines", 0) >= 0.999)
+        asktxt = (f"models almost never name it as the work they are asked to do most ({['no', 'one', 'two'][sess]} of {nsess} survey sessions)" if sess <= 2
+                  else f"{sess} of {nsess} survey sessions name it as the work they are asked to do most")
+        wf, go = GP.get("web_frontend"), GP.get("over_500")
+        sizev = "compare with" if not go else "run larger than" if go["ci95"][0] > 0 else "run smaller than" if go["ci95"][1] < 0 else "overall are about as large as"
+        szp = lambda G, k2: pct(G["sizes"].get(k2, 0) / G["n"])
+        def cmpt(gid, more, fewer, same, k2):
+            x = GP.get(gid)
+            if not x: return ""
+            return f"{more if x['ci95'][0] > 0 else fewer if x['ci95'][1] < 0 else same} ({szp(AIg, k2)} against {szp(UNg, k2)} {k2.lower()})"
+        size = (f" {always} of {len(cur)} models always say they prefer PRs of 50 to 200 lines; {szp(AIg, '50 to 200 lines')} of AI-marked PRs are that size. "
+                f"Against PRs with no marker they have {cmpt('under_50', 'more tiny PRs', 'fewer tiny PRs', 'about as many tiny PRs', 'Under 50 lines')}, and "
+                f"{cmpt('over_500', 'more large ones', 'fewer large ones', 'no clear difference in large ones', 'Over 500 lines')}.") if always else ""
+        H["work"] = (f"**{k}** is the kind of work AI-marked PRs over-represent most: **{pct(sh(AIg, k))}** of them against {pct(sh(UNg, k))} of PRs with no marker"
+                     + (f" ({round(wf['ci95'][0] * 100)} to {round(wf['ci95'][1] * 100)} points more)" if wf and k == "Web frontend" else "") + f", yet {asktxt}.{size}")
     elif s:
         H["work"] = f"Asked what they are asked to do most, models say {top('work_kind')[0].lower()} ({pct(top('work_kind')[1])}), then {top('work_kind', 1)[0].lower()} ({pct(top('work_kind', 1)[1])})."
 
@@ -209,11 +228,24 @@ def markdown():
     if s:
         body = [f"- [Asked] **{q['ask']}** {tops(R.get(q['id'], {}).get('overall'))}" for q in s["questions"] if q["id"] in ("work_kind", "pr_size", "tdd")]
         if AIg:
-            body += ["", f"In PRs: a random sample of PRs opened {pr['days'][0]} to {pr['days'][1]}, {AIg['n']:,} AI-marked and {UNg['n']:,} unmarked. "
-                     f"Work type classified by {pr['model']} from title, body and file paths.", "", "| Work type | AI-marked PRs | Unmarked PRs |", "|---|---|---|"]
-            body += [f"| {k} | {pct(AIg['kinds'].get(k, 0) / max(1, AIg['n_classified']))} | {pct(UNg['kinds'].get(k, 0) / max(1, UNg['n_classified']))} |" for k in pr["kinds_order"]]
-            body += ["", f"Median PR size (lines added + deleted): AI-marked {AIg['median_lines']}, unmarked {UNg['median_lines']}. Change a test file: AI-marked "
-                     f"{pct(AIg['touch_tests'] / max(1, AIg['n']))}, unmarked {pct(UNg['touch_tests'] / max(1, UNg['n']))}."]
+            fr = lambda G, key, k, n: pct(G[key].get(k, 0) / max(1, G[n]))
+            body += ["", f"In PRs: PRs opened {pr['days'][0]} to {pr['days'][1]}, drawn from the first 100 GitHub search results in random one-minute windows "
+                     f"(GitHub's own order, so not strictly random) and checked locally for the same markers as the monthly counts (title, body, author app, branch; "
+                     f"not comments): {PS['ai']:,} AI-marked (from {AIg['n_repos']:,} repositories) and {PS['people']:,} with no marker. Left out of both: {PS['bot']:,} "
+                     f"bot PRs and {PS['other_agent']:,} PRs from agent apps the monthly counts don't detect (the Codex connector, the Claude app, Jules and others). "
+                     f"AI-marked shares are weighted to {month(PS['weights_month'])}'s marker mix ({pct(PS['pop_branch_share'])} branch-marked, the rest by footer, trailer or app); "
+                     f"{PS['text']} sampled PRs stand for the second kind, weighted by sampling route, so those shares are noisier. About 3% of the no-marker PRs still say in their text that AI wrote them ('Made with Cursor', 'PR created by Gemini'); they stay in that group, as in the monthly counts. Work type classified by {pr['model']} from title, body and file paths. "
+                     f"The survey's numbers are the share of models picking each answer, not a share of their work, so compare rankings, not sizes."
+                     + (f" {pr['check']}" if pr.get("check") else ""), "",
+                     "| Work type | AI-marked PRs (weighted) | AI-marked, unweighted | No AI marker |", "|---|---|---|---|"]
+            body += [f"| {k} | {fr(AIg, 'kinds', k, 'n_classified')} | {fr(RAWg, 'kinds', k, 'n_classified')} | {fr(UNg, 'kinds', k, 'n_classified')} |" for k in pr["kinds_order"]]
+            body += ["", "| PR size (lines added + deleted) | AI-marked PRs (weighted) | AI-marked, unweighted | No AI marker |", "|---|---|---|---|"]
+            body += [f"| {k} | {fr(AIg, 'sizes', k, 'n')} | {fr(RAWg, 'sizes', k, 'n')} | {fr(UNg, 'sizes', k, 'n')} |" for k in ("Under 50 lines", "50 to 200 lines", "200 to 500 lines", "Over 500 lines")]
+            body += ["", f"Gaps, AI-marked (weighted) minus no marker, with 95% intervals (sampling error only): web frontend {gapf('web_frontend')}; dependencies, config or CI only {gapf('deps_config_ci')}; "
+                     f"under 50 lines {gapf('under_50')}; over 500 lines {gapf('over_500')}; 50 to 200 lines {gapf('lines_50_200')}; changes a test file {gapf('touch_tests')}. "
+                     f"Median PR size: AI-marked {AIg['median_lines']}, no marker {UNg['median_lines']} (generated files count). Change a test file: AI-marked "
+                     f"{pct(AIg['touch_tests'] / max(1, AIg['n']))}, no marker {pct(UNg['touch_tests'] / max(1, UNg['n']))}. Branch-marked PRs run a little larger "
+                     f"than footer-marked ones; the weighting moves these shares by a few points."]
         section("What work agents do", ["asked", "prs" if AIg else None], H.get("work"), body)
 
         body = [f"- [Asked] **Most popular languages across {len(R['_languages_pooled']['questions'])} scenarios:** {tops(lp, 10)}"]
@@ -245,10 +277,12 @@ def markdown():
 
         body = []
         if st:
-            body += ["Asked = survey answer share, as the developer with no requirements. In PRs = among sampled PRs that add a dependency for one of the topic's tools, "
-                     f"the share adding each. Live = share of Open AEO answers ({st['aeo']['models']} of the same models, asked as a buyer with a stated team, needs and budget; "
+            dp = st.get("prs") or {}
+            body += ["Asked = survey answer share, as the developer with no requirements. In PRs = among sampled PRs that add a new dependency (not a version bump) "
+                     f"for one of the topic's tools, how many add each, shown as counts" + (f": only {dp['dep_prs']['ai']} of {dp['n']['ai']} sampled AI-marked PRs and "
+                     f"{dp['dep_prs']['unmarked']} of {dp['n']['unmarked']} with no marker add any new dependency, so these counts are too small to read as shares" if dp.get("dep_prs") else "") + f". Live = share of Open AEO answers ({st['aeo']['models']} of the same models, asked as a buyer with a stated team, needs and budget; "
                      f"{st['aeo']['url']}) that put the tool first. Most gaps come from the buyer's needs, not the model changing its mind.", "",
-                     "| Topic | Tool | Asked | AI-marked PRs | Unmarked PRs | Live (AEO) |", "|---|---|---|---|---|---|"]
+                     "| Topic | Tool | Asked | AI-marked PRs | No AI marker | Live (AEO) |", "|---|---|---|---|---|---|"]
             for t in st["topics"]:
                 P = t.get("prs") or {}
                 prs = lambda gr, k: (f"{P[gr]['counts'].get(k, 0)}/{P[gr]['n']}" if P.get(gr, {}).get("n") else "–")
@@ -257,7 +291,12 @@ def markdown():
                     if not (a_ or l_ or any(P.get(x, {}).get("counts", {}).get(k) for x in P)): continue
                     link = f" ([AEO](https://ai.rhyslindmark.com/aeo/{t['aeo']['slug']}))" if t.get("aeo") else ""
                     body.append(f"| {t['label']}{link} | {k} | {pct(a_) if a_ is not None else '–'} | {prs('ai', k)} | {prs('unmarked', k)} | {pct(l_) if l_ is not None else '–'} |")
-        hasp = st and any(((t.get("prs") or {}).get("ai") or {}).get("n", 0) >= 10 for t in st["topics"])
+        if AIg and AIg.get("js_lock_n", 0) >= 20:
+            lk = lambda G, key, n: ", ".join(f"{k} {pct(v / G[n])}" for k, v in sorted(G[key].items(), key=lambda x: -x[1]))
+            body += ["", f"In PRs, JavaScript package manager by the lockfile a PR changed: AI-marked ({AIg['js_lock_n']} PRs, weighted) {lk(AIg, 'js_locks', 'js_lock_prs')}; "
+                     f"no marker ({UNg['js_lock_n']}) {lk(UNg, 'js_locks', 'js_lock_prs')}. Asked: {tops(R.get('js_pm', {}).get('overall'))}. Most of these PRs likely edit an existing "
+                     "project, so the lockfile mostly shows the repository's earlier choice, not what the agent would pick for a new one. Python lockfile PRs are too few to report."]
+        hasp = (st and any(((t.get("prs") or {}).get("ai") or {}).get("n", 0) >= 10 for t in st["topics"])) or (AIg or {}).get("js_lock_prs")
         section("Databases, frameworks and tools", ["asked", "prs" if hasp else None, "live" if st else None], " ".join(x for x in (H.get("stack"), H.get("stack_prs")) if x), body)
 
         section("Admired and dreaded", ["asked", "live"],
