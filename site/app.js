@@ -754,7 +754,7 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
   H.volume = safe(() => `<b>${pct(gx.share[last], 1)}</b> of public pull requests opened on GitHub in ${M} carried an AI-tool marker, ${(gx.agentTotal[last] / 1e6).toFixed(1)}M of ${(g.all_prs[last] / 1e6).toFixed(1)}M${corr}.${typeof pctAi === 'number' ? ` Asked to guess, models say AI will write ${Math.round(pctAi)}% of new code pushed in 2027.` : ''}`);
   const pctBlock = q('pct_ai_2027');
   if (pctBlock && gx) { pctBlock.classList.add('has-show'); pctBlock.append(el('p', { class: 'measured', html: `<b>In PRs:</b> ${pct(gx.share[last])} of public PRs opened in ${M} carry an AI-tool marker. A marked PR is not all AI-written, and unmarked PRs include AI work, so the two numbers measure different things.` })); }
-  if (gx) add('github', 'How many PRs carry an AI tool’s marker', ['prs', 'asked'], [], H.volume, [gx.B.snapshot, gx.B.marker, pctBlock, gx.B.detect]);
+  if (gx) add('github', 'How many PRs carry an AI tool’s marker', ['prs', 'asked'], [], H.volume, [gx.B.snapshot, gx.B.marker, el('p', { class: 'sub', html: 'Per repository, the share is uneven: in 138 established popular repositories, November’s pooled share was 18.2% and the median repository’s 5.3%. See <a href="https://ai.rhyslindmark.com/oss-bot#ai-oss">AI and open source right now</a>, from the OSS Bot project, which also compares merge outcomes.' }), pctBlock, gx.B.detect]);
 
   // 3. What work agents do
   if (AIg?.n_classified) {

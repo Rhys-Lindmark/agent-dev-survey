@@ -197,6 +197,8 @@ def markdown():
         h = (f"**{pct(gx['share'][last], 1)}** of public pull requests opened on GitHub in {month(ms[last])} carried an AI-tool marker, {gx['ai'][last] / 1e6:.1f}M of "
              f"{g['all_prs'][last] / 1e6:.1f}M" + (f" (about {pct(co['prs'] / g['all_prs'][last])} counting only hits our samples could corroborate)." if co.get("prs") else "."))
         if isinstance(pa, (int, float)): h += f" Asked to guess, models say AI will write {round(pa)}% of new code pushed in 2027."
+        body = ["Per repository, the share is uneven: in 138 established popular repositories, November's pooled share was 18.2% and the median "
+                "repository's 5.3% (https://ai.rhyslindmark.com/oss-bot#ai-oss, which also compares merge outcomes).", ""] + body
         section("How many PRs carry an AI tool's marker", ["prs", "asked"], h, body)
 
     if s:
