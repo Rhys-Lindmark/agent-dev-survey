@@ -92,8 +92,9 @@ VALIDATION = {
     "copilot": {
         "branch_vs_app": {"2026-03": [314145, 309097], "2026-06": [68255, 65634], "2026-10": [61091, 56950],
                           "2026-11": [38811, 15622]},
-        "note": "Copilot is now counted by its app OR its copilot/ branches. The two agreed within 7% in the months checked "
-                "through Oct 2026, which rules out a broken query but not a shift to Copilot flows that leave neither trace.",
+        "note": "Copilot is counted by its app OR its copilot/ branches. The two agreed within 7% in Mar, Jun and Oct 2026, but in "
+                "Nov 2026 the app opened 15.6k PRs against 38.8k on copilot/ branches, and only 1 of 25 sampled app PRs used a copilot/ "
+                "branch. Copilot's fall from 314k PRs in Mar 2026 may partly be a change in the traces it leaves, not only in use.",
     },
 }
 
@@ -223,11 +224,22 @@ def collect():
     save_cache(cache)
 
 
+# Concentration check for the language index (2026-12-16): 100 Claude Code-marked PRs per language on
+# 2026-10-14 and 2026-11-18 (GitHub search, default order), grouped by repository.
+CONCENTRATION = {
+    "checked": {"Swift": [66, 59, 0.18, "manaflow-ai/cmux"], "TypeScript": [85, 82, 0.08, "hiephv1-0385/rendiff-fixtures"],
+                "Rust": [69, 68, 0.10, "seo-rii/latexd"], "Ruby": [63, 74, 0.09, "Spinoza0/homebrew-tap"]},
+    "note": "A rough concentration check (100 PRs with the Claude Code footer on each of two days, in GitHub's relevance order, for Swift, "
+            "TypeScript, Rust and Ruby) found 59 to 85 repositories per sample and no single repository above 18% of one (manaflow-ai/cmux, "
+            "in Swift). It does not cover branch-marked PRs, other tools, Java or the unmarked PRs.",
+}
+
+
 def build():
     c = load_cache()
     ms = [mkey(*x) for x in months(FIRST_MONTH, LAST_MONTH)]
-    lms = lang_months()
     last = mkey(*LAST_MONTH)
+    lms = [m for m in lang_months() if all(f"lang|all|{l}|{m}" in c and f"lang|aiany|{l}|{m}" in c for l in LANGS)]
     traces = json.loads((ROOT / "data" / "traces" / "precision.json").read_text()) if (ROOT / "data" / "traces" / "precision.json").exists() else {}
     tcounts = json.loads((ROOT / "data" / "traces" / "counts.json").read_text()) if (ROOT / "data" / "traces" / "counts.json").exists() else {}
     out = {
@@ -245,11 +257,22 @@ def build():
         "lang_ai": {l: [c.get(f"lang|aiany|{l}|{m}") for m in lms] for l in LANGS},
         "lang_by_agent_last": {a: {l: c.get(f"dlang|{a}|{l}|{last}") for l in LANGS} for a in AGENTS},
         "config_files": {n: c.get(f"config|{n}") for n in CONFIG_FILES},
-        "validation": VALIDATION,
+        "validation": VALIDATION, "concentration": CONCENTRATION,
         "traces": {k: {**v, "count": tcounts.get(k)} for k, v in traces.items()},
         "traces_month": "2026-11",
         "config_queries": CONFIG_FILES,
     }
+    prec = {}
+    for a, sp in AGENTS.items():
+        ws = [(tcounts.get(t) or 0, traces[t]["confirmed"] / traces[t]["n"]) for t in sp["traces"] if t in traces and traces[t].get("n")]
+        prec[a] = sum(w * r for w, r in ws) / sum(w for w, _ in ws) if ws and sum(w for w, _ in ws) else None
+    i = ms.index(last)
+    tool_sum = sum(out["agent_prs"][a][i] or 0 for a in AGENTS)
+    corr = sum((out["agent_prs"][a][i] or 0) * (prec[a] if prec[a] is not None else 1) for a in AGENTS)
+    out["corroborated"] = {"month": last, "precision": prec,
+                           "prs": round(out["ai_any"][i] * corr / tool_sum) if tool_sum and out["ai_any"][i] else None,
+                           "note": "Each tool's count weighted by the share of its sampled PRs (25 per trace, one page of recent results) that showed "
+                                   "independent evidence of the same tool. Unconfirmed is not wrong: Codex run locally commits as the developer."}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1))
     missing = sum(1 for k, _, _ in plan() if k not in c)

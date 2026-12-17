@@ -184,12 +184,20 @@ Body (start): {body}
 Changed files ({n} total, +{add}/-{dele}): {paths}"""
 
 
-def classify():
+CAP_USD = 1.00  # hard cap for the classifier (2026-12-16: shared OpenRouter key has about $3 left this week)
+
+
+def classify(limit=None):
+    """Classify PRs, alternating groups so a stop at the cap leaves them balanced. `limit` = pilot size."""
     s = json.loads((DIR / "sample.json").read_text()); f = json.loads((DIR / "files.json").read_text())
     cp = DIR / "kinds.json"; have = json.loads(cp.read_text()) if cp.exists() else {}
-    todo = [x for g in s.values() for x in g if x["url"] not in have and f.get(x["url"])]
+    q = {g: [x for x in xs if x["url"] not in have and f.get(x["url"])] for g, xs in s.items()}
+    todo = [x for pair in zip(*q.values()) for x in pair] + [x for xs in q.values() for x in xs[min(map(len, q.values())):]]
+    if limit: todo = todo[:limit]
+    spent = [json.loads((DIR / "cost.json").read_text())["usd"] if (DIR / "cost.json").exists() else 0.0]
 
     def one(x):
+        if spent[0] >= CAP_USD - 0.01: return x["url"], None, 0  # stop at the cap; in-flight calls cost well under a cent
         fi = f[x["url"]]
         msg = PROMPT.format(kinds="\n".join(f"- {k}" for k in KINDS), title=x["title"], body=x["body"][:800].replace("\n", " "),
                             n=fi["n_files"], add=fi["add"], dele=fi["del"], paths=", ".join(fi["paths"][:40]))
@@ -201,14 +209,18 @@ def classify():
         except Exception as e:  # noqa: BLE001
             return x["url"], None, 0
 
-    total = 0.0
+    total, n = 0.0, 0
     with ThreadPoolExecutor(8) as ex:
         for i, (u, k, cost) in enumerate(ex.map(one, todo)):
-            if k: have[u] = k
-            total += cost or 0
+            if k: have[u] = k; n += 1
+            total += cost or 0; spent[0] += cost or 0
             if i % 100 == 0:
-                cp.write_text(json.dumps(have)); print(f"classified {i}/{len(todo)} ${total:.3f}", flush=True)
-    cp.write_text(json.dumps(have)); print(f"done ${total:.3f}")
+                cp.write_text(json.dumps(have)); (DIR / "cost.json").write_text(json.dumps({"usd": spent[0]}))
+                print(f"classified {i}/{len(todo)} ${total:.3f}", flush=True)
+    cp.write_text(json.dumps(have)); (DIR / "cost.json").write_text(json.dumps({"usd": spent[0]}))
+    left = sum(1 for g in s.values() for x in g if x["url"] not in have and f.get(x["url"]))
+    print(f"done: {n} classified for ${total:.4f} (${total / max(1, n) * 1000:.3f} per 1,000); all-time ${spent[0]:.4f} of ${CAP_USD:.2f} cap; "
+          f"{left} left, about ${total / max(1, n) * left:.3f} more")
 
 
 def size_bucket(n):
@@ -239,4 +251,5 @@ def build():
 
 
 if __name__ == "__main__":
-    {"sample": sample, "files": files, "classify": classify, "build": build}[sys.argv[1]]()
+    if sys.argv[1] == "estimate": classify(limit=40)  # pilot: prints the cost per 1,000 and the projected rest
+    else: {"sample": sample, "files": files, "classify": classify, "build": build}[sys.argv[1]]()

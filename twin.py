@@ -79,8 +79,7 @@ def markdown():
             A = {l: sum(g["lang_ai"][l][i] or 0 for i in q3) for l in g["langs"]}
             U = {l: sum(max(0, (g["lang_all"][l][i] or 0) - (g["lang_ai"][l][i] or 0)) for i in q3) for l in g["langs"]}
             tA, tU = sum(A.values()), sum(U.values())
-            top15 = sorted(g["langs"], key=lambda l: -(A[l] + U[l]))[:15]
-            gx["rows"] = sorted(((l, A[l] / tA, U[l] / tU, (A[l] / tA) / (U[l] / tU) if U[l] else 0, A[l]) for l in top15), key=lambda x: -x[3])
+            gx["rows"] = sorted(((l, A[l] / tA, U[l] / tU, (A[l] / tA) / (U[l] / tU) if U[l] else 0, A[l]) for l in g["langs"]), key=lambda x: -x[3])
             gx["q3"] = f"{month(lms[q3[0]])} to {month(lms[q3[-1]])}"
 
     H = {}
@@ -91,7 +90,7 @@ def markdown():
         H["lang"] = (f"Asked, models pick **{lt[0][0]}** most ({pct(lt[0][1])} of language picks across 11 scenarios, three of them systems work), "
                      f"then {lt[1][0]} ({pct(lt[1][1])}).")
         if len(rr) > 3:
-            H["lang"] += f" In PRs, AI tools over-write **{rr[0][0]}** ({rr[0][3]:.1f}× its share of unmarked PRs) and under-write **{rr[-1][0]}** ({rr[-1][3]:.1f}×)."
+            H["lang"] += f" In PRs, AI tools over-write **{rr[0][0]}** ({rr[0][3]:.1f}× its share of unmarked PRs) and under-write **{rr[-1][0]}** and **{rr[-2][0]}** ({rr[-1][3]:.2f}× and {rr[-2][3]:.2f}×), by share of marked vs unmarked PRs."
 
     AIg, UNg = (pr or {}).get("groups", {}).get("ai"), (pr or {}).get("groups", {}).get("unmarked")
     if AIg and AIg.get("n_classified"):
@@ -136,12 +135,14 @@ def markdown():
     if gx:
         last, ms = gx["last"], gx["ms"]
         cc = (g["agent_prs"].get("claude") or [0] * len(ms))[last] / gx["ai"][last]
-        key.append((["prs"], f"At least **{pct(gx['share'][last], 1)}** of pull requests opened on GitHub in {month(ms[last])} carried an AI-tool marker "
-                    f"({big(gx['ai'][last])} of {big(g['all_prs'][last])}), up from {pct(gx['share'][0], 2)} in {month(ms[0])}. Claude Code, which marks by "
+        co = g.get("corroborated") or {}
+        corr = f", about {pct(co['prs'] / g['all_prs'][last])} counting only hits our samples could corroborate" if co.get("prs") else ""
+        key.append((["prs"], f"**{pct(gx['share'][last], 1)}** of public pull requests opened on GitHub in {month(ms[last])} carried an AI-tool marker "
+                    f"({gx['ai'][last] / 1e6:.1f}M of {g['all_prs'][last] / 1e6:.1f}M{corr}), up from under 0.1% before May 2025. Claude Code, which marks by "
                     f"default, is {pct(cc)} of marked PRs; tools that do not mark are undercounted most."))
         if isinstance(R.get("pct_ai_2027", {}).get("overall"), (int, float)):
             key.append((["asked", "prs"], f"Models guess AI will write **{round(R['pct_ai_2027']['overall'])}%** of new code pushed to GitHub in 2027. "
-                        f"Markers alone already show an AI tool on {pct(gx['share'][last])} of PRs, though a marked PR is not all AI-written."))
+                        f"Markers already show an AI tool on {pct(gx['share'][last])} of public PRs, though a marked PR is not all AI-written."))
     if H.get("lang"): key.append((["asked", "prs" if rr else None], H["lang"]))
     if AIg and AIg.get("n_classified"): key.append((["asked", "prs"], H["work"]))
     if H.get("stack"): key.append((["asked", "live"], H["stack"]))
@@ -162,7 +163,21 @@ def markdown():
 
     if gx:
         last, ms, agents = gx["last"], gx["ms"], gx["agents"]
-        body = ["A marker means an AI tool wrote at least part of the PR, usually with a person driving it. Unmarked PRs are \"no AI marker\", not \"human\".", "",
+        co = g.get("corroborated") or {}
+        cx = (g.get("traces") or {}).get("cx_branch") or {}
+        body = ["Public repositories only. A marker means an AI tool wrote at least part of the PR, usually with a person driving it. Unmarked PRs are \"no AI marker\", "
+                "not \"human\"; they include unmarked AI work and bots such as Dependabot. Some marker hits are not the tool, so the count is not a strict floor.", ""]
+        if co.get("prs"):
+            body += [f"Corroborated estimate: weighting each tool by the share of its sample (25 recent hits per trace, one page of results, so they can cluster) "
+                     f"that showed independent evidence of the tool gives {co['prs']:,} PRs in {month(co['month'])}, {pct(co['prs'] / g['all_prs'][last])} of all, "
+                     f"against {pct(gx['share'][last], 1)} counting every hit.", ""]
+        v = g.get("validation") or {}
+        if v.get("codex"):
+            body += [f"Codex: in Oct 2025, {pct(v['codex']['both'] / v['codex']['branch'])} of codex/ PRs carried Codex's task link. Since the link vanished, only "
+                     f"{cx.get('confirmed')} of {cx.get('n')} sampled codex/ PRs show independent Codex evidence; local Codex commits as the developer, so unconfirmed is "
+                     f"not wrong, but Codex's count could be as low as about {big(g['agent_prs']['codex'][last] * ((co.get('precision') or {}).get('codex') or 0.32))}.", ""]
+        if v.get("copilot", {}).get("note"): body += [f"Copilot: {v['copilot']['note']}", ""]
+        body += [
                 "Detectors (GitHub advanced search, traces joined with OR): " + "; ".join(f"{g['agents'][a]['name']}: `{g['agents'][a]['query']}`" for a in agents) + ".", ""]
         if g.get("traces"):
             used = {t for a in agents for t in g["agents"][a].get("traces", [])}
@@ -176,9 +191,10 @@ def markdown():
         body += ["| Month | " + " | ".join(g["agents"][a]["name"] for a in agents) + " | Any marker | All PRs |", "|---" * (len(agents) + 3) + "|"]
         body += [f"| {m} | " + " | ".join(f(g["agent_prs"][a][i]) for a in agents) + f" | {f(gx['ai'][i])} | {f(g['all_prs'][i])} |" for i, m in enumerate(ms)]
         pa = R.get("pct_ai_2027", {}).get("overall")
-        h = f"At least **{pct(gx['share'][last], 1)}** of pull requests opened on GitHub in {month(ms[last])} carried an AI-tool marker ({big(gx['ai'][last])} of {big(g['all_prs'][last])})."
+        h = (f"**{pct(gx['share'][last], 1)}** of public pull requests opened on GitHub in {month(ms[last])} carried an AI-tool marker, {gx['ai'][last] / 1e6:.1f}M of "
+             f"{g['all_prs'][last] / 1e6:.1f}M" + (f" (about {pct(co['prs'] / g['all_prs'][last])} counting only hits our samples could corroborate)." if co.get("prs") else "."))
         if isinstance(pa, (int, float)): h += f" Asked to guess, models say AI will write {round(pa)}% of new code pushed in 2027."
-        section("How much code AI agents ship", ["prs", "asked"], h, body)
+        section("How many PRs carry an AI tool's marker", ["prs", "asked"], h, body)
 
     if s:
         body = [f"- [Asked] **{q['ask']}** {tops(R.get(q['id'], {}).get('overall'))}" for q in s["questions"] if q["id"] in ("work_kind", "pr_size", "tdd")]
@@ -193,7 +209,9 @@ def markdown():
         body = [f"- [Asked] **Most popular languages across {len(R['_languages_pooled']['questions'])} scenarios:** {tops(lp, 10)}"]
         if gx and gx["rows"]:
             body += ["", f"### Which languages AI over-writes ({gx['q3']})", "", "Index = a language's share of AI-marked PRs / its share of PRs with no AI marker, "
-                     f"by repository primary language, within these {len(g['langs'])} languages.", "", "| Language | AI-marked share | Unmarked share | Index |", "|---|---|---|---|"]
+                     f"by repository primary language, within these {len(g['langs'])} languages. It reflects which languages' developers use tools that leave a marker "
+                     "(mostly Claude Code); unmarked PRs include AI work from tools that leave none, so it is not a measure of which languages AI handles best. "
+                     + ((g.get("concentration") or {}).get("note") or ""), "", "| Language | AI-marked share | Unmarked share | Index |", "|---|---|---|---|"]
             body += [f"| {l} | {a:.1%} | {u:.1%} | {x:.2f}x |" for l, a, u, x, _ in gx["rows"]]
         section("Languages", ["asked", "prs" if rr else None], H.get("lang"), body)
 

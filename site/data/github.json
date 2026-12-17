@@ -31,45 +31,65 @@
   "2025-07",
   "2025-09",
   "2025-11",
-  "2026-01",
-  "2026-03",
-  "2026-05",
-  "2026-07",
   "2026-09",
+  "2026-10",
   "2026-11"
  ],
  "agents": {
   "claude": {
    "name": "Claude Code",
    "maker": "Anthropic",
-   "query": "\"Generated with Claude Code\"",
+   "query": "(\"Generated with Claude Code\" OR \"noreply@anthropic.com\" OR head:claude/)",
+   "traces": [
+    "cc_footer",
+    "cc_coauthor",
+    "cc_branch"
+   ],
    "break": null
   },
   "codex": {
    "name": "Codex",
    "maker": "OpenAI",
-   "query": "head:codex/ NOT \"Generated with Claude Code\"",
+   "query": "head:codex/ NOT \"Generated with Claude Code\" NOT \"noreply@anthropic.com\"",
+   "traces": [
+    "cx_branch"
+   ],
    "break": null
   },
   "copilot": {
    "name": "Copilot",
    "maker": "GitHub",
-   "query": "author:app/copilot-swe-agent",
-   "break": null
-  },
-  "devin": {
-   "name": "Devin",
-   "maker": "Cognition",
-   "query": "author:app/devin-ai-integration",
+   "query": "(author:app/copilot-swe-agent OR head:copilot/)",
+   "traces": [
+    "cp_app",
+    "cp_branch"
+   ],
    "break": null
   },
   "cursor": {
    "name": "Cursor",
    "maker": "Anysphere",
-   "query": "author:app/cursor",
+   "query": "(author:app/cursor OR head:cursor/ OR \"cursoragent@cursor.com\")",
+   "traces": [
+    "cu_app",
+    "cu_branch",
+    "cu_coauthor"
+   ],
+   "break": null
+  },
+  "devin": {
+   "name": "Devin",
+   "maker": "Cognition",
+   "query": "(author:app/devin-ai-integration OR head:devin/ OR \"app.devin.ai/sessions\")",
+   "traces": [
+    "dv_app",
+    "dv_branch",
+    "dv_body"
+   ],
    "break": null
   }
  },
+ "ai_any_query": "(\"Generated with Claude Code\" OR \"noreply@anthropic.com\" OR head:claude/ OR head:codex/ OR author:app/copilot-swe-agent OR head:copilot/ OR author:app/cursor OR head:cursor/ OR \"cursoragent@cursor.com\" OR author:app/devin-ai-integration OR head:devin/ OR \"app.devin.ai/sessions\")",
  "langs": [
   "TypeScript",
   "Python",
@@ -115,31 +135,56 @@
   31745855,
   37396880
  ],
+ "ai_any": [
+  2579,
+  3378,
+  4771,
+  6511,
+  74153,
+  418121,
+  361405,
+  509472,
+  496001,
+  657212,
+  755473,
+  654431,
+  801204,
+  1233884,
+  1809527,
+  1834682,
+  2476970,
+  2867224,
+  3571788,
+  3710534,
+  5557808,
+  9985504,
+  11478402
+ ],
  "agent_prs": {
   "claude": [
-   33,
-   253,
-   1157,
-   1255,
-   4607,
-   21676,
-   33761,
-   36305,
-   30392,
-   57873,
-   56694,
-   91293,
-   163733,
-   315604,
-   597165,
-   733573,
-   1132375,
-   1680086,
-   2218768,
-   1998047,
-   3937721,
-   7062840,
-   7620083
+   41,
+   258,
+   1136,
+   1251,
+   4708,
+   21956,
+   34245,
+   36621,
+   30796,
+   69820,
+   305073,
+   238120,
+   354091,
+   554448,
+   988874,
+   1080625,
+   1660436,
+   2178554,
+   2655464,
+   2587761,
+   4187045,
+   8153091,
+   9780826
   ],
   "codex": [
    11,
@@ -147,99 +192,99 @@
    0,
    2,
    58656,
-   376056,
-   250912,
-   341416,
-   334792,
-   410716,
-   253454,
-   214888,
-   231452,
-   406188,
-   464459,
-   443479,
-   548962,
-   486610,
-   622666,
-   718058,
-   880301,
-   1278437,
-   1129992
+   376051,
+   250909,
+   341417,
+   334795,
+   410738,
+   253503,
+   214957,
+   231603,
+   406266,
+   464504,
+   443855,
+   549275,
+   486772,
+   622783,
+   718301,
+   880356,
+   1278951,
+   1130484
   ],
   "copilot": [
-   0,
-   0,
-   16,
-   23,
-   4954,
-   13235,
-   36766,
-   63677,
-   89338,
-   118910,
-   168626,
-   173558,
-   188982,
-   241958,
-   309371,
-   232941,
-   147378,
-   65661,
-   65998,
-   59851,
-   57779,
-   58680,
-   18639
-  ],
-  "devin": [
-   2325,
-   2832,
-   3187,
-   4890,
-   5216,
-   3557,
-   3659,
-   4170,
-   3236,
-   3982,
-   4125,
-   4243,
-   5220,
-   7278,
-   11512,
-   26544,
-   36053,
-   32288,
-   25653,
-   32532,
-   38540,
-   52198,
-   54024
+   5,
+   113,
+   36,
+   35,
+   5002,
+   13380,
+   37224,
+   64473,
+   90939,
+   120922,
+   170599,
+   175110,
+   190790,
+   244547,
+   314152,
+   239876,
+   152711,
+   68253,
+   69221,
+   64209,
+   61930,
+   62782,
+   41796
   ],
   "cursor": [
-   0,
-   0,
-   0,
-   0,
-   53,
-   67,
-   3282,
-   12,
-   15,
-   35,
-   390,
-   234,
-   312,
-   640,
-   3187,
-   3663,
-   12255,
-   26100,
-   34141,
-   33757,
-   30987,
-   27941,
-   26816
+   3,
+   4,
+   6,
+   5,
+   166,
+   2884,
+   34336,
+   61875,
+   35407,
+   50604,
+   20570,
+   19606,
+   15991,
+   18334,
+   26012,
+   36621,
+   66238,
+   93915,
+   192696,
+   300715,
+   375885,
+   427170,
+   427353
+  ],
+  "devin": [
+   2519,
+   3003,
+   3593,
+   5218,
+   5621,
+   3914,
+   4708,
+   5102,
+   4122,
+   5227,
+   5801,
+   6824,
+   8888,
+   10415,
+   16203,
+   33936,
+   48685,
+   40120,
+   32127,
+   40185,
+   54302,
+   67049,
+   100523
   ]
  },
  "lang_all": {
@@ -249,11 +294,8 @@
    1269092,
    1450973,
    1583728,
-   1924408,
-   2920299,
-   3397150,
-   4341728,
    5834583,
+   8402055,
    9389582
   ],
   "Python": [
@@ -262,11 +304,8 @@
    879996,
    994234,
    1113388,
-   1276976,
-   1957034,
-   2377786,
-   3154799,
    4340340,
+   6262411,
    7221055
   ],
   "JavaScript": [
@@ -275,11 +314,8 @@
    896585,
    877634,
    1148825,
-   1150077,
-   1147402,
-   1247529,
-   1584443,
    2230577,
+   3180920,
    3800419
   ],
   "Go": [
@@ -288,11 +324,8 @@
    356681,
    405902,
    413421,
-   432313,
-   674468,
-   752613,
-   990038,
    1217881,
+   1611225,
    1832035
   ],
   "Rust": [
@@ -301,11 +334,8 @@
    189785,
    222198,
    224530,
-   302542,
-   527145,
-   666923,
-   972151,
    1342194,
+   2158033,
    2887188
   ],
   "Java": [
@@ -314,11 +344,8 @@
    451912,
    440608,
    489596,
-   442460,
-   636612,
-   642451,
-   617216,
    761955,
+   977208,
    1107252
   ],
   "C#": [
@@ -327,11 +354,8 @@
    196726,
    232619,
    284620,
-   267297,
-   396877,
-   419069,
-   499517,
    624082,
+   835562,
    969385
   ],
   "C++": [
@@ -340,11 +364,8 @@
    190560,
    204713,
    231135,
-   242450,
-   306628,
-   318307,
-   355736,
    450044,
+   614181,
    736601
   ],
   "C": [
@@ -353,11 +374,8 @@
    94544,
    107062,
    120216,
-   120392,
-   160975,
-   170728,
-   190771,
    262115,
+   337329,
    391207
   ],
   "PHP": [
@@ -366,11 +384,8 @@
    121107,
    147747,
    175450,
-   176351,
-   213024,
-   250448,
-   261491,
    357988,
+   481131,
    604327
   ],
   "Ruby": [
@@ -379,11 +394,8 @@
    127943,
    160483,
    116125,
-   115202,
-   149247,
-   148803,
-   159220,
    184850,
+   211100,
    244720
   ],
   "Swift": [
@@ -392,11 +404,8 @@
    35791,
    33544,
    40110,
-   45763,
-   75068,
-   100671,
-   156127,
    217463,
+   383363,
    467657
   ],
   "Kotlin": [
@@ -405,11 +414,8 @@
    99055,
    106415,
    121388,
-   121411,
-   166253,
-   186096,
-   216103,
    308307,
+   462859,
    602828
   ],
   "Dart": [
@@ -418,11 +424,8 @@
    49469,
    52285,
    66880,
-   60359,
-   89308,
-   107650,
-   123727,
    164439,
+   241399,
    300916
   ],
   "Shell": [
@@ -431,11 +434,8 @@
    121599,
    151106,
    153475,
-   167908,
-   238061,
-   271459,
-   346534,
    421689,
+   569063,
    632995
   ],
   "Zig": [
@@ -444,11 +444,8 @@
    4517,
    4427,
    5584,
-   6146,
-   11834,
-   20308,
-   17469,
    22882,
+   35814,
    36898
   ],
   "Elixir": [
@@ -457,11 +454,8 @@
    9035,
    9933,
    9996,
-   10836,
-   19094,
-   24947,
-   30419,
    41188,
+   51420,
    52859
   ],
   "HTML": [
@@ -470,350 +464,293 @@
    255224,
    473544,
    585541,
-   595628,
-   755747,
-   830920,
-   916270,
    1094638,
+   1736632,
    2161985
   ]
  },
- "lang_claude": {
+ "lang_ai": {
   "TypeScript": [
-   349,
-   1609,
-   11264,
-   10136,
-   18339,
-   58326,
-   214227,
-   390187,
-   734381,
-   1269100,
-   2311367
+   1781,
+   17968,
+   69262,
+   119556,
+   180698,
+   1780299,
+   3064031,
+   3374321
   ],
   "Python": [
-   310,
-   1166,
-   7021,
-   5901,
-   13563,
-   33903,
-   120184,
-   252065,
-   475763,
-   807445,
-   1488157
+   1028,
+   21348,
+   96177,
+   122023,
+   171602,
+   1160327,
+   1976875,
+   2182928
   ],
   "JavaScript": [
-   90,
-   323,
-   2359,
-   2089,
-   3500,
-   7178,
-   35016,
-   68840,
-   213547,
-   420245,
-   649619
+   267,
+   7849,
+   53052,
+   75280,
+   105749,
+   629577,
+   1101165,
+   1262214
   ],
   "Go": [
-   69,
-   235,
-   2530,
-   2275,
-   4143,
-   11327,
-   39624,
-   66645,
-   101303,
-   172834,
-   374946
+   183,
+   2247,
+   12018,
+   9114,
+   20047,
+   232586,
+   406172,
+   468818
   ],
   "Rust": [
-   38,
-   146,
-   2176,
-   1855,
-   4127,
-   13632,
-   50845,
-   85742,
-   152043,
-   256619,
-   725741
+   294,
+   2858,
+   10414,
+   8953,
+   18521,
+   350267,
+   734496,
+   968549
   ],
   "Java": [
-   17,
-   36,
-   389,
-   427,
-   790,
-   2124,
-   9326,
-   19341,
-   36062,
-   71699,
-   147786
+   188,
+   1724,
+   11013,
+   12683,
+   19301,
+   101714,
+   171741,
+   201095
   ],
   "C#": [
-   4,
-   55,
-   428,
-   875,
-   1124,
-   3911,
-   13360,
-   22858,
-   43148,
-   96405,
-   198451
+   15,
+   2043,
+   10704,
+   20805,
+   23951,
+   130031,
+   239556,
+   272956
   ],
   "C++": [
-   8,
-   26,
-   270,
-   255,
-   618,
-   1906,
-   6770,
-   14156,
-   26204,
-   55900,
-   164023
+   174,
+   1232,
+   7787,
+   11975,
+   18000,
+   79833,
+   189575,
+   230301
   ],
   "C": [
-   21,
-   27,
-   90,
-   214,
-   319,
-   1278,
-   3463,
-   7616,
-   13881,
-   27628,
-   82654
+   51,
+   668,
+   3067,
+   5031,
+   8846,
+   40415,
+   98285,
+   112359
   ],
   "PHP": [
-   11,
-   56,
-   360,
-   360,
-   625,
-   1504,
-   6293,
-   14066,
-   27344,
-   57307,
-   98513
+   62,
+   674,
+   8796,
+   15522,
+   19399,
+   78264,
+   124877,
+   139496
   ],
   "Ruby": [
-   10,
-   69,
-   263,
-   653,
-   848,
-   1329,
-   4485,
-   5937,
-   10277,
-   17865,
-   33724
+   28,
+   561,
+   1092,
+   1683,
+   3103,
+   23135,
+   37915,
+   42891
   ],
   "Swift": [
-   16,
-   175,
-   596,
-   466,
-   804,
-   3464,
-   10284,
-   18059,
-   37144,
-   58604,
-   167028
+   46,
+   878,
+   3416,
+   3082,
+   6095,
+   85525,
+   174182,
+   225747
   ],
   "Kotlin": [
-   17,
-   45,
-   304,
-   388,
-   561,
-   2074,
-   6786,
-   14785,
-   25070,
-   48824,
-   107996
+   36,
+   381,
+   3560,
+   6995,
+   8928,
+   66394,
+   131167,
+   156666
   ],
   "Dart": [
-   2,
-   24,
-   249,
-   327,
-   249,
-   886,
-   3525,
-   9934,
-   17937,
-   28068,
-   61953
+   16,
+   399,
+   4077,
+   6109,
+   9120,
+   39718,
+   74461,
+   93377
   ],
   "Shell": [
-   34,
-   95,
-   970,
-   698,
-   1364,
-   5294,
-   15654,
-   25861,
-   41863,
-   73217,
-   137175
+   74,
+   2508,
+   3793,
+   4404,
+   9114,
+   85750,
+   150462,
+   162861
   ],
   "Zig": [
    0,
-   4,
-   167,
-   73,
-   70,
-   275,
-   1280,
-   2051,
-   3381,
-   3055,
-   5654
+   29,
+   245,
+   187,
+   478,
+   4803,
+   9939,
+   8941
   ],
   "Elixir": [
    2,
-   32,
-   53,
-   67,
-   103,
-   552,
-   1673,
-   3247,
-   5531,
-   7788,
-   12982
+   54,
+   353,
+   233,
+   838,
+   10533,
+   16013,
+   15416
   ],
   "HTML": [
-   78,
-   127,
-   763,
-   943,
-   1539,
-   3529,
-   14767,
-   41741,
-   136411,
-   242542,
-   305747
+   163,
+   3729,
+   25487,
+   34128,
+   63891,
+   337989,
+   644847,
+   742281
   ]
  },
  "lang_by_agent_last": {
   "claude": {
-   "TypeScript": 2311367,
-   "Python": 1488157,
-   "JavaScript": 649619,
-   "Go": 374946,
-   "Rust": 725741,
-   "Java": 147786,
-   "C#": 198451,
-   "C++": 164023,
-   "C": 82654,
-   "PHP": 98513,
-   "Ruby": 33724,
-   "Swift": 167028,
-   "Kotlin": 107996,
-   "Dart": 61953,
-   "Shell": 137175,
-   "Zig": 5654,
-   "Elixir": 12982,
-   "HTML": 305747
+   "TypeScript": null,
+   "Python": null,
+   "JavaScript": null,
+   "Go": null,
+   "Rust": null,
+   "Java": null,
+   "C#": null,
+   "C++": null,
+   "C": null,
+   "PHP": null,
+   "Ruby": null,
+   "Swift": null,
+   "Kotlin": null,
+   "Dart": null,
+   "Shell": null,
+   "Zig": null,
+   "Elixir": null,
+   "HTML": null
   },
   "codex": {
-   "TypeScript": 286841,
-   "Python": 263842,
-   "JavaScript": 156128,
-   "Go": 40374,
-   "Rust": 90693,
-   "Java": 22033,
-   "C#": 25090,
-   "C++": 29073,
-   "C": 10422,
-   "PHP": 12296,
-   "Ruby": 2267,
-   "Swift": 19109,
-   "Kotlin": 15747,
-   "Dart": 8240,
-   "Shell": 5865,
-   "Zig": 1011,
-   "Elixir": 1041,
-   "HTML": 63143
+   "TypeScript": null,
+   "Python": null,
+   "JavaScript": null,
+   "Go": null,
+   "Rust": null,
+   "Java": null,
+   "C#": null,
+   "C++": null,
+   "C": null,
+   "PHP": null,
+   "Ruby": null,
+   "Swift": null,
+   "Kotlin": null,
+   "Dart": null,
+   "Shell": null,
+   "Zig": null,
+   "Elixir": null,
+   "HTML": null
   },
   "copilot": {
-   "TypeScript": 3263,
-   "Python": 3059,
-   "JavaScript": 2596,
-   "Go": 873,
-   "Rust": 432,
-   "Java": 651,
-   "C#": 1109,
-   "C++": 800,
-   "C": 210,
-   "PHP": 486,
-   "Ruby": 151,
-   "Swift": 93,
-   "Kotlin": 267,
-   "Dart": 100,
-   "Shell": 359,
-   "Zig": 2,
-   "Elixir": 7,
-   "HTML": 1307
-  },
-  "devin": {
-   "TypeScript": 16870,
-   "Python": 13776,
-   "JavaScript": 5121,
-   "Go": 2781,
-   "Rust": 3259,
-   "Java": 1643,
-   "C#": 887,
-   "C++": 529,
-   "C": 386,
-   "PHP": 409,
-   "Ruby": 124,
-   "Swift": 1178,
-   "Kotlin": 513,
-   "Dart": 254,
-   "Shell": 316,
-   "Zig": 39,
-   "Elixir": 53,
-   "HTML": 1967
+   "TypeScript": null,
+   "Python": null,
+   "JavaScript": null,
+   "Go": null,
+   "Rust": null,
+   "Java": null,
+   "C#": null,
+   "C++": null,
+   "C": null,
+   "PHP": null,
+   "Ruby": null,
+   "Swift": null,
+   "Kotlin": null,
+   "Dart": null,
+   "Shell": null,
+   "Zig": null,
+   "Elixir": null,
+   "HTML": null
   },
   "cursor": {
-   "TypeScript": 9218,
-   "Python": 11267,
-   "JavaScript": 1285,
-   "Go": 482,
-   "Rust": 522,
-   "Java": 104,
-   "C#": 257,
-   "C++": 109,
-   "C": 141,
-   "PHP": 195,
-   "Ruby": 11,
-   "Swift": 105,
-   "Kotlin": 23,
-   "Dart": 76,
-   "Shell": 181,
-   "Zig": 71,
-   "Elixir": 121,
-   "HTML": 901
+   "TypeScript": null,
+   "Python": null,
+   "JavaScript": null,
+   "Go": null,
+   "Rust": null,
+   "Java": null,
+   "C#": null,
+   "C++": null,
+   "C": null,
+   "PHP": null,
+   "Ruby": null,
+   "Swift": null,
+   "Kotlin": null,
+   "Dart": null,
+   "Shell": null,
+   "Zig": null,
+   "Elixir": null,
+   "HTML": null
+  },
+  "devin": {
+   "TypeScript": null,
+   "Python": null,
+   "JavaScript": null,
+   "Go": null,
+   "Rust": null,
+   "Java": null,
+   "C#": null,
+   "C++": null,
+   "C": null,
+   "PHP": null,
+   "Ruby": null,
+   "Swift": null,
+   "Kotlin": null,
+   "Dart": null,
+   "Shell": null,
+   "Zig": null,
+   "Elixir": null,
+   "HTML": null
   }
  },
  "config_files": {
@@ -861,9 +798,507 @@
      15622
     ]
    },
-   "note": "Copilot's copilot/ branches and its app agree through October 2026, so its decline is real. In November about 23k copilot/ PRs did not come through its app, so November may be undercounted."
+   "note": "Copilot is counted by its app OR its copilot/ branches. The two agreed within 7% in Mar, Jun and Oct 2026, but in Nov 2026 the app opened 15.6k PRs against 38.8k on copilot/ branches, and only 1 of 25 sampled app PRs used a copilot/ branch. Copilot's fall from 314k PRs in Mar 2026 may partly be a change in the traces it leaves, not only in use."
   }
  },
+ "concentration": {
+  "checked": {
+   "Swift": [
+    66,
+    59,
+    0.18,
+    "manaflow-ai/cmux"
+   ],
+   "TypeScript": [
+    85,
+    82,
+    0.08,
+    "hiephv1-0385/rendiff-fixtures"
+   ],
+   "Rust": [
+    69,
+    68,
+    0.1,
+    "seo-rii/latexd"
+   ],
+   "Ruby": [
+    63,
+    74,
+    0.09,
+    "Spinoza0/homebrew-tap"
+   ]
+  },
+  "note": "A rough concentration check (100 PRs with the Claude Code footer on each of two days, in GitHub's relevance order, for Swift, TypeScript, Rust and Ruby) found 59 to 85 repositories per sample and no single repository above 18% of one (manaflow-ai/cmux, in Swift). It does not cover branch-marked PRs, other tools, Java or the unmarked PRs."
+ },
+ "traces": {
+  "cc_footer": {
+   "agent": "claude",
+   "kind": "body",
+   "query": "\"Generated with Claude Code\"",
+   "default": "on: footer in PRs Claude Code writes; includeCoAuthoredBy / attribution settings turn it off",
+   "n": 25,
+   "confirmed": 23,
+   "other_tool": 0,
+   "no_other_evidence": 2,
+   "other_examples": [],
+   "count": 7424184
+  },
+  "cc_coauthor": {
+   "agent": "claude",
+   "kind": "body",
+   "query": "\"noreply@anthropic.com\"",
+   "default": "on: Co-Authored-By: Claude trailer, visible in the PR body after a squash",
+   "n": 25,
+   "confirmed": 21,
+   "other_tool": 0,
+   "no_other_evidence": 4,
+   "other_examples": [],
+   "count": 96995
+  },
+  "cc_branch": {
+   "agent": "claude",
+   "kind": "branch",
+   "query": "head:claude/",
+   "default": "mode: Claude Code on the web and the GitHub Action name branches claude/\u2026",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 3139024
+  },
+  "cx_link": {
+   "agent": "codex",
+   "kind": "body",
+   "query": "\"chatgpt.com/codex\"",
+   "default": "was on: Codex cloud linked its task until Oct 2025",
+   "n": 25,
+   "confirmed": 1,
+   "other_tool": 9,
+   "no_other_evidence": 15,
+   "other_examples": [
+    [
+     "https://github.com/tofutools/tclaude/pull/4354",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/chunhee-work/mrm/pull/2",
+     {
+      "claude": [
+       "authors",
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/Crnobog9527/shotviva/pull/666",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/davidalexandrovich/claude-control-room/pull/38",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ]
+   ],
+   "count": 412
+  },
+  "cx_branch": {
+   "agent": "codex",
+   "kind": "branch",
+   "query": "head:codex/",
+   "default": "on: Codex cloud, app and CLI default to codex/\u2026 branches",
+   "n": 25,
+   "confirmed": 8,
+   "other_tool": 0,
+   "no_other_evidence": 17,
+   "other_examples": [],
+   "count": 1169793
+  },
+  "cx_label": {
+   "agent": "codex",
+   "kind": "label",
+   "query": "label:codex",
+   "default": "opt: a label some repos add",
+   "n": 25,
+   "confirmed": 15,
+   "other_tool": 0,
+   "no_other_evidence": 10,
+   "other_examples": [],
+   "count": 3811
+  },
+  "cp_app": {
+   "agent": "copilot",
+   "kind": "app",
+   "query": "author:app/copilot-swe-agent",
+   "default": "on: Copilot coding agent opens the PR as its app",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 18610
+  },
+  "cp_branch": {
+   "agent": "copilot",
+   "kind": "branch",
+   "query": "head:copilot/",
+   "default": "on: Copilot coding agent names branches copilot/\u2026",
+   "n": 25,
+   "confirmed": 23,
+   "other_tool": 0,
+   "no_other_evidence": 2,
+   "other_examples": [],
+   "count": 38811
+  },
+  "cu_app": {
+   "agent": "cursor",
+   "kind": "app",
+   "query": "author:app/cursor",
+   "default": "mode: Cursor background agents can open PRs as the Cursor app",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 26788
+  },
+  "cu_branch": {
+   "agent": "cursor",
+   "kind": "branch",
+   "query": "head:cursor/",
+   "default": "on: Cursor background agents name branches cursor/\u2026",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 423243
+  },
+  "cu_coauthor": {
+   "agent": "cursor",
+   "kind": "body",
+   "query": "\"cursoragent@cursor.com\"",
+   "default": "on: Co-authored-by: Cursor Agent trailer",
+   "n": 25,
+   "confirmed": 24,
+   "other_tool": 1,
+   "no_other_evidence": 0,
+   "other_examples": [
+    [
+     "https://github.com/Dodaios/Dodaios/pull/1663",
+     {
+      "claude": [
+       "authors",
+       "trailers"
+      ]
+     }
+    ]
+   ],
+   "count": 1565
+  },
+  "dv_app": {
+   "agent": "devin",
+   "kind": "app",
+   "query": "author:app/devin-ai-integration",
+   "default": "on: Devin opens PRs as its app",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 54141
+  },
+  "dv_body": {
+   "agent": "devin",
+   "kind": "body",
+   "query": "\"app.devin.ai/sessions\"",
+   "default": "on: Devin links its session",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 74309
+  },
+  "dv_branch": {
+   "agent": "devin",
+   "kind": "branch",
+   "query": "head:devin/",
+   "default": "on: Devin names branches devin/\u2026",
+   "n": 25,
+   "confirmed": 25,
+   "other_tool": 0,
+   "no_other_evidence": 0,
+   "other_examples": [],
+   "count": 89331
+  },
+  "gm_body": {
+   "agent": "gemini",
+   "kind": "body",
+   "query": "\"Gemini CLI\"",
+   "default": "none by default: mentions only",
+   "n": 25,
+   "confirmed": 4,
+   "other_tool": 8,
+   "no_other_evidence": 13,
+   "other_examples": [
+    [
+     "https://github.com/ms4674/Equity-research/pull/190",
+     {
+      "cursor": [
+       "app",
+       "authors"
+      ]
+     }
+    ],
+    [
+     "https://github.com/Themis128/cu130-slim/pull/2888",
+     {
+      "devin": [
+       "authors",
+       "trailers"
+      ],
+      "other_ai": [
+       "authors",
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/alicanrowe/phlasma-studio/pull/20",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/yiyisf/ai-daily-lab/pull/78",
+     {
+      "other_ai": [
+       "authors"
+      ]
+     }
+    ]
+   ],
+   "count": 19784
+  },
+  "gm_coauthor": {
+   "agent": "gemini",
+   "kind": "body",
+   "query": "\"gemini-code-assist\"",
+   "default": "mode: Gemini Code Assist bot co-author",
+   "n": 25,
+   "confirmed": 0,
+   "other_tool": 3,
+   "no_other_evidence": 22,
+   "other_examples": [
+    [
+     "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/250",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/flutter/packages/pull/13811",
+     {
+      "factory": [
+       "msgs"
+      ]
+     }
+    ],
+    [
+     "https://github.com/prgrms-be-devcourse/NBE12-14-final-sour/pull/249",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ]
+   ],
+   "count": 6444
+  },
+  "amp_body": {
+   "agent": "amp",
+   "kind": "body",
+   "query": "\"ampcode.com/threads\"",
+   "default": "on: Amp links its thread (Amp-Thread trailer)",
+   "n": 25,
+   "confirmed": 14,
+   "other_tool": 0,
+   "no_other_evidence": 11,
+   "other_examples": [],
+   "count": 2947
+  },
+  "aider_body": {
+   "agent": "aider",
+   "kind": "body",
+   "query": "\"aider.chat\"",
+   "default": "on in commits (aider: prefix / co-author), rarely in PR bodies",
+   "n": 25,
+   "confirmed": 1,
+   "other_tool": 8,
+   "no_other_evidence": 16,
+   "other_examples": [
+    [
+     "https://github.com/Snow17044/Syrius/pull/28",
+     {
+      "claude": [
+       "authors",
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/Manan-Khanna05/Lyrics-Sync-Manual/pull/1",
+     {
+      "other_ai": [
+       "authors",
+       "user"
+      ]
+     }
+    ],
+    [
+     "https://github.com/MasatoMakino/threejs-drag-watcher/pull/509",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/keng-lap/ai-agent-pc-automation/pull/166",
+     {
+      "codex": [
+       "app"
+      ]
+     }
+    ]
+   ],
+   "count": 248
+  },
+  "oc_body": {
+   "agent": "opencode",
+   "kind": "body",
+   "query": "\"opencode.ai\"",
+   "default": "on: opencode co-author / link",
+   "n": 25,
+   "confirmed": 4,
+   "other_tool": 11,
+   "no_other_evidence": 10,
+   "other_examples": [
+    [
+     "https://github.com/Quindart-com/opencode-chromium/pull/86",
+     {
+      "other_ai": [
+       "authors",
+       "user"
+      ]
+     }
+    ],
+    [
+     "https://github.com/bicycle-brakes/monotrope/pull/483",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/Hyouem/arquivo-omniroute/pull/19",
+     {
+      "other_ai": [
+       "authors",
+       "user"
+      ]
+     }
+    ],
+    [
+     "https://github.com/JanEric2609/Quantfolio-public/pull/69",
+     {
+      "claude": [
+       "authors",
+       "trailers"
+      ]
+     }
+    ]
+   ],
+   "count": 10573
+  },
+  "fac_body": {
+   "agent": "factory",
+   "kind": "body",
+   "query": "\"factory.ai\"",
+   "default": "on: Factory Droid links / co-author",
+   "n": 25,
+   "confirmed": 15,
+   "other_tool": 3,
+   "no_other_evidence": 7,
+   "other_examples": [
+    [
+     "https://github.com/GuptaSiddhant/StoryShelf/pull/1330",
+     {
+      "claude": [
+       "authors",
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/profitbuild/incident-platform/pull/677",
+     {
+      "claude": [
+       "trailers"
+      ]
+     }
+    ],
+    [
+     "https://github.com/JakX2/sin-episodes-quest3-recomp/pull/530",
+     {
+      "codex": [
+       "app"
+      ]
+     }
+    ]
+   ],
+   "count": 964
+  },
+  "lbl_ai": {
+   "agent": "any",
+   "kind": "label",
+   "query": "label:\"ai-generated\"",
+   "default": "opt: label repos add",
+   "n": 25,
+   "confirmed": 24,
+   "other_tool": 1,
+   "no_other_evidence": 0,
+   "other_examples": [
+    [
+     "https://github.com/cyberdefensedaily/cyber-defense-daily/pull/89",
+     {
+      "other_ai": [
+       "user"
+      ]
+     }
+    ]
+   ],
+   "count": 4488
+  }
+ },
+ "traces_month": "2026-11",
  "config_queries": {
   "AGENTS.md": "filename:AGENTS.md",
   "CLAUDE.md": "filename:CLAUDE.md",
@@ -874,5 +1309,17 @@
   ".claude/skills": "path:.claude/skills filename:SKILL.md",
   ".mcp.json": "filename:.mcp.json",
   "llms.txt": "filename:llms.txt"
+ },
+ "corroborated": {
+  "month": "2026-11",
+  "precision": {
+   "claude": 0.9428290511916143,
+   "codex": 0.32,
+   "copilot": 0.9459277964507758,
+   "cursor": 0.9998613805259569,
+   "devin": 1.0
+  },
+  "prs": 10148473,
+  "note": "Each tool's count weighted by the share of its sampled PRs (25 per trace, one page of recent results) that showed independent evidence of the same tool. Unconfirmed is not wrong: Codex run locally commits as the developer."
  }
 }
