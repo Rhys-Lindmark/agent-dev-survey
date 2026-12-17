@@ -333,7 +333,8 @@ function renderGithub(g) {
   ], `Index = a language’s share of AI-marked PRs ÷ its share of PRs with no AI marker. 1.0× means AI tools write it at the same rate as everyone else; right of 1.0× they over-write it. Shares are within these ${g.langs.length} languages, by each repository’s primary language (a TypeScript change in a mostly-Python repo counts as Python). Unmarked PRs still include unmarked AI work, so the index understates any gap. Months with fewer than ${big(MIN_AI)} AI-marked PRs in a language are left out.${g.concentration ? ' ' + g.concentration.note : ''}`));
 
   // 4. Which languages each tool writes
-  B.langByTool = (viewBlock(`Share of each tool’s PRs by language`, `share of each tool’s PRs in these ${g.langs.length} languages`, [
+  const byToolAny = agents.some((a) => Object.values(g.lang_by_agent_last?.[a] || {}).some((v) => v));
+  if (byToolAny) B.langByTool = (viewBlock(`Share of each tool’s PRs by language`, `share of each tool’s PRs in these ${g.langs.length} languages`, [
     { name: 'Small multiples', render: () => el('div', { class: 'multiples' }, agents.map((a) => {
       const src = g.lang_by_agent_last[a] || {}; const tot = g.langs.reduce((s, l) => s + (src[l] || 0), 0);
       if (!tot) return null;

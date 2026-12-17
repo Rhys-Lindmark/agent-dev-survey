@@ -97,7 +97,8 @@ def gh(path, **params):
         if r.returncode == 0:
             return json.loads(r.stdout)
         if "rate limit" in r.stderr.lower():
-            time.sleep(60 * (attempt + 1)); continue
+            print(f"  rate limited ({path.split('/')[0]}), waiting {20 * (attempt + 1)}s", flush=True)
+            time.sleep(20 * (attempt + 1)); continue
         if any(c in r.stderr for c in ("404", "422", "410", "451")):
             return None
         time.sleep(5)
@@ -145,7 +146,7 @@ def sample():
                     group = "ai"
                 else:
                     if need["unmarked"] <= 0 and need["ai"] <= 0: break
-                    pr = gh(f"repos/{repo}/pulls/{it['number']}"); time.sleep(1.0)
+                    pr = gh(f"repos/{repo}/pulls/{it['number']}")
                     if not pr: continue
                     head = pr["head"]["ref"]
                     group = "ai" if head.startswith(HEADS) else "unmarked"

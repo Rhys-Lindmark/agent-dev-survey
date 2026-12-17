@@ -194,7 +194,9 @@ def collect():
     todo = [j for j in plan() if j[0] not in cache]
     # The language index needs the last three months first; per-tool language detail is least urgent.
     last3 = tuple(lang_months()[-3:])
-    todo.sort(key=lambda j: (j[0].startswith("dlang|"), not j[0].endswith(last3)))
+    # 2026-12-16: OR queries are throttled to about one per 2 to 3 minutes, so collect only what the
+    # language index needs (the last three months); older language months and per-tool detail stay as cached.
+    todo = [j for j in todo if not j[0].startswith(("dlang|", "lang|")) or (j[0].startswith("lang|") and j[0].endswith(last3))]
     print(f"{len(todo)} queries to run ({len(cache)} cached)")
     lock, gate, last = threading.Lock(), threading.Lock(), [0.0]
     done = [0]
@@ -202,7 +204,7 @@ def collect():
     def one(job):
         key, kind, q = job
         with gate:
-            wait = last[0] + (6.5 if kind == "code" else 4.5) - time.time()  # OR queries trip the secondary limit at 2s
+            wait = last[0] + (6.5 if kind == "code" else 20) - time.time()  # OR queries trip the secondary limit at 2s
             if wait > 0:
                 time.sleep(wait)
             last[0] = time.time()
