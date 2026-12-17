@@ -215,7 +215,7 @@ code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background
 #github .q-head h3::before { content: "In PRs"; background: var(--s1); }
 #exhaust .q-head h3::before { content: "Exhaust"; background: #1b4f9c; }
 #survey-body .has-show .q-head h3::before { content: "Asked + In PRs"; background: linear-gradient(90deg, var(--s7), var(--s1)); }
-#survey-body .tested .q-head h3::before { content: "Tested"; background: var(--s6); }
+#survey-body .tested .q-head h3::before { content: "Live"; background: #00876a; }
 .tested { border-left: 3px dashed var(--s6); padding-left: 14px; }
 .part-tag.exh { background: #1b4f9c; }
 /* Respondent roster */

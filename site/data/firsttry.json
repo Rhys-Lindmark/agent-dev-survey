@@ -1,0 +1,228 @@
+{
+ "source": "https://raw.githubusercontent.com/Rhys-Lindmark/agent-native-lang/main/firsttry/results.json",
+ "page": "https://ai.rhyslindmark.com/agent-native",
+ "readme": "https://github.com/Rhys-Lindmark/agent-native-lang/blob/main/firsttry/README.md",
+ "models": [
+  "DeepSeek V4.1 Flash",
+  "Mistral Small",
+  "Qwen 3.8 Flash",
+  "Gemma 4 31B"
+ ],
+ "n_tasks": 21,
+ "n_tasks_all": 25,
+ "samples_per_task": 2,
+ "langs": [
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "C++",
+  "Rust",
+  "Go",
+  "C"
+ ],
+ "first_try": {
+  "Python": {
+   "k": 125,
+   "n": 168,
+   "rate": 0.744,
+   "ci95": [
+    0.6731,
+    0.8041
+   ]
+  },
+  "Go": {
+   "k": 99,
+   "n": 168,
+   "rate": 0.5893,
+   "ci95": [
+    0.5137,
+    0.6609
+   ]
+  },
+  "TypeScript": {
+   "k": 119,
+   "n": 168,
+   "rate": 0.7083,
+   "ci95": [
+    0.6356,
+    0.7718
+   ]
+  },
+  "JavaScript": {
+   "k": 121,
+   "n": 168,
+   "rate": 0.7202,
+   "ci95": [
+    0.648,
+    0.7826
+   ]
+  },
+  "Rust": {
+   "k": 103,
+   "n": 168,
+   "rate": 0.6131,
+   "ci95": [
+    0.5377,
+    0.6834
+   ]
+  },
+  "C": {
+   "k": 80,
+   "n": 168,
+   "rate": 0.4762,
+   "ci95": [
+    0.402,
+    0.5514
+   ]
+  },
+  "C++": {
+   "k": 110,
+   "n": 168,
+   "rate": 0.6548,
+   "ci95": [
+    0.5801,
+    0.7225
+   ]
+  }
+ },
+ "after_feedback": {
+  "Python": {
+   "k": 128,
+   "n": 168,
+   "rate": 0.7619,
+   "ci95": [
+    0.6921,
+    0.82
+   ]
+  },
+  "Go": {
+   "k": 124,
+   "n": 168,
+   "rate": 0.7381,
+   "ci95": [
+    0.6668,
+    0.7987
+   ]
+  },
+  "TypeScript": {
+   "k": 127,
+   "n": 168,
+   "rate": 0.756,
+   "ci95": [
+    0.6858,
+    0.8147
+   ]
+  },
+  "JavaScript": {
+   "k": 128,
+   "n": 168,
+   "rate": 0.7619,
+   "ci95": [
+    0.6921,
+    0.82
+   ]
+  },
+  "Rust": {
+   "k": 123,
+   "n": 168,
+   "rate": 0.7321,
+   "ci95": [
+    0.6605,
+    0.7934
+   ]
+  },
+  "C": {
+   "k": 103,
+   "n": 168,
+   "rate": 0.6131,
+   "ci95": [
+    0.5377,
+    0.6834
+   ]
+  },
+  "C++": {
+   "k": 122,
+   "n": 168,
+   "rate": 0.7262,
+   "ci95": [
+    0.6543,
+    0.788
+   ]
+  }
+ },
+ "by_model": {
+  "DeepSeek V4.1 Flash": {
+   "Python": 0.9048,
+   "Go": 0.7857,
+   "TypeScript": 0.9048,
+   "JavaScript": 0.881,
+   "Rust": 0.9286,
+   "C": 0.8095,
+   "C++": 0.9048
+  },
+  "Mistral Small": {
+   "Python": 0.3571,
+   "Go": 0.3095,
+   "TypeScript": 0.2381,
+   "JavaScript": 0.3333,
+   "Rust": 0.2143,
+   "C": 0.1905,
+   "C++": 0.3571
+  },
+  "Qwen 3.8 Flash": {
+   "Python": 0.881,
+   "Go": 0.619,
+   "TypeScript": 0.8571,
+   "JavaScript": 0.8333,
+   "Rust": 0.6667,
+   "C": 0.3095,
+   "C++": 0.5714
+  },
+  "Gemma 4 31B": {
+   "Python": 0.8333,
+   "Go": 0.6429,
+   "TypeScript": 0.8333,
+   "JavaScript": 0.8333,
+   "Rust": 0.6429,
+   "C": 0.5952,
+   "C++": 0.7857
+  }
+ },
+ "paired": {
+  "JavaScript minus Go": {
+   "diff": 0.131,
+   "ci95": [
+    0.0476,
+    0.2143
+   ]
+  },
+  "Python minus Go": {
+   "diff": 0.1548,
+   "ci95": [
+    0.0536,
+    0.244
+   ]
+  },
+  "C++ minus Go": {
+   "diff": 0.0655,
+   "ci95": [
+    -0.0417,
+    0.1667
+   ]
+  },
+  "C++ minus C": {
+   "diff": 0.1786,
+   "ci95": [
+    0.0833,
+    0.2798
+   ]
+  },
+  "Python minus Rust": {
+   "diff": 0.131,
+   "ci95": [
+    0.0357,
+    0.2202
+   ]
+  }
+ }
+}

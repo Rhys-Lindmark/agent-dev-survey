@@ -49,6 +49,7 @@ def tag(ts):
 
 def markdown():
     g, s, pr, st, ex = load("github.json"), load("survey.json"), load("prs.json"), load("stack.json"), load("exhaust.json")
+    ft = load("firsttry.json")
     R = (s or {}).get("results", {})
     models = {m["id"]: m for m in (s or {}).get("models", [])}
     head = [m for m in models.values() if m["set"] == (s or {}).get("headline_set")]
@@ -60,7 +61,7 @@ def markdown():
            "Each section sets up to three kinds of evidence side by side:", "",
            "- **Asked**: what models say in the survey. Self-report: what a model says it would do, not what it does.",
            "- **In PRs**: what GitHub pull requests that carry an AI tool's marker show, against PRs with no marker; plus other exhaust (instruction files, SDK downloads, revenue). A lower bound, tilted toward tools that mark by default.",
-           "- **Live**: what models recommend when run on a described buyer's question (Open AEO, 10 of the same models), and first-try coding tests (coming). Still the model's words, under a buyer's requirements.", ""]
+           "- **Live**: what models recommend when run on a described buyer's question (Open AEO, 10 of the same models), and first-try coding tests in seven languages (compiled and run against hidden tests). The recommendations are still the model's words, under a buyer's requirements.", ""]
     if s:
         out += [f"{s['respondents']} survey sessions from {sum(1 for m in models.values() if m['n'])} AI models answered "
                 f"{s.get('questions_asked') or len(s['questions'])} questions. Headline shares average the {HN} current models equally; "
@@ -147,6 +148,10 @@ def markdown():
             key.append((["asked", "prs"], f"Models guess AI will write **{round(R['pct_ai_2027']['overall'])}%** of new code pushed to GitHub in 2027. "
                         f"Markers already show an AI tool on {pct(gx['share'][last])} of public PRs, though a marked PR is not all AI-written."))
     if H.get("lang"): key.append((["asked", "prs" if rr else None], H["lang"]))
+    if ft and s:
+        F = ft["first_try"]
+        key.append((["asked", "live"], f"Models say their code works first try most often in **Python** and fails most in C++ and JavaScript. Tested on {ft['n_tasks']} tasks, "
+                    f"Python does lead ({pct(F['Python']['rate'])}), but **JavaScript** passes {pct(F['JavaScript']['rate'])} and Go, the models' second pick, {pct(F['Go']['rate'])}."))
     if AIg and AIg.get("n_classified"): key.append((["asked", "prs"], H["work"]))
     if H.get("stack"): key.append((["asked", "live"], H["stack"]))
     if s and top("lang_desired")[0]:
@@ -222,10 +227,21 @@ def markdown():
 
         out.insert(len(out) - 1, "\n[Live] A live coding test (https://ai.rhyslindmark.com/agent-native) ran Python, TypeScript, Rust and Vow, a new language built for agents, on 17 tasks: without model-written tests 16 to 21% of injected bugs shipped in Python, TypeScript and Rust alike; making code pass the model's own tests cut that to about 3%, though those tests were wrong more often than the code. The new language mostly cost first-try passes.")
         out.insert(len(out) - 1, "")
-        section("Does it work on the first try?", ["asked"],
+        section("Does it work on the first try?", ["asked", "live"] if ft else ["asked"],
                 f"Models say their code most often works on the first try in **{top('lang_reliable')[0]}** ({pct(top('lang_reliable')[1])}) and most often fails in "
-                f"**{top('lang_unreliable')[0]}** ({pct(top('lang_unreliable')[1])}). Live tests of that claim are coming.",
-                [f"- Works first try: {tops(R['lang_reliable']['overall'])}", f"- Fails first try: {tops(R['lang_unreliable']['overall'])}"])
+                f"**{top('lang_unreliable')[0]}** ({pct(top('lang_unreliable')[1])})." + (
+                    f" Tested, Python does pass most often on the first try ({pct(ft['first_try']['Python']['rate'])}), but the rest of the ranking flips: **JavaScript**, which "
+                    f"{pct(R['lang_unreliable']['overall'].get('JavaScript', 0))} of models name as where their code fails, passes {pct(ft['first_try']['JavaScript']['rate'])}, while "
+                    f"**Go**, their second pick to work, passes {pct(ft['first_try']['Go']['rate'])}. C, not C++, is lowest ({pct(ft['first_try']['C']['rate'])})."
+                    if ft else " Live tests of that claim are coming."),
+                [f"- [Asked] Works first try: {tops(R['lang_reliable']['overall'])}", f"- [Asked] Fails first try: {tops(R['lang_unreliable']['overall'])}"] + ([
+                    "", f"[Live] Tested ({', '.join(ft['models'])}; {ft['n_tasks']} stdin-to-stdout tasks, two programs each per language, compiled and run against hidden "
+                    f"tests; source {ft['page']}). \"First try\" means passing every hidden test, stricter than the survey's \"works\".", "",
+                    "| Language | First try | 95% interval | After one round of feedback |", "|---|---|---|---|"] + [
+                    f"| {l} | {pct(ft['first_try'][l]['rate'])} | {round(ft['first_try'][l]['ci95'][0] * 100)}–{round(ft['first_try'][l]['ci95'][1] * 100)}% | {pct(ft['after_feedback'][l]['rate'])} |"
+                    for l in ft["langs"]] + ["", f"JavaScript minus Go, first try: {round(ft['paired']['JavaScript minus Go']['diff'] * 100)} points "
+                    f"({' to '.join(str(round(x * 100)) for x in ft['paired']['JavaScript minus Go']['ci95'])}, paired by task); JavaScript is at or above Go for every model. "
+                    "These are cheaper models than the survey's current set (two of the four are in it)."] if ft else []))
 
         body = []
         if st:

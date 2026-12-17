@@ -175,7 +175,7 @@ function lineChart(container, { labels, series, fmt = big, height = 260, tipLabe
     svg.setAttribute('viewBox', `0 0 ${W} ${height}`);
     svg.setAttribute('height', height);
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', series.map((s) => `${s.name}: ${fmt(s.values.at(-1))} in ${labels.at(-1)}`).join('; '));
+    svg.setAttribute('aria-label', series.map((s) => { let i = s.values.length - 1; while (i > 0 && s.values[i] == null) i--; return s.values[i] == null ? s.name : `${s.name}: ${fmt(s.values[i])} in ${labels[i]}`; }).join('; '));
     let g = `<g class="grid">`;
     for (let k = 0; k <= 4; k++) { const v = (top * k) / 4; g += `<line x1="${M.l}" x2="${M.l + w}" y1="${y(v)}" y2="${y(v)}"/>`; }
     g += `</g><g class="axis">`;
@@ -447,6 +447,8 @@ function detectBox(g) {
 
 // ----------------------------------------------------------------- survey
 
+let FT = null;  // live first-try tests (firsttry.json, from the Head of Language project)
+
 function renderSurvey(s, gx, pr, st) {
   const models = Object.fromEntries(s.models.map((m) => [m.id, m]));
   const headSet = s.headline_set;
@@ -572,8 +574,18 @@ function renderSurvey(s, gx, pr, st) {
   };
   B.admired = div('lang_desired', 'lang_dreaded', 'Want to write more', 'Never again', 'Admired and dreaded', 'Which language each model most wants to write more of in 2027, and which it would most like never to write again.');
   B.firstTry = div('lang_reliable', 'lang_unreliable', 'Works first try', 'Fails first try', 'Where models say their code works on the first try', null);
-  B.tested = el('div', { class: 'q tested' }, el('div', { class: 'q-head' }, el('h3', { text: 'Live: does it actually work on the first try?' }), el('span', { class: 'tag coming', text: 'Live: coming' })),
-    el('p', { class: 'sub', text: 'The same coding tasks and tests in Python, Go, TypeScript, Rust, JavaScript, C++ and C, run against these models to measure how often the first attempt compiles and passes. Results will appear here beside what the models say above.' }));
+  B.tested = FT ? (() => {
+    const r = (o) => Object.fromEntries(Object.entries(o).map(([l, v]) => [l, v.rate]));
+    const n = FT.first_try[FT.langs[0]].n, ci = (l) => FT.first_try[l].ci95.map((x) => Math.round(x * 100)).join('–');
+    const jg = FT.paired['JavaScript minus Go'];
+    const box = viewBlock('Tested: how often the first attempt passes', `${FT.models.length} open-weight models · ${FT.n_tasks} tasks · ${n} programs per language`, [
+      { name: 'All four models', render: () => groupedBars(FT.langs, [{ name: 'First try', color: 'var(--s3)', values: r(FT.first_try) }, { name: 'After one round of feedback', color: 'var(--s5)', values: r(FT.after_feedback) }]) },
+      { name: 'First try by model', render: () => groupedBars(FT.langs, Object.keys(FT.by_model).map((m, i) => ({ name: m, color: ['var(--s1)', 'var(--s3)', 'var(--s5)', 'var(--s7)'][i], values: FT.by_model[m] }))) },
+    ], `From the <a href="${FT.page}">Head of Language project</a>: ${FT.models.join(', ')} each wrote ${FT.n_tasks} stdin-to-stdout tasks twice in every language; each program was compiled and run against hidden tests, and failures got one round of feedback. “First try” means passing every hidden test, which is stricter than the survey’s “works”. 95% intervals are about ±7 points (Python ${ci('Python')}, C ${ci('C')}); JavaScript beats Go by ${Math.round(jg.diff * 100)} points (${jg.ci95.map((x) => Math.round(x * 100)).join(' to ')}, paired by task), and JavaScript is at or above Go for every model. These are cheaper models than the survey’s current set (two of the four are in it); on DeepSeek, Rust, Python and C++ all pass about 90%. <a href="${FT.readme}">Method and data</a>.`);
+    box.classList.add('tested');
+    box.querySelector('.q-head').append(el('span', { class: 'tag t-live', text: 'Live' }));
+    return box;
+  })() : el('div', { class: 'q tested' }, el('div', { class: 'q-head' }, el('h3', { text: 'Live: does it actually work on the first try?' }), el('span', { class: 'tag coming', text: 'Live: coming' })));
 
   // Do models recommend their own maker? Asked (two survey questions) and Live (AEO's coding-agent question).
   {
@@ -779,8 +791,8 @@ function assemble({ g, s, pr, st, gx, ext, sv }) {
   if (sv) add('languages', 'Languages', ['asked', r.length ? 'prs' : null], ['live'], H.lang, [sv.langPopular, gx?.B?.langIndex, anLang]);
 
   // 5. First try
-  H.first = safe(() => `Models say their code most often works on the first try in <b>${top('lang_reliable')[0]}</b> (${pct(top('lang_reliable')[1])}) and most often fails in <b>${top('lang_unreliable')[0]}</b> (${pct(top('lang_unreliable')[1])}). Live tests of that claim are coming.`);
-  if (sv) add('first-try', 'Does it work on the first try?', ['asked'], ['live'], H.first, [sv.firstTry, sv.tested]);
+  H.first = safe(() => `Models say their code most often works on the first try in <b>${top('lang_reliable')[0]}</b> (${pct(top('lang_reliable')[1])}) and most often fails in <b>${top('lang_unreliable')[0]}</b> (${pct(top('lang_unreliable')[1])}).${FT ? ` Tested, Python does pass most often on the first try (${pct(FT.first_try.Python.rate)}), but the rest of the ranking flips: <b>JavaScript</b>, which ${pct(R.lang_unreliable.overall.JavaScript || 0)} of models name as where their code fails, passes ${pct(FT.first_try.JavaScript.rate)}, while <b>Go</b>, their second pick to work, passes ${pct(FT.first_try.Go.rate)}. C, not C++, is lowest (${pct(FT.first_try.C.rate)}).` : ' Live tests of that claim are coming.'}`);
+  if (sv) add('first-try', 'Does it work on the first try?', FT ? ['asked', 'live'] : ['asked'], FT ? [] : ['live'], H.first, [sv.firstTry, sv.tested]);
 
   // 6. Stack
   if (sv) {
@@ -839,6 +851,7 @@ function renderKey(g, s, gx, H) {
     if (typeof R.pct_ai_2027?.overall === 'number') add(['asked', 'prs'], () => `Models guess AI will write <b>${Math.round(R.pct_ai_2027.overall)}%</b> of new code pushed to GitHub in 2027. Markers already show an AI tool on ${pct(share)} of public PRs, though a marked PR is not all AI-written.`);
   }
   add(gx?.ranked?.length ? ['asked', 'prs'] : ['asked'], H.lang);
+  if (FT && R.lang_reliable) add(['asked', 'live'], () => `Models say their code works first try most often in <b>Python</b> and fails most in C++ and JavaScript. Tested on ${FT.n_tasks} tasks, Python does lead (${pct(FT.first_try.Python.rate)}), but <b>JavaScript</b> passes ${pct(FT.first_try.JavaScript.rate)} and Go, the models’ second pick, ${pct(FT.first_try.Go.rate)}.`);
   if (H.work) add(['asked', 'prs'], H.work);
   if (H.stack) add(['asked', 'live'], H.stack.split(' In PRs,')[0]);
   if (s?.results) {
@@ -871,7 +884,8 @@ function renderToc() {
 
 (async function main() {
   const get = (f) => fetch(`${BASE}data/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [g, s, pr, ex, st] = await Promise.all([get('github.json'), get('survey.json'), get('prs.json'), get('exhaust.json'), get('stack.json')]);
+  const [g, s, pr, ex, st, ft] = await Promise.all([get('github.json'), get('survey.json'), get('prs.json'), get('exhaust.json'), get('stack.json'), get('firsttry.json')]);
+  FT = ft;
   const gx = g ? renderGithub(g) : null;
   const ext = ex ? renderExhaust(ex, g) : null;
   const sv = s ? renderSurvey(s, gx, pr, st) : null;

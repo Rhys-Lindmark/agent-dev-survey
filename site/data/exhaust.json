@@ -1,0 +1,1040 @@
+{
+ "months": [
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "npm": {
+  "Anthropic": [
+   3220823,
+   3919892,
+   4659479,
+   5160732,
+   5923485,
+   7484293,
+   8410174,
+   9386947,
+   9816552,
+   11560875,
+   11884122,
+   13301274,
+   17226666,
+   24055363,
+   40746913,
+   63810977,
+   85366234,
+   101069782,
+   119715133,
+   148116129,
+   192526865,
+   260703609,
+   300751660
+  ],
+  "OpenAI": [
+   11238328,
+   12786152,
+   14907178,
+   16319367,
+   17764861,
+   20356038,
+   23283790,
+   26508088,
+   28571807,
+   32838066,
+   31705142,
+   33952403,
+   42229601,
+   50093720,
+   71409136,
+   78839300,
+   95235004,
+   112026248,
+   132614937,
+   153514147,
+   190006944,
+   236162714,
+   251793976
+  ],
+  "Google": [
+   0,
+   0,
+   23882,
+   326467,
+   823917,
+   1913506,
+   3508933,
+   4367373,
+   6996273,
+   8039971,
+   7886577,
+   10314929,
+   15677296,
+   24110829,
+   40968692,
+   43751007,
+   50620018,
+   67319346,
+   72181769,
+   89584168,
+   112639181,
+   131242762,
+   138266667
+  ]
+ },
+ "pypi_months": [
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "npm_packages": {
+  "Anthropic": "@anthropic-ai/sdk",
+  "OpenAI": "openai",
+  "Google": "@google/genai"
+ },
+ "pypi_packages": {
+  "Anthropic": "anthropic",
+  "OpenAI": "openai",
+  "Google": "google-genai"
+ },
+ "config_queries": {
+  "AGENTS.md": "\"AGENTS.md\"",
+  "CLAUDE.md": "\"CLAUDE.md\"",
+  ".cursorrules / .cursor/rules": "\".cursorrules\" OR \".cursor/rules\"",
+  "copilot-instructions.md": "\"copilot-instructions\"",
+  "GEMINI.md": "\"GEMINI.md\"",
+  ".windsurfrules": "\".windsurfrules\""
+ },
+ "config": {
+  "AGENTS.md": [
+   896,
+   371,
+   201,
+   239,
+   3724,
+   12169,
+   8890,
+   13071,
+   23092,
+   24755,
+   28717,
+   44961,
+   85715,
+   128555,
+   189720,
+   201377,
+   260985,
+   313505,
+   299064,
+   427991,
+   557874,
+   737812,
+   734006
+  ],
+  "CLAUDE.md": [
+   120,
+   508,
+   2208,
+   2380,
+   5308,
+   27752,
+   38376,
+   43518,
+   31444,
+   50446,
+   69207,
+   74110,
+   144901,
+   251541,
+   287639,
+   null,
+   555739,
+   422225,
+   467257,
+   393871,
+   405665,
+   626042,
+   729889
+  ],
+  ".cursorrules / .cursor/rules": [
+   2580,
+   3187,
+   3743,
+   5872,
+   null,
+   6602,
+   5388,
+   4677,
+   4109,
+   5071,
+   5298,
+   6106,
+   9838,
+   11142,
+   null,
+   18485,
+   16762,
+   11572,
+   11804,
+   10557,
+   11242,
+   9646,
+   10459
+  ],
+  "copilot-instructions.md": [
+   231,
+   409,
+   1239,
+   1168,
+   2211,
+   null,
+   6679,
+   10779,
+   10398,
+   12501,
+   13784,
+   14385,
+   16576,
+   21127,
+   27136,
+   22731,
+   16723,
+   14677,
+   10974,
+   10405,
+   9998,
+   10882,
+   10006
+  ],
+  "GEMINI.md": [
+   14,
+   69,
+   143,
+   660,
+   2219,
+   2517,
+   4394,
+   2901,
+   2298,
+   2349,
+   3768,
+   4495,
+   5940,
+   6768,
+   11524,
+   11928,
+   13523,
+   7889,
+   6884,
+   7216,
+   10086,
+   10826,
+   12644
+  ],
+  ".windsurfrules": [
+   309,
+   135,
+   203,
+   369,
+   294,
+   161,
+   154,
+   43,
+   49,
+   379,
+   201,
+   117,
+   176,
+   353,
+   1380,
+   1077,
+   929,
+   486,
+   407,
+   426,
+   355,
+   387,
+   271
+  ]
+ },
+ "pypi": {
+  "Anthropic": [
+   61245959,
+   185146145,
+   196580506,
+   146433622,
+   192624218,
+   211400116
+  ],
+  "OpenAI": [
+   144789177,
+   398579965,
+   427253045,
+   292632215,
+   357219386,
+   387366616
+  ],
+  "Google": [
+   114941564,
+   297970839,
+   260575994,
+   137864479,
+   160778988,
+   165622168
+  ]
+ },
+ "reported": {
+  "checked": "2026-12-16",
+  "sections": [
+   {
+    "title": "Business adoption: the Ramp AI Index",
+    "meta": "Ramp, data as of Nov 2026",
+    "unit": "percent",
+    "take": "Share of US businesses on Ramp paying for AI: <b>57.8%</b> in Nov 2026. Anthropic (45.6%) passed OpenAI (40.6%) in May 2026.",
+    "series": {
+     "All AI vendors": [
+      {
+       "date": "2025-01",
+       "value": 35.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-02",
+       "value": 36.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-03",
+       "value": 37.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-04",
+       "value": 38.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-05",
+       "value": 40.2,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-06",
+       "value": 41.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-07",
+       "value": 42.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-08",
+       "value": 43.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-09",
+       "value": 43.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-10",
+       "value": 43.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-11",
+       "value": 44.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-12",
+       "value": 44.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-01",
+       "value": 45.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-02",
+       "value": 47.6,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-03",
+       "value": 50.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-04",
+       "value": 51.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-05",
+       "value": 53.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-06",
+       "value": 53.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-07",
+       "value": 54.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-08",
+       "value": 55.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-09",
+       "value": 55.8,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-10",
+       "value": 56.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-11",
+       "value": 57.8,
+       "source": "Ramp AI Index",
+       "url": "https://ramp.com/data/ai-index"
+      }
+     ],
+     "OpenAI": [
+      {
+       "date": "2025-01",
+       "value": 33.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-02",
+       "value": 34.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-03",
+       "value": 35.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-04",
+       "value": 37.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-05",
+       "value": 38.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-06",
+       "value": 39.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-07",
+       "value": 39.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-08",
+       "value": 40.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-09",
+       "value": 40.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-10",
+       "value": 40.6,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-11",
+       "value": 41.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-12",
+       "value": 40.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-01",
+       "value": 40.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-02",
+       "value": 40.8,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-03",
+       "value": 40.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-04",
+       "value": 39.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-05",
+       "value": 39.2,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-06",
+       "value": 39.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-07",
+       "value": 39.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-08",
+       "value": 39.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-09",
+       "value": 40.6,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-10",
+       "value": 40.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-11",
+       "value": 40.6,
+       "source": "Ramp AI Index",
+       "url": "https://ramp.com/data/ai-index"
+      }
+     ],
+     "Anthropic": [
+      {
+       "date": "2025-01",
+       "value": 10.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-02",
+       "value": 10.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-03",
+       "value": 11.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-04",
+       "value": 11.8,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-05",
+       "value": 12.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-06",
+       "value": 13.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-07",
+       "value": 14.8,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-08",
+       "value": 15.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-09",
+       "value": 15.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-10",
+       "value": 16.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-11",
+       "value": 17.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-12",
+       "value": 17.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-01",
+       "value": 21.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-02",
+       "value": 26.8,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-03",
+       "value": 33.6,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-04",
+       "value": 38.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-05",
+       "value": 40.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-06",
+       "value": 41.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-07",
+       "value": 43.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-08",
+       "value": 43.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-09",
+       "value": 43.6,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-10",
+       "value": 44.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-11",
+       "value": 45.6,
+       "source": "Ramp AI Index",
+       "url": "https://ramp.com/data/ai-index"
+      }
+     ],
+     "xAI": [
+      {
+       "date": "2025-01",
+       "value": 0.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-02",
+       "value": 0.7,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-03",
+       "value": 0.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-04",
+       "value": 1.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-05",
+       "value": 1.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-06",
+       "value": 0.9,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-07",
+       "value": 2.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-08",
+       "value": 2.2,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-09",
+       "value": 2.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-10",
+       "value": 2.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-11",
+       "value": 2.0,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2025-12",
+       "value": 2.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-01",
+       "value": 2.2,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-02",
+       "value": 2.2,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-03",
+       "value": 2.2,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-04",
+       "value": 2.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-05",
+       "value": 2.4,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-06",
+       "value": 2.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-07",
+       "value": 2.8,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-08",
+       "value": 3.5,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-09",
+       "value": 4.1,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-10",
+       "value": 6.3,
+       "source": "",
+       "url": ""
+      },
+      {
+       "date": "2026-11",
+       "value": 8.2,
+       "source": "Ramp AI Index",
+       "url": "https://ramp.com/data/ai-index"
+      }
+     ]
+    },
+    "note": "Share of US businesses on Ramp\u2019s card and bill-pay platform with a payment to the vendor that month. Ramp revises past months, sometimes by several points, so this is its series as published in Dec 2026, not numbers quoted in older posts."
+   },
+   {
+    "title": "Reported revenue run-rate",
+    "meta": "company statements and press reports",
+    "unit": "usd_b",
+    "take": "Anthropic reported an <b>$81B</b> run-rate at the end of Oct 2026 (in its IPO prospectus); OpenAI was reported at about <b>$50B</b> in Nov 2026.",
+    "series": {
+     "Anthropic": [
+      {
+       "date": "2024-12",
+       "value": 1,
+       "source": "Reuters (sources)",
+       "url": "https://www.thestar.com.my/tech/tech-news/2025/05/31/exclusive-anthropic-hits-3-billion-in-annualized-revenue-on-business-demand-for-ai"
+      },
+      {
+       "date": "2025-05",
+       "value": 3,
+       "source": "Reuters (sources)",
+       "url": "https://www.thestar.com.my/tech/tech-news/2025/05/31/exclusive-anthropic-hits-3-billion-in-annualized-revenue-on-business-demand-for-ai"
+      },
+      {
+       "date": "2025-08",
+       "value": 5,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"
+      },
+      {
+       "date": "2025-12",
+       "value": 9,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
+      },
+      {
+       "date": "2026-02",
+       "value": 14,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+      },
+      {
+       "date": "2026-04",
+       "value": 30,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
+      },
+      {
+       "date": "2026-05",
+       "value": 47,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/series-h"
+      },
+      {
+       "date": "2026-07",
+       "value": 65,
+       "source": "Reuters/Bloomberg (source)",
+       "url": "https://www.thestar.com.my/tech/tech-news/2026/08/18/anthropic-revenue-run-rate-tops-65-billion-source-says"
+      },
+      {
+       "date": "2026-10",
+       "value": 81,
+       "source": "Anthropic prospectus (424B4)",
+       "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      }
+     ],
+     "OpenAI": [
+      {
+       "date": "2024-12",
+       "value": 6,
+       "source": "OpenAI CFO",
+       "url": "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/"
+      },
+      {
+       "date": "2025-06",
+       "value": 10,
+       "source": "OpenAI to CNBC",
+       "url": "https://www.nbcmiami.com/news/business/money-report/openai-hits-10-billion-in-annual-recurring-revenue-fueled-by-chatgpt-growth/3632896/"
+      },
+      {
+       "date": "2025-12",
+       "value": 20,
+       "source": "OpenAI CFO",
+       "url": "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/"
+      },
+      {
+       "date": "2026-02",
+       "value": 25,
+       "source": "The Information via Reuters",
+       "url": "https://rte.ie/news/business/2026/0305/1561832-openai-tops-25-billion-in-annualised-revenue-report/"
+      },
+      {
+       "date": "2026-08",
+       "value": 40,
+       "source": "Bloomberg via Semafor",
+       "url": "https://semafor.com/article/08/14/2026/openai-revenue-set-to-top-40-billion"
+      },
+      {
+       "date": "2026-09",
+       "value": 50,
+       "source": "FT via Bloomberg",
+       "url": "https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says"
+      },
+      {
+       "date": "2026-11",
+       "value": 50,
+       "source": "WSJ (sources) via PYMNTS",
+       "url": "https://www.pymnts.com/news/artificial-intelligence/2026/openai-annualized-revenue-stalls-50-billion-dollars-before-potential-ipo/"
+      }
+     ]
+    },
+    "note": "Reported, not audited. Run-rate annualizes recent revenue (Anthropic: the last 28 days of usage \u00d7 13 plus subscriptions \u00d7 12) and runs well ahead of GAAP revenue: Anthropic\u2019s FY2025 GAAP revenue was $4.6B against a $9B run-rate at year end. OpenAI figures after 2025 come from unnamed sources; a Sep 2026 report of \u201cnearly $70B\u201d was restated by the FT to about $50B on a basis comparable with Anthropic\u2019s, which is the line used here."
+   },
+   {
+    "title": "Coding tools\u2019 reported revenue run-rate",
+    "meta": "company statements and press reports",
+    "unit": "usd_b",
+    "take": "The latest published figures: Cursor about <b>$4B</b> (Jun 2026), Claude Code <b>$2.5B</b> (Feb 2026). No revenue has been published for Codex or GitHub Copilot.",
+    "series": {
+     "Claude Code": [
+      {
+       "date": "2025-08",
+       "value": 0.5,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"
+      },
+      {
+       "date": "2025-10",
+       "value": 1,
+       "source": "Reuters (source)",
+       "url": "https://www.thestar.com.my/tech/tech-news/2025/10/16/exclusive-anthropic-aims-to-nearly-triple-annualized-revenue-in-2026-sources-say"
+      },
+      {
+       "date": "2026-02",
+       "value": 2.5,
+       "source": "Anthropic",
+       "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+      }
+     ],
+     "Cursor": [
+      {
+       "date": "2025-11",
+       "value": 1,
+       "source": "Cursor",
+       "url": "https://cursor.com/blog/series-d"
+      },
+      {
+       "date": "2026-02",
+       "value": 2,
+       "source": "Bloomberg via TechCrunch (source)",
+       "url": "https://techcrunch.com/2026/03/02/cursor-has-reportedly-surpassed-2b-in-annualized-revenue"
+      },
+      {
+       "date": "2026-06",
+       "value": 4,
+       "source": "Forbes via Dealroom (source)",
+       "url": "https://dealroom.co/news/134107-cursor-tops-4b-annualized-revenue/"
+      }
+     ]
+    },
+    "note": "Sparse and reported, not audited. Anthropic\u2019s prospectus gives no Claude Code figure after Feb 2026; the Cursor 2026 figures come from press reports citing sources."
+   }
+  ]
+ }
+}
